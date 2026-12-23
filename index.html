@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>BandBox Remote v0.3.1</title>
+<title>BandBox Remote v0.4.1</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-title" content="BandBox Remote">
-<meta name="theme-color" content="#a5dccb">
+<meta name="theme-color" content="#c93325">
 <!--
 BandBox Remote by Jordal EDB. Unofficial; not affiliated with JBL or Harman.
 Protocol and effect catalogue from BandBox Studio (github.com/opethlike/bandbox-studio):
@@ -26,7 +26,7 @@ Stem AI, music volume and key commands from Bandbox Stagehand (github.com/glebb/
 MIT License, Copyright (c) 2026 the Bandbox Stagehand contributors. The same permission notice applies.
 -->
 <style>
-:root{color-scheme:light;--bg:#a5dccb;--deep:#0e4a45;--card:#fffdf5;--ink:#11302d;--dim:#4a6662;--fill:#ffc84a;--red:#c93325;--track:#e6eee6}
+:root{color-scheme:light;--bg:#c4e5dd;--deep:#1c2536;--card:#fffdf5;--ink:#1c2536;--dim:#4d5b68;--fill:#ffc84a;--red:#c93325;--track:#e6eee6}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 html,body{height:100%;overflow:hidden;overscroll-behavior:none}
@@ -53,7 +53,7 @@ h1{white-space:nowrap;font-size:17px;margin:0;line-height:1.15}#status{font-size
 .pre button,.mod button.ar{font-size:26px;padding:0}
 .pre select,.mod select{-webkit-appearance:none;appearance:none;width:100%;text-align:center;text-align-last:center;font-size:18px;font-weight:700;cursor:pointer;text-overflow:ellipsis}
 option,optgroup{color:var(--ink);background:var(--card)}
-.pre #save{font-size:15px;background:var(--red)}.pre #save:disabled{background:#2c6661;color:#d5e8e3;opacity:1}
+.pre #save{font-size:15px;background:var(--red)}.pre #save:disabled{background:#4a566c;color:#d5e8e3;opacity:1}
 main{flex:1;min-height:0;display:flex;flex-direction:column}
 section{flex:1;min-height:0;display:flex;flex-direction:column;gap:8px;overflow-y:auto}
 .card{background:var(--card);border-radius:16px;padding:12px}
@@ -111,6 +111,59 @@ dialog button{background:var(--track)}#mnu{width:300px}#mnu button{width:100%;ma
 /* phone on its side */
 @media(max-height:500px) and (orientation:landscape){#app{gap:6px}.top{flex-direction:row;align-items:center}.top header{flex:1 1 46%}.pre{flex:1 1 54%}.stamp{font-size:9px}h1{font-size:14px}.top:has(#mon1:not([hidden])) header{flex:none}.top:has(#mon1:not([hidden])) header>div:nth-child(2){display:none}#mon1{flex:1 1 34%;height:42px}.bars{display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:minmax(0,1fr)}#chain button{font-size:15px}#chain small{font-size:11px}.bar{max-height:none}
 .tn b{font-size:18vh}.meter{height:34px}#t-tuner .sw{min-height:40px}#t-tuner{gap:5px}.fad{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:32px minmax(0,1fr);padding:6px}.fad select,.fad>b{height:32px;line-height:32px;order:1}.fad button{height:32px;order:2}.fad .bar{order:3;grid-column:1/-1;min-height:0}#t-rhythm{flex-direction:row}#t-rhythm .tool{flex:1;align-self:start}#lbig{height:32dvh;font-size:18px}}
+@font-face{font-family:"Badge";src:url(data:font/woff2;base64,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) format("woff2");font-weight:700}
+/* look */
+#app{padding-top:0}
+header{background:var(--red);color:#fff;margin:0 calc(-1*max(12px,env(safe-area-inset-right))) 0 calc(-1*max(12px,env(safe-area-inset-left)));padding:max(5px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) 5px max(12px,env(safe-area-inset-left))}
+.logo{background:#fff;border-radius:8px;padding:3px 5px}.logo img{width:24px;height:24px}
+h1{font:700 21px/1.05 Badge,Georgia,serif}#status{color:#fff}
+#menu,.home button,.home .card{color:var(--ink)}.home button.go{color:#fff}
+#mon1{background:#07110d;color:#8dffae;border:2px solid #15171a}
+/* pedalboard */
+#chain{background:repeating-linear-gradient(#34383d 0 30px,#23262a 30px 34px,#0e0f11 34px 44px,#4a4f55 44px 45px);border-radius:12px;padding:5px;border:3px solid #15171a}
+#chain button,#chain .on{background:none;color:#fff;border-radius:9px;height:clamp(50px,9.4dvh,84px);padding:2px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:13px}
+.pic{display:flex;align-items:center;justify-content:center}.pic .art{width:100%;height:100%;filter:drop-shadow(0 2px 2px #000a)}
+#chain .pic{flex:1;min-height:0;width:100%;opacity:.55}#chain .on .pic{opacity:1}
+#chain .cap{background:#0d0e10;border-radius:5px;padding:1px 6px;display:flex;gap:5px;align-items:center;flex:none}
+#chain .cap::before{content:"";width:8px;height:8px;border-radius:50%;background:#5b1d17}#chain .on .cap::before{background:#ff4a35;box-shadow:0 0 5px 1px #ff4a35}#chain .on::after{display:none}
+#chain small{display:none}#chain [aria-pressed=true]{box-shadow:inset 0 0 0 3px var(--fill);background:#0007}
+#volrow{flex:none;margin-top:auto;display:grid;grid-template-columns:86px 1fr;gap:8px;align-items:stretch}#volrow button#view{min-height:0;background:var(--deep);color:#fff;padding:0 6px}#volrow #vol,#volrow #volno{margin:0}
+/* gear on a stage */
+.real #panel{flex:1 1 auto;max-height:none;color:#fff;border:1px solid #20100a;background:radial-gradient(ellipse 75% 60% at 50% 55%,#ffd89a55,#0000 70%),linear-gradient(#0002,#0007),repeating-linear-gradient(90deg,#5f3a22 0 78px,#2a160b 78px 80px,#6a4227 80px 158px,#2a160b 158px 160px,#573420 160px 238px,#2a160b 238px 240px)}
+.real .mod button:not(.sw[aria-pressed=true]){color:var(--ink)}.real .mod small{color:#fbe6c8}
+.stage{flex:1;min-height:0;container-type:size;display:grid;place-items:center}
+.gear{position:relative;aspect-ratio:var(--w)/var(--h);width:min(100cqw,calc(100cqh*var(--w)/var(--h)),calc(var(--w)*1.9px));container-type:inline-size}
+.gear .art{display:block;width:100%;height:100%;filter:drop-shadow(0 8px 7px #000a)}
+.kn{position:absolute;text-align:center;font-weight:700;font-size:clamp(9.5px,calc(100cqw/var(--w)*12.5),21px);line-height:1.15;white-space:nowrap}
+.kn svg{display:block;width:90%;margin:0 auto;touch-action:none;cursor:grab;border-radius:50%}.kn span{display:block}
+.kn b{display:block;font-weight:600;font-variant-numeric:tabular-nums;cursor:pointer;padding-bottom:3px}
+.foot{position:absolute;left:28%;right:28%;top:70%;bottom:2%;min-height:0;background:none;border-radius:14px}.foot:active{background:#0003}
+/* mixer */
+.quick{grid-template-columns:1fr 1fr}.quick select{border:0;border-radius:12px;background:var(--card);padding:0 10px;height:clamp(38px,6dvh,52px);width:100%}.quick button{height:clamp(38px,6dvh,52px)}
+#modes{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;flex:none}#modes button{height:clamp(40px,6.6dvh,56px);min-height:0;padding:0 4px;font-size:14px;line-height:1.1}#modes [aria-pressed=true]{background:var(--fill);box-shadow:inset 0 0 0 3px var(--ink)}
+#fads{grid-template-columns:repeat(5,1fr);gap:5px}.fad{padding:5px;gap:5px;font-size:14px}.fad select{padding:0;-webkit-appearance:none;appearance:none}.fad>b{line-height:1.1;display:flex;align-items:center;justify-content:center}
+.fad button{height:clamp(30px,5dvh,42px)}.fad .so[aria-pressed=true]{background:var(--fill);color:var(--ink)}.bar.silent i{opacity:.35}
+#mbars{grid-template-columns:1.4fr 1fr}#mixes{border:0;border-radius:12px;background:var(--card);padding:0 10px;width:100%}
+.real #fads{background:linear-gradient(90deg,#6b3f20 0 7px,#0000 7px calc(100% - 7px),#6b3f20 calc(100% - 7px)),linear-gradient(#5a6068,#33373c 12%,#26292d);border-radius:12px;padding:6px 11px;gap:3px}
+.real .fad{--c:#fff;border-radius:5px;background:linear-gradient(90deg,#fff1,#0000 20% 80%,#0004),#3a3f45;border-top:4px solid var(--c);box-shadow:inset 0 0 0 1px #0007}
+.real .f-me{--c:#9fe0b6}.real .f-1{--c:#ffb3a3}.real .f-2{--c:#ffdc7d}.real .f-3{--c:#a5cdf5}.real .f-song{--c:#dccbf7}
+.real .fad>b,.real .fad select{background:var(--c);color:var(--ink);border-radius:4px;opacity:1}
+.real .fad button{border-radius:6px;background:linear-gradient(#fafbfb,#b4babf);box-shadow:0 2px 2px #0008;color:var(--ink)}.real .fad .mu[aria-pressed=true]{background:linear-gradient(#ff7a68,#d42a18);color:#fff;box-shadow:0 0 8px #ff5a45}.real .fad .so[aria-pressed=true]{background:linear-gradient(#ffe97f,#ffc21c);box-shadow:0 0 8px #ffd35c}
+.real .bar.up{overflow:visible;margin:16px 0 48px;padding:0;min-height:40px;background:linear-gradient(#050607,#050607) 50% 0/7px 100% no-repeat,repeating-linear-gradient(#ffffff90 0 1px,#0000 1px calc((100% - 1px)/10)) 50% 0/42px 100% no-repeat}
+.real .bar.up i{background:none;border:0;transition:none}.real .bar.up i::before{content:"";position:absolute;left:50%;top:-15px;width:46px;height:30px;margin-left:-23px;border-radius:4px;background:linear-gradient(#fdfdfd,#9aa1a7 18%,#5e656b 42%,#fff 46% 54%,#4b5157 58%,#8a9197 84%,#d5dade);border:1px solid #0a0b0c;box-shadow:0 5px 6px #000a}
+.real .bar.up b{position:absolute;bottom:-46px;left:0;right:0;pointer-events:auto;background:#0b1210;color:#7dffa0;border-radius:4px;line-height:26px;box-shadow:inset 0 1px 3px #000}
+/* looper, drums, tuner as hardware */
+.real #t-looper,.real #t-tuner{border-radius:16px;padding:14px;color:#fff;background:linear-gradient(110deg,#ffffff30,#0000 35%,#0003),#a3262b;box-shadow:inset 0 2px 1px #ffffff66,inset 0 -5px 8px #0005}.real #t-tuner{background:linear-gradient(110deg,#ffffff40,#0000 35%,#0003),#3d4852}
+.real #lbig{color:#fff;border:7px solid #17191c;background:radial-gradient(circle at 35% 28%,#ff9d8f,#d42a18 45%,#8e1408);box-shadow:0 0 0 4px #aeb5bb,0 9px 12px #000a}.real #lstate{background:#07110d;color:#7dffa0;border-radius:9px;padding:10px}
+.real .trio button{color:var(--ink);border:3px solid #15171a;background:linear-gradient(160deg,#fff,#aab1b7 55%,#d4d9dd)}
+.real #dcard{background:linear-gradient(110deg,#ffffff66,#0000 35%,#0002),#ded2b4}.real #mcard{background:linear-gradient(110deg,#ffffff30,#0000 35%,#0003),#8a5630;color:#fff}.real .tool select,.real .tool .sw:not([aria-pressed=true]),.real #t-tuner .sw:not([aria-pressed=true]),.tool .bar{color:var(--ink)}
+.real .tn{background:#07110d;color:#7dffa0;border-radius:12px;padding:12px;width:100%;flex:1;display:flex;flex-direction:column;justify-content:center;margin:0}
+.real .meter{background:repeating-linear-gradient(90deg,#0000 0 calc(5% - 3px),#07110d calc(5% - 3px) 5%),linear-gradient(90deg,#7a1d14 45%,#1d8a45 45% 55%,#7a1d14 55%)}.real .meter i{background:#fff!important;box-shadow:0 0 8px #fff}
+#gd{width:min(560px,94vw)}.gl>div{display:grid;grid-template-columns:84px 1fr;gap:12px;align-items:center;border-top:1px solid #d5ddd6;padding:7px 0;font-weight:700}.gl small{display:block;font-weight:500;color:var(--dim)}.gl .pic{height:62px}
+@media(min-width:700px){#chain{padding:8px}#chain button,#chain .on{height:auto;font-size:17px;gap:4px}#chain small{display:block;opacity:.85}.kn{font-size:clamp(11px,calc(100cqw/var(--w)*12.5),21px)}
+#panel{align-self:stretch}#volrow{grid-column:1;grid-row:2;min-height:52px}#volrow #vol,#volrow #volno{grid-area:auto;height:auto;min-height:52px}.fad{font-size:17px}.quick{grid-template-columns:1fr 1fr}}
+@media(max-height:500px) and (orientation:landscape){header{margin:0;border-radius:0 0 10px 10px}#chain{padding:3px;grid-template-columns:repeat(4,1fr)}#chain small{display:none}#chain button,#chain .on{font-size:12px}#volrow{min-height:36px}#volrow #vol,#volrow #volno{min-height:36px}#volrow{grid-template-columns:64px 1fr}
+.real .fad{grid-template-rows:30px minmax(0,1fr)}.fad{grid-template-columns:1fr!important;grid-template-rows:26px minmax(0,1fr) 28px 28px!important}.fad .bar{order:2!important}.fad button{order:3!important;height:28px}#t-mixer{display:grid;grid-template-columns:minmax(200px,34%) 1fr;grid-template-rows:auto auto auto 1fr;gap:6px}#t-mixer>#fads{grid-column:2;grid-row:1/5}#mbars{grid-template-columns:1fr}.real .bar.up{margin:12px 0 34px}.real .bar.up b{bottom:-32px;line-height:18px;font-size:13px}.real .bar.up i::before{height:22px;top:-11px}}
 </style>
 </head>
 <body><div id="app">
@@ -118,7 +171,7 @@ dialog button{background:var(--track)}#mnu{width:300px}#mnu button{width:100%;ma
 <header>
  <div class="logo"><img alt="" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0OCA0OCI+PHJlY3Qgd2lkdGg9IjQ4IiBoZWlnaHQ9IjQ4IiByeD0iOSIgZmlsbD0iIzEyMzU1YiIvPjxyZWN0IHg9IjciIHk9IjkiIHdpZHRoPSIzNCIgaGVpZ2h0PSIyMyIgcng9IjMiIGZpbGw9IiNmZmZmZmYiLz48cmVjdCB4PSIxMCIgeT0iMTIiIHdpZHRoPSIyOCIgaGVpZ2h0PSIxNyIgcng9IjEuNSIgZmlsbD0iIzEyMzU1YiIvPjxwYXRoIGQ9Ik0xOS41IDE2LjUgMTUgMjAuNWw0LjUgNE0yOC41IDE2LjVsNC41IDQtNC41IDRNMjYgMTUuNWwtNCAxMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZjVhNjIzIiBzdHJva2Utd2lkdGg9IjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxyZWN0IHg9IjIxLjUiIHk9IjMyIiB3aWR0aD0iNSIgaGVpZ2h0PSI0IiBmaWxsPSIjZmZmZmZmIi8+PHJlY3QgeD0iMTUiIHk9IjM2IiB3aWR0aD0iMTgiIGhlaWdodD0iMyIgcng9IjEuNSIgZmlsbD0iI2ZmZmZmZiIvPjwvc3ZnPgo=">Jordal EDB</div>
  <div><h1>BandBox Remote</h1><div id="status" role="status">Not connected</div></div>
- <div class="stamp">v0.3.1<br>2026-12-23 21:32</div><button id="menu">Menu</button>
+ <div class="stamp">v0.4.1<br>2026-12-23 22:32</div><button id="menu">Menu</button>
 </header>
 <button id="mon1" aria-live="polite" title="Tap to ping the amp" hidden><i id="led"></i><span id="mtext">Tap to ping the amp</span><b id="mms"></b></button>
 <div class="pre" id="pre" hidden><button id="prev" aria-label="Previous preset">‹</button><select id="preset" aria-label="Preset"></select><button id="next" aria-label="Next preset">›</button><button id="save">Save</button></div>
@@ -129,12 +182,13 @@ dialog button{background:var(--track)}#mnu{width:300px}#mnu button{width:100%;ma
   <div id="chain"></div>
   <div class="card" id="gate"><p><b>Load the preset to start editing.</b> The amp only reports saved settings, so loading makes the screen match what you hear. Unsaved changes on the amp are lost.</p><button class="go" id="load">Load preset</button></div>
   <div class="card" id="panel"></div>
-  <div class="card" id="volno" hidden>No guitar detected<button id="volre">Check again</button></div>
+  <div id="volrow"><button id="view">Sliders</button><div class="card" id="volno" hidden>No guitar detected<button id="volre">Check again</button></div></div>
  </section>
  <section id="t-mixer" hidden>
-  <div class="quick"><button class="sw" id="stem">Stem AI off</button><button id="noG">No guitar</button><button id="noV">No vocals</button><button id="allB">All back</button></div>
+  <div class="quick"><button class="sw" id="stem">Stem AI off</button><select id="part" aria-label="I practise"><option value="1">I practise guitar</option><option value="2">I practise vocals</option><option value="3">I practise drums</option></select></div>
+  <div id="modes" role="group" aria-label="Practise mode"><button data-m="all">Full song</button><button data-m="only">Hear only this part</button><button data-m="play">Mute it, I play</button></div>
   <p class="info" id="mixmsg" hidden></p>
-  <div id="fads"></div><div id="mbars"></div>
+  <div id="fads"></div><div id="mbars"><select id="mixes" aria-label="My mixes"></select></div>
  </section>
  <section id="t-looper" hidden>
   <button id="lbig">Record</button><p class="info" id="lstate">Empty</p>
@@ -152,12 +206,14 @@ dialog button{background:var(--track)}#mnu{width:300px}#mnu button{width:100%;ma
 <nav id="nav" role="tablist" hidden><button role="tab" data-t="sound" aria-selected="true">Tone</button><button role="tab" data-t="mixer" aria-selected="false">Mixer</button><button role="tab" data-t="looper" aria-selected="false">Loop</button><button role="tab" data-t="rhythm" aria-selected="false">Rhythm</button><button role="tab" data-t="tuner" aria-selected="false">Tuner</button></nav>
 </div>
 <dialog id="dlg"><h2 id="dt"></h2><form method="dialog"><input id="dn" aria-labelledby="dt" autocomplete="off"><div class="row"><button class="go" value="ok">OK</button><button value="no" formnovalidate>Cancel</button></div></form></dialog>
-<dialog id="mnu"><h2>Menu</h2><form method="dialog"><button type="button" class="tog" id="fbv"></button><button type="button" class="tog" id="fbs"></button><button id="full">Full screen</button><button id="saveas">Save as new preset</button><button id="rename">Rename preset</button><button id="disconnect">Disconnect</button><button id="about">About and changelog</button><button>Close menu</button></form></dialog>
+<dialog id="mnu"><h2>Menu</h2><form method="dialog"><button type="button" class="tog" id="fbv"></button><button type="button" class="tog" id="fbs"></button><button id="gear">Gear list</button><button id="full">Full screen</button><button id="saveas">Save as new preset</button><button id="rename">Rename preset</button><button id="disconnect">Disconnect</button><button id="about">About and changelog</button><button>Close menu</button></form></dialog>
+<dialog id="gd"><h2>Gear list</h2><p>The sounds in the amp and the style of gear they resemble. The drawings are our own designs.</p><div id="gl"></div><form method="dialog" class="row" style="margin-top:14px"><button class="go">Close</button></form></dialog>
 <dialog id="abt"><h2>About BandBox Remote</h2>
 <p>Controls the sound of a JBL BandBox Solo over Bluetooth. Made by Jordal EDB. Unofficial, not affiliated with JBL.</p>
 <p>Presets are saved in the amp, so you can start on one device and continue on another.</p>
 <p>The line under a model shows the style of gear it resembles. Brand names belong to their owners, who have no part in this app.</p>
-<p>Based on the open source project BandBox Studio. Stem AI commands come from Bandbox Stagehand. Both use the MIT license.</p>
+<p>Based on the open source project BandBox Studio. Stem AI commands come from Bandbox Stagehand. Both use the MIT license. Title font: Oleo Script (SIL Open Font License).</p>
+<h3>v0.4.1, 23 Dec 2026</h3><ul><li>Every amp, cabinet and pedal is drawn as real gear with knobs and foot switches</li><li>The Sliders button swaps the knobs for the wide bars, and back</li><li>Mixer with your own guitar, Solo, Mute, practise buttons and saved mixes</li><li>Gear list in the menu</li><li>The tuner stays on until you turn it off</li></ul>
 <h3>v0.3.1, 23 Dec 2026</h3><ul><li>Amp monitor: shows each change when the amp has confirmed it, with the answer time</li><li>The control you used flashes green, and a short sound plays. A red light and a low sound mean no answer</li><li>Tap the monitor to ping the amp</li><li>All amps, cabinets and effects now show the style of gear they resemble</li><li>Turn visual and sound feedback on or off in the menu</li></ul>
 <h3>v0.3.0, 23 Dec 2026</h3><ul><li>New simple layout that fits one screen on phone and iPad</li><li>Tap a tile to pick an amp or effect, tap it again to turn it on or off</li><li>Wide bars to drag, tap the number to type a value</li><li>Mixer for Stem AI: guitar, vocals, drums and others, plus music volume and key. The commands are proven on a BandBox Trio, not yet on a Solo</li><li>Arrows for presets and models</li><li>Full screen in the menu, where the browser allows it</li></ul>
 <h3>v0.2.1, 23 Dec 2026</h3><ul><li>Web version that can be opened on phone and iPad, and works offline after the first visit</li></ul>
@@ -278,7 +334,7 @@ function onFeature(f,v,hit){
   if(f===0x3445)applyReport(v);
   else if(f===0x3442&&!hit&&ready&&v[0]===CH&&info&&v[1]!==info.id)external();
   else if(f===0x3406&&v[0]===CH)showVol(v[2]);
-  else if(f===0x2D42||f===0x30C1||(f>=0x3081&&f<=0x3085))mixFeature(f,v);
+  else if(f===0x2D42||f===0x30C1||(f>=0x3080&&f<=0x3085))mixFeature(f,v);
   else if(f===0x3140){loop.rec=v[0];showLoop()}
   else if(f===0x3143){loop.len=le(v);showLoop()}
   else if(f===0x3145){loop.play=v[0];showLoop()}
@@ -360,14 +416,137 @@ async function saveAs(name){
   toast("Saved as "+name);
 }
 
+/* ---------- gear drawings: our own designs, with textures made once at start ---------- */
+const GEARDEFS=(()=>{let s=7;const R=()=>(s=(s*16807)%2147483647)/2147483647;let defs="";
+  const tile=(id,w,h,draw)=>{const c=document.createElement("canvas");c.width=w*2;c.height=h*2;const x=c.getContext("2d");x.scale(2,2);draw(x,w,h);
+    defs+='<pattern id="t-'+id+'" width="'+w+'" height="'+h+'" patternUnits="userSpaceOnUse"><image width="'+w+'" height="'+h+'" href="'+c.toDataURL()+'"/></pattern>'};
+  const wrap=(w,h,f)=>{for(const a of [-w,0,w])for(const b of [-h,0,h])f(a,b)};
+  tile("tolex",90,90,(x,w,h)=>{x.lineCap="round";for(let i=0;i<620;i++){const a=R()*w,b=R()*h,l=1+R()*2.4,t=R()*3;wrap(w,h,(p,q)=>{for(const [o,c] of [[.5,"rgba(0,0,0,.42)"],[-.3,"rgba(255,255,255,.20)"]]){x.strokeStyle=c;x.lineWidth=1.1;x.beginPath();x.moveTo(a+p+o,b+q+o);x.lineTo(a+p+o+Math.cos(t)*l,b+q+o+Math.sin(t)*l);x.stroke()}})}});
+  tile("tweed",12,12,(x)=>{x.fillStyle="#d8ab5c";x.fillRect(0,0,12,12);x.lineWidth=1.5;for(let i=-12;i<24;i+=3){x.strokeStyle=(i/3)%2?"#8d5a22":"#f0cf8c";x.beginPath();x.moveTo(i,0);x.lineTo(i+12,12);x.stroke()}x.fillStyle="rgba(70,35,8,.35)";for(let i=0;i<12;i+=2)x.fillRect(0,i,12,.7)});
+  tile("weave",6,6,(x)=>{for(const [a,b] of [[0,0],[3,3]]){x.fillStyle="rgba(255,255,255,.30)";x.fillRect(a,b,3,1.3);x.fillStyle="rgba(0,0,0,.38)";x.fillRect(a,b+1.7,3,1.3)}for(const [a,b] of [[3,0],[0,3]]){x.fillStyle="rgba(255,255,255,.18)";x.fillRect(a,b,1.2,3);x.fillStyle="rgba(0,0,0,.45)";x.fillRect(a+1.8,b,1.2,3)}});
+  tile("wood",360,300,(x,w,h)=>{for(let i=0;i<330;i++){const y=R()*h,a=1+R()*5,p=R()*6,d=R()<.7;x.strokeStyle=d?"rgba(45,18,4,"+(.08+R()*.28)+")":"rgba(255,220,160,"+R()*.2+")";x.lineWidth=.4+R()*1.5;x.beginPath();for(let k=0;k<=w;k+=12)x.lineTo(k,y+Math.sin(k/70+p)*a+Math.sin(k/23+p)*.6);x.stroke()}});
+  tile("brush",220,160,(x,w,h)=>{for(let i=0;i<900;i++){x.fillStyle=(R()<.5?"rgba(255,255,255,":"rgba(0,0,0,")+R()*.13+")";const l=30+R()*170,a=R()*w,b=R()*h;x.fillRect(a,b,l,.5);x.fillRect(a-w,b,l,.5)}});
+  tile("hammer",80,80,(x,w,h)=>{for(let i=0;i<150;i++){const a=R()*w,b=R()*h,r=2+R()*4;wrap(w,h,(p,q)=>{const g=x.createRadialGradient(a+p-r/3,b+q-r/3,0,a+p,b+q,r);g.addColorStop(0,"rgba(255,255,255,.22)");g.addColorStop(.7,"rgba(255,255,255,0)");g.addColorStop(1,"rgba(0,0,0,.20)");x.fillStyle=g;x.beginPath();x.arc(a+p,b+q,r,0,7);x.fill()})}});
+  tile("spark",100,100,(x,w,h)=>{for(let i=0;i<1300;i++){x.fillStyle=R()<.6?"rgba(255,255,255,"+R()*.75+")":"rgba(0,0,0,"+R()*.35+")";const z=.4+R()*.9;x.fillRect(R()*w,R()*h,z,z)}});
+  tile("mesh",8,8,(x)=>{x.fillStyle="#6d7278";x.fillRect(0,0,8,8);x.fillStyle="#0b0c0e";for(const [a,b] of [[2,2],[6,6]]){x.beginPath();x.arc(a,b,1.75,0,7);x.fill()}x.globalCompositeOperation="destination-out";x.globalAlpha=.55;for(const [a,b] of [[2,2],[6,6]]){x.beginPath();x.arc(a,b,1.75,0,7);x.fill()}});
+  const st=(...a)=>a.map(([o,c,q=1])=>'<stop offset="'+o+'" stop-color="'+c+'" stop-opacity="'+q+'"/>').join("");
+  const lin=(id,v,...a)=>'<linearGradient id="'+id+'" '+(v?'x2="0" y2="1"':'x2="1" y2="1"')+'>'+st(...a)+'</linearGradient>',rad=(id,at,...a)=>'<radialGradient id="'+id+'" '+at+'>'+st(...a)+'</radialGradient>';
+  defs+=lin("g-shade",1,[0,"#fff",.34],[.09,"#fff",.06],[.55,"#000",0],[1,"#000",.42])+lin("g-side",0,[0,"#fff",.16],[.4,"#fff",0],[1,"#000",.24])
+   +lin("g-chrome",1,[0,"#fdfefe"],[.28,"#aeb5bb"],[.5,"#70777e"],[.55,"#e9edf0"],[1,"#8b9299"])+lin("g-spun",0,[0,"#8f969c"],[.2,"#fff"],[.4,"#90979d"],[.6,"#d9dee1"],[.8,"#fff"],[1,"#7c838a"])
+   +lin("g-black",0,[0,"#5a5e64"],[.35,"#24272b"],[1,"#08090a"])+lin("g-cream",0,[0,"#fffdf2"],[.5,"#e9dcb8"],[1,"#a8976b"])+lin("g-knobwood",0,[0,"#d79a5c"],[.5,"#94562a"],[1,"#4d280f"])
+   +rad("g-dome",'cx=".36" cy=".3" r=".8"',[0,"#fff"],[.3,"#c7cdd2"],[.75,"#747b82"],[1,"#33383d"])+rad("g-hole",'cx=".5" cy=".4" r=".65"',[0,"#000"],[.8,"#17191c"],[1,"#3a3f45"])
+   +rad("g-cone",'cx=".5" cy=".5" r=".5"',[0,"#1c1e21"],[.35,"#43474c"],[.75,"#26282c"],[1,"#0e0f11"])+rad("g-cap",'cx=".38" cy=".32" r=".75"',[0,"#83888e"],[.5,"#3a3e43"],[1,"#141618"])
+   +rad("g-glow",'',[0,"#ffb347",.95],[.4,"#ff6a14",.45],[1,"#ff4a00",0])+rad("g-under",'',[0,"#000",.62],[.7,"#000",.3],[1,"#000",0])+lin("g-glass",1,[0,"#fff",.38],[.45,"#fff",.08],[.46,"#fff",0],[1,"#fff",0]);
+  // knobs, 76 x 76, pointing up
+  const teeth=(r,n,d)=>{let p="";for(let i=0;i<n*2;i++){const a=Math.PI*i/n,q=i%2?r:r-d;p+=(i?"L":"M")+(38+q*Math.sin(a)).toFixed(1)+" "+(38-q*Math.cos(a)).toFixed(1)}return p+"Z"};
+  const under='<ellipse cx="40" cy="44" rx="29" ry="28" fill="url(#g-under)"/>';
+  const K={
+   skirt:[under+'<circle cx="38" cy="38" r="25" fill="url(#g-black)" stroke="#000"/><path d="'+teeth(17.5,26,1.6)+'" fill="#17191c" stroke="#000" stroke-width=".6"/><circle cx="38" cy="38" r="12.5" fill="url(#g-spun)" stroke="#555" stroke-width=".6"/>','<path d="M38 24V14" stroke="#fff" stroke-width="3" stroke-linecap="round"/>'],
+   chrome:[under+'<path d="'+teeth(24,46,1.4)+'" fill="url(#g-chrome)" stroke="#40464c" stroke-width=".7"/><circle cx="38" cy="38" r="19.5" fill="url(#g-spun)" stroke="#6d747b" stroke-width=".7"/><circle cx="38" cy="38" r="13" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width=".6"/>','<path d="M38 30V17" stroke="#15181b" stroke-width="3.2" stroke-linecap="round"/>'],
+   black:[under+'<path d="'+teeth(24,20,2.4)+'" fill="url(#g-black)" stroke="#000" stroke-width=".8"/><circle cx="38" cy="38" r="17.5" fill="url(#g-black)" stroke="#5c6167" stroke-width=".7"/>','<path d="M38 36V15" stroke="#fff" stroke-width="3.2" stroke-linecap="round"/>'],
+   cream:[under+'<path d="'+teeth(24,20,2.2)+'" fill="url(#g-cream)" stroke="#6b5c36" stroke-width=".8"/><circle cx="38" cy="38" r="17" fill="url(#g-cream)" stroke="#8d7c4f" stroke-width=".7"/>','<path d="M38 36V15" stroke="#2a2114" stroke-width="3.2" stroke-linecap="round"/>'],
+   wood:[under+'<circle cx="38" cy="38" r="24" fill="url(#g-knobwood)" stroke="#2c1507"/><circle cx="38" cy="38" r="24" fill="url(#t-wood)"/><circle cx="38" cy="38" r="18" fill="none" stroke="#ffd9a6" stroke-opacity=".35"/>','<path d="M38 33V17" stroke="#fff3da" stroke-width="3.2" stroke-linecap="round"/>'],
+   beak:[under+'<circle cx="38" cy="38" r="20" fill="url(#g-black)" stroke="#000"/>','<path d="M38 11C42 20 45 26 45 36L43.500 56Q38 62 32.500 56L31 36C31 26 34 20 38 11Z" fill="url(#g-black)" stroke="#000" stroke-width=".8"/><path d="M38 14V34" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/><path d="M34 36L35 55" stroke="#fff" stroke-opacity=".22" stroke-width="2"/>'],
+   beakc:[under+'<circle cx="38" cy="38" r="20" fill="url(#g-cream)" stroke="#6b5c36"/>','<path d="M38 11C42 20 45 26 45 36L43.500 56Q38 62 32.500 56L31 36C31 26 34 20 38 11Z" fill="url(#g-cream)" stroke="#5f5130" stroke-width=".9"/><path d="M38 14V34" stroke="#2a2114" stroke-width="2.4" stroke-linecap="round"/>']};
+  for(const k in K)defs+='<g id="k-'+k+'">'+K[k][0]+'</g><g id="p-'+k+'">'+K[k][1]+'</g>';
+  document.body.insertAdjacentHTML("afterbegin",'<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>'+defs+'</defs></svg>');
+  return true})();
+const rc=(x,y,w,h,r,f,e="")=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+r+'" fill="'+f+'" '+e+'/>';
+const U=n=>"url(#"+n+")";
+const screw=(x,y,a=30,r=5)=>'<g transform="translate('+x+' '+y+') rotate('+a+')"><circle r="'+r+'" fill="url(#g-dome)" stroke="#22262a" stroke-width=".7"/><path d="M'+(-r*.65)+' 0H'+r*.65+'M0 '+(-r*.65)+'V'+r*.65+'" stroke="#1b1e21" stroke-width="1.3"/></g>';
+const lamp=(x,y,on,c,r=7)=>(on?'<circle cx="'+x+'" cy="'+y+'" r="'+r*3+'" fill="'+c+'" opacity=".28"/>':"")+'<circle cx="'+x+'" cy="'+y+'" r="'+(r+2.500)+'" fill="url(#g-chrome)" stroke="#2a2e32" stroke-width=".7"/><circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+(on?c:"#3a1713")+'"/><ellipse cx="'+(x-r*.25)+'" cy="'+(y-r*.35)+'" rx="'+r*.45+'" ry="'+r*.3+'" fill="#fff" opacity="'+(on?.85:.25)+'"/>';
+const mini=(st,x,y,s,a)=>'<g transform="translate('+(x-38*s)+' '+(y-38*s)+') scale('+s+')"><use href="#k-'+st+'"/><g transform="rotate('+a+' 38 38)"><use href="#p-'+st+'"/></g></g>';
+/* amps: form, covering, colour, cloth colour, panel colour, panel ink, knobs, trim */
+const AMPS={
+"American Clean":["combo","tolex","#27496d","#c9ced2","#dfe3e6","#15202c","skirt","#e9edf0"],
+"Jazz Sound":["combo","tolex","#6b1f34","#23252a","#efe3c4","#2c1a12","chrome","#d9b76a"],
+"Yellow Tweed":["combo","tweed","#d8ab5c","#6a4427","#c9ced2","#1d1a14","beak","#5a3518"],
+"UK Crunch":["head","tolex","#234a38","#d8d2bf","#b8703f","#1f0f06","cream","#f1e7cd"],
+"British Lead":["head","tolex","#8e1f22","#1d1e21","#1b1d20","#f5f1e6","chrome","#d8dde1"],
+"Vintage Drive":["combo","tolex","#6d4527","#dcc48e","#efe6cb","#33200f","beakc","#f3e6c0"],
+"American Gain Stack":["head","wood","#8a5328","mesh","#24272b","#f3efe4","chrome","#c7cdd2"],
+"US Metal":["head","tolex","#1b1c1f","mesh","#565c63","#ffffff","black","#c33a2a"],
+"Bass Amp":["head","tolex","#5b646d","#17191c","#cfd5d9","#14181c","black","#eef1f3"],
+"Acoustic Amp":["combo","wood","#c98a48","#e4d5b1","#3b2415","#fbeed2","wood","#5b3318"],
+"Studio Bass":["rack","brush","#2a2d31","mesh","#33373c","#f2f5f7","chrome","#c7cdd2"]};
+/* cabinets: covering, colour, cloth colour, trim */
+const CABS={"Champion 1x8":["tolex","#b99a68","#6a4427","#4c2f18"],"Voks 2x12":["tolex","#3a2a4d","#b9a27c","#e3c274"],"TR65 2x12":["tolex","#27496d","#c9ced2","#e9edf0"],"UK 2550 2x12":["tolex","#39424b","#8d9aa5","#e9edf0"],"BM59 4x10":["tweed","#d8ab5c","#7a4f2c","#5a3518"],"Tanger 4x12":["tolex","#1f6a63","#dccfa9","#f1e7cd"],"UK 1960 4x12":["tolex","#234a38","#2b2d30","#d8d2bf"],"6505 4x12":["tolex","#26282b","mesh","#c33a2a"],"Mebo 4x12":["wood","#8a5328","#2c2520","#c7cdd2"],"M Bass 2x10":["tolex","#5b646d","mesh","#cfd5d9"],"A Bass 8x10":["tolex","#30343f","#9aa3ad","#eef1f3"],"JC120 2x12":["tolex","#6b1f34","#23252a","#d9b76a"]};
+/* pedals: colour, finish, ink, knobs, foot switch, lamp, motif colour */
+const PEDS={
+"Noise Gate":["#d9dde0","brush","#1c2228","black","dome","#ff4a35","#7b8791"],"Gate":["#6e7b88","hammer","#ffffff","cream","dome","#ff4a35","#cfd9e2"],"Compressor":["#2763a8","spark","#ffffff","chrome","pad","#ff4a35","#9fcbf5"],
+"Auto-Wah":["#e8751a","hammer","#231004","skirt","dome","#ffe14a","#ffd9a8"],"Touch-Wah":["#d9b01c","spark","#231c04","black","dome","#ff4a35","#7d5f00"],"Precision Drive":["#c9242c","brush","#ffffff","black","dome","#7dff6a","#ffc2b8"],
+"Echo Phase":["#f0ece0","hammer","#2a1c38","black","dome","#ff4a35","#8a5fb5"],"Green Phaser":["#2f8f4e","spark","#ffffff","cream","dome","#ff4a35","#c6f0b8"],"Notch Phaser":["#4a3d7c","hammer","#ffffff","chrome","dome","#6ad9ff","#c4b5ff"],"Minivibe":["#7a2f6b","spark","#ffffff","cream","dome","#ff4a35","#ffb9ec"],"Tremolo":["#b98a4c","wood","#241204","cream","dome","#ff4a35","#4b2609"],"Chorus":["#2c9bb0","spark","#ffffff","chrome","dome","#ff4a35","#c4f4fb"],"Retro Shiver":["#e7a9b6","hammer","#3b1420","black","dome","#ff4a35","#a8445e"],"Jetter Flanger":["#3c4753","brush","#ffffff","skirt","dome","#ff9a2e","#ffb35c"],"Grand Vibrato":["#91a83a","hammer","#182004","black","dome","#ff4a35","#4c5c12"],
+"Pure Echo":["#f4f5f6","hammer","#1d2a38","chrome","dome","#39b7ff","#3e8fce"],"Analog Echo":["#7c4a2a","spark","#ffffff","cream","dome","#ff4a35","#ffcf9a"],"Echopress 900":["#25736a","hammer","#ffffff","black","dome","#ff4a35","#a7ece0"],"Sweep Echo":["#33406f","spark","#ffffff","chrome","dome","#ff4a35","#ffd35c"],"Sweet Echo":["#c94f7c","hammer","#ffffff","cream","dome","#ff4a35","#ffd6e4"],
+"Reverb":["#1f2a4d","spark","#ffffff","chrome","dome","#6ad9ff","#9db8ff"]};
+const knobOf=m=>(m.slot===3?AMPS[m.name]&&AMPS[m.name][6]:PEDS[m.name]&&PEDS[m.name][3])||"black";
+const inkOf=m=>m.slot===3?AMPS[m.name][5]:PEDS[m.name][2];
+/* where each knob sits: [centre x, top, cell width] in drawing units */
+function cells(m){
+  const n=m.params.length;if(m.slot===3)return m.params.map((_,i)=>[79+i*58,31,57]);
+  const w=n>3?344/n:78;return m.params.map((_,i)=>[(n>3?186:132)+(i-(n-1)/2)*w,n>3?22+Math.max(0,(80-w)/3):19,Math.min(w,80)-1]);
+}
+const size=m=>m.slot===3?[360,{combo:262,head:222,rack:190}[AMPS[m.name][0]]]:m.slot===4?({"1":[240,240],"2":[360,208],"4":[360,352],"8":[232,430]})[m.name.match(/(\d)x\d+$/)[1]]:[m.params.length>3?372:264,252];
+const cover=(x,y,w,h,r,t,c)=>rc(x,y,w,h,r,c)+rc(x,y,w,h,r,U("t-"+t))+rc(x,y,w,h,r,U("g-shade"))+rc(x,y,w,h,r,U("g-side"))+rc(x+1,y+1,w-2,h-2,r,"none",'stroke="#fff" stroke-opacity=".22"')+rc(x,y,w,h,r,"none",'stroke="#000" stroke-opacity=".6"');
+const corner=(x,y,a)=>'<g transform="translate('+x+' '+y+') rotate('+a+')"><path d="M0 9Q0 0 9 0H27Q23 8 14 10Q9 13 8 27H0Z" fill="url(#g-chrome)" stroke="#33383d" stroke-width=".7"/><circle cx="9" cy="9" r="2.200" fill="#4a5056"/></g>';
+const corners=(x,y,w,h)=>corner(x,y,0)+corner(x+w,y,90)+corner(x+w,y+h,180)+corner(x,y+h,270);
+const cloth=(x,y,w,h,c,q=1)=>c==="mesh"?rc(x,y,w,h,5,U("t-mesh"))+rc(x,y,w,h,5,U("g-side")):rc(x,y,w,h,5,c,'opacity="'+q+'"')+rc(x,y,w,h,5,U("t-weave"));
+const inset=(x,y,w,h)=>'<path d="M'+x+' '+(y+h)+'V'+y+'H'+(x+w)+'" fill="none" stroke="#000" stroke-opacity=".6" stroke-width="5"/>';
+const strap=y=>'<path d="M112 '+(y+4)+'Q118 '+(y-13)+' 138 '+(y-13)+'H222Q242 '+(y-13)+' 248 '+(y+4)+'" fill="none" stroke="#15171a" stroke-width="10" stroke-linecap="round"/><path d="M118 '+(y-3)+'Q124 '+(y-15)+' 139 '+(y-15)+'H221Q236 '+(y-15)+' 242 '+(y-3)+'" fill="none" stroke="#fff" stroke-opacity=".28" stroke-width="1.500"/>'+rc(100,y-3,24,9,3,U("g-chrome"),'stroke="#333" stroke-width=".6"')+rc(236,y-3,24,9,3,U("g-chrome"),'stroke="#333" stroke-width=".6"');
+const plate=(t,x,y,w,ink,bg)=>rc(x-w/2,y-13,w,26,4,bg,'stroke="#000" stroke-opacity=".5"')+rc(x-w/2,y-13,w,26,4,U("t-brush"))+rc(x-w/2,y-13,w,12,4,"#fff",'opacity=".25"')+'<text x="'+x+'" y="'+(y+6)+'" text-anchor="middle" font-family="Badge,Georgia,serif" font-weight="700" font-size="17" fill="'+ink+'">'+t+'</text>';
+const tube=(x,y,on)=>(on?'<ellipse cx="'+x+'" cy="'+(y+4)+'" rx="34" ry="42" fill="url(#g-glow)"/>':"")+'<path d="M'+(x-11)+' '+(y+26)+'V'+(y-14)+'Q'+(x-11)+' '+(y-27)+' '+x+' '+(y-28)+'Q'+(x+11)+' '+(y-27)+' '+(x+11)+' '+(y-14)+'V'+(y+26)+'Z" fill="#cfd8de" fill-opacity=".16" stroke="#e6edf2" stroke-opacity=".5"/>'+rc(x-6,y-14,12,30,2,on?"#5a3423":"#3a3e43",'stroke="#111" stroke-width=".6"')+'<path d="M'+(x-3)+' '+(y+13)+'V'+(y-11)+'M'+(x+3)+' '+(y+13)+'V'+(y-11)+'" stroke="'+(on?"#ffc46b":"#666")+'" stroke-width="1.700"/><ellipse cx="'+x+'" cy="'+(y-22)+'" rx="8" ry="5" fill="#dfe6ea" opacity=".55"/>'+rc(x-13,y+25,26,7,2,"#111");
+const speaker=(x,y,r)=>{let s="";for(let i=0;i<8;i++){const a=Math.PI*(i/4+.125);s+='<circle cx="'+(x+Math.cos(a)*r*.95).toFixed(1)+'" cy="'+(y+Math.sin(a)*r*.95).toFixed(1)+'" r="'+r*.035+'" fill="#c9cfd4"/>'}
+  const c=(q,f,e="")=>'<circle cx="'+x+'" cy="'+y+'" r="'+r*q+'" fill="'+f+'" '+e+'/>';return c(1.02,"#000")+c(1,"#24272b",'stroke="#7d848a" stroke-width="1.500"')+s+c(.88,"#0c0d0f")+c(.84,U("g-cone"),'stroke="#54595f" stroke-width="2"')+[.76,.7,.62,.54,.46].map(q=>c(q,"none",'stroke="#000" stroke-opacity=".45" stroke-width="1.200"')).join("")+c(.3,U("g-cap"),'stroke="#000" stroke-width=".8"')};
+/* our own small motif for each family of pedals */
+function motif(m,y,c){
+  const g=(d,w=3,o=.75)=>'<path d="'+d+'" fill="none" stroke="'+c+'" stroke-width="'+w+'" opacity="'+o+'" stroke-linecap="round" stroke-linejoin="round"/>',w=(a,f,dy)=>{let p="";for(let x=34;x<=294;x+=5)p+=(p?"L":"M")+x+" "+(y+dy+Math.sin((x-34)/f)*a).toFixed(1);return p};
+  if(m.slot===0){let p="";for(let i=0;i<14;i++){const h=i%7<3?13:3;p+="M"+(34+i*20)+" "+(y-h)+"V"+(y+h)}return g(p,6,.6)}
+  if(m.slot===1)return g("M34 "+(y-14)+"Q164 "+(y+10)+" 294 "+(y-14)+"M34 "+(y+14)+"Q164 "+(y-10)+" 294 "+(y+14),4);
+  if(m.slot===2)return m.name==="Precision Drive"?g("M34 "+y+"H96L108 "+(y-15)+"L126 "+(y+15)+"L144 "+(y-15)+"L162 "+(y+15)+"L180 "+(y-15)+"L198 "+(y+15)+"L216 "+(y-15)+"L230 "+y+"H294",4):[0,8,16].map((d,i)=>g("M"+(70+d)+" "+(y+15)+"Q164 "+(y-42+d*2)+" "+(258-d)+" "+(y+15),5,.8-i*.2)).join("");
+  if(m.slot===5)return [0,1,2].map(i=>g(w(11-i*2,9+m.alg%5*3,i*5-5),2.500,.85-i*.25)).join("");
+  if(m.slot===6)return [0,1,2,3,4,5].map(i=>'<circle cx="'+(50+i*45)+'" cy="'+y+'" r="'+(14-i*1.9)+'" fill="none" stroke="'+c+'" stroke-width="4" opacity="'+(.9-i*.14)+'"/>').join("");
+  return [0,1,2,3,4].map(i=>g("M"+(164-24-i*24)+" "+(y+14)+"A"+(24+i*24)+" "+(12+i*6)+" 0 0 1 "+(164+24+i*24)+" "+(y+14),3,.9-i*.16)).join("");
+}
+function art(m,on,small){
+  const [W,H]=size(m),ks=small&&m.params.length?cells(m).map(([x,y,w],i)=>mini(knobOf(m),x,y+w*.45,w*.98/76,-70+((i*67)%150))).join(""):"";let s="";
+  if(m.slot===3){
+    const [form,tex,col,cl,pc,,,tr]=AMPS[m.name],panel=(x,y,w,h)=>rc(x,y,w,h,5,pc,'stroke="#000" stroke-opacity=".7"')+rc(x,y,w,h,5,U("t-brush"))+rc(x,y,w,h,5,U("g-side"))+rc(x+3,y+3,w-6,h-6,4,"none",'stroke="'+AMPS[m.name][5]+'" stroke-opacity=".35"');
+    if(form==="rack"){
+      s=cover(2,12,356,H-16,5,tex,col)+panel(24,22,312,98)+[[13,30],[13,H-22],[347,30],[347,H-22]].map(p=>rc(p[0]-6,p[1]-4,12,8,4,"#000")+screw(p[0],p[1],20,4)).join("")
+       +rc(24,126,312,H-138,4,"#0c0d0f")+rc(30,131,96,H-148,4,on?"#ffe3a0":"#8d8468")+'<path d="M42 164Q78 134 114 164" fill="none" stroke="#222" stroke-width="1.500"/><path d="M96 149Q106 154 114 164" fill="none" stroke="#c22" stroke-width="3"/><path d="M78 '+(H-19)+'L'+(on?96:48)+' 146" stroke="#111" stroke-width="1.700"/>'+rc(30,131,96,H-148,4,U("g-glass"))+cloth(136,131,192,H-148,"mesh")+plate(m.name,232,152,122,"#fff","#33373c");
+      return svg();
+    }
+    s=strap(17)+cover(2,18,356,H-22,11,tex,col)+panel(16,27,328,102);
+    const y=138,h=H-y-18;
+    if(form==="combo")s+=rc(15,y-1,330,h+2,7,"#0b0c0e")+'<g>'+speaker(180,y+h/2,h*.46)+'</g>'+cloth(19,y+3,322,h-6,cl,.86)+inset(19,y+3,322,h-6)+rc(16,y,328,h,7,"none",'stroke="'+tr+'" stroke-width="3.500"')+plate(m.name,cl==="mesh"?180:92,y+24,136,"#fff","#24272b");
+    else s+=rc(15,y-1,330,h+2,6,"#0b0c0e")+(cl==="mesh"||1?[52,98,262,308].map(x=>tube(x,y+h/2+1,on)).join(""):"")+(cl==="mesh"?'<g opacity=".55">'+cloth(18,y+2,324,h-4,"mesh")+'</g>':'<g opacity=".42">'+cloth(18,y+2,324,h-4,cl)+'</g>')+rc(16,y,328,h,6,"none",'stroke="'+tr+'" stroke-width="3"')+plate(m.name,180,y+h/2,m.name.length>14?168:132,"#fff","#24272b");
+    s+=corners(2,18,356,H-22);
+  }else if(m.slot===4){
+    const [tex,col,cl,tr]=CABS[m.name],n=+m.name.match(/(\d)x\d+$/)[1],[c,r]={1:[1,1],2:[2,1],4:[2,2],8:[2,4]}[n],iw=W-40,ih=H-40,R=Math.min(iw/c,ih/r)*.46;
+    s=cover(2,2,W-4,H-4,11,tex,col)+rc(18,18,W-36,H-36,7,"#0b0c0e");
+    for(let i=0;i<n;i++)s+=speaker(20+iw/c*(i%c+.5),20+ih/r*(Math.floor(i/c)+.5),R);
+    s+=cl==="mesh"?'<g opacity=".5">'+cloth(21,21,W-42,H-42,cl)+'</g>':cloth(21,21,W-42,H-42,cl,.55);
+    s+=inset(21,21,W-42,H-42)+rc(18,18,W-36,H-36,7,"none",'stroke="'+tr+'" stroke-width="3.500"')+corners(2,2,W-4,H-4)+plate(m.name,W/2,H-39,Math.min(W-60,134),"#fff","#24272b");
+  }else{
+    const [col,fin,ink,,,led,mo]=PEDS[m.name],cx=W/2,my=137,jy=112,fy=207;
+    const jack=x=>rc(x,jy-15,15,30,3,U("g-chrome"),'stroke="#2c3035" stroke-width=".7"')+[-9,-3,3,9].map(d=>'<path d="M'+x+' '+(jy+d)+'h15" stroke="#4c5258" stroke-width="1"/>').join("");
+    s=jack(1)+jack(W-16)+cover(14,4,W-28,H-10,17,fin,col)+rc(21,10,W-42,H-24,12,"none",'stroke="#fff" stroke-opacity=".3" stroke-width="1.500"')
+     +[[30,20],[W-30,20],[30,H-22],[W-30,H-22]].map((p,i)=>screw(p[0],p[1],i*37,4)).join("")+'<g transform="translate('+cx+' 0) scale('+(W-68)/260+' 1) translate(-164 0)">'+motif(m,my,mo)+'</g>'
+     +'<text x="'+cx+'" y="173" text-anchor="middle" font-family="Badge,Georgia,serif" font-weight="700" font-size="23" fill="'+ink+'">'+m.name+'</text>'+lamp(cx+58,fy,on,led,6)
+     +'<ellipse cx="'+(cx+4)+'" cy="'+(fy+6)+'" rx="35" ry="31" fill="url(#g-under)"/><path d="M'+[0,1,2,3,4,5].map(i=>(cx+28*Math.cos(i*Math.PI/3)).toFixed(1)+" "+(fy+28*Math.sin(i*Math.PI/3)).toFixed(1)).join("L")+'Z" fill="url(#g-chrome)" stroke="#33383d"/><circle cx="'+cx+'" cy="'+fy+'" r="21" fill="url(#g-spun)" stroke="#4a5056"/><circle cx="'+cx+'" cy="'+(fy-2)+'" r="16.500" fill="url(#g-dome)" stroke="#5b6269" stroke-width=".7"/>';
+  }
+  return svg();
+  function svg(){if(m.slot===3)s+=lamp(32,68,on,AMPS[m.name][0]==="combo"?"#ff3b26":"#ffb02e",7)+'<text x="32" y="96" text-anchor="middle" font-size="11" font-weight="600" fill="'+AMPS[m.name][5]+'">Power</text>';
+    return '<svg class="art" viewBox="0 0 '+W+' '+H+'" aria-hidden="true">'+s+ks+'</svg>'}
+}
+
 /* ---------- drawing ---------- */
 const SHORT=["Gate","Comp","Drive","Amp","Cab","Mod","Delay","Reverb"];
 // The style of gear each model resembles.
 const LIKE={"0:0":"Classic noise gate","28:0":"Studio noise gate","1:0":"Studio compressor","2:0":"Automatic wah","3:0":"Mu-Tron III style","4:0":"Horizon Precision Drive style",
 "6:0":"Fender Twin Reverb style","6:1":"Roland JC-120 style","6:2":"Fender Tweed Bassman style","6:3":"Marshall Plexi style","6:4":"Marshall JCM800 style","6:5":"Vintage tube amp","6:6":"Mesa/Boogie Mark style","6:7":"Mesa/Boogie Rectifier style","6:8":"Tube bass amp","29:0":"Acoustic guitar amp","30:0":"Studio bass preamp",
 "8:0":"Fender Champ style","8:1":"Vox AC30 style","8:2":"Fender '65 Twin Reverb style","8:3":"Marshall Silver Jubilee style","8:4":"Fender '59 Bassman style","8:5":"Orange 4x12 style","8:6":"Marshall 1960 style","8:7":"Peavey 6505 style","8:8":"Mesa/Boogie 4x12 style","8:9":"Markbass 2x10 style","8:10":"Ampeg SVT 8x10 style","8:11":"Roland JC-120 style",
-"14:0":"MXR Phase 90 style","15:0":"Ibanez PT9 style","17:0":"Classic notch phaser","18:0":"Uni-Vibe style","19:0":"Tube amp tremolo","11:0":"Classic chorus","12:0":"Vintage vibrato","13:0":"Classic jet flanger","9:0":"Classic vibrato",
-"20:0":"Clean digital delay","21:0":"Boss DM-2 style","22:0":"Maestro Echoplex style","23:0":"Memory Man style","24:0":"Warm delay","27:0":"Studio reverb"};
+"14:0":"MXR Phase 90 style","15:0":"Boss PH-1 style","17:0":"Classic notch phaser","18:0":"Voodoo Lab Micro Vibe style","19:0":"Tube amp tremolo","11:0":"Classic chorus","12:0":"Vintage vibrato","13:0":"Classic jet flanger","9:0":"Boss CE-1 vibrato style",
+"20:0":"Clean digital delay","21:0":"Classic analog delay","22:0":"Maxon AD900 style","23:0":"Memory Man style","24:0":"Boss DM-2 style","27:0":"Studio reverb"};
 let sel=3;
 const el=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=text;return e};
 // A wide bar. Dragging is relative, so a stray tap never makes the sound jump. Tap the number to type a value.
@@ -388,7 +567,7 @@ function bar(name,o,on){
 }
 const pusher=fn=>{let n=null,b=false;return async v=>{n=v;if(b)return;b=true;while(n!==null&&link){const x=n;n=null;await guard(()=>fn(x))}n=null;b=false}};
 const ordered=()=>[...presets.filter(x=>x.id>=51),...presets.filter(x=>x.id<51)];
-function setDirty(d){dirty=d;const own=info&&info.id>=51,b=$("save");b.disabled=!ready||!info||!d;b.textContent=!d?"Saved":own?"Save":"Save as";document.title=(d?"* ":"")+"BandBox Remote v0.3.1"}
+function setDirty(d){dirty=d;const own=info&&info.id>=51,b=$("save");b.disabled=!ready||!info||!d;b.textContent=!d?"Saved":own?"Save":"Save as";document.title=(d?"* ":"")+"BandBox Remote v0.4.1"}
 let tab="sound";
 function showTab(){for(const b of $("nav").children){const on=b.dataset.t===tab;b.setAttribute("aria-selected",on);$("t-"+b.dataset.t).hidden=!on||!link||!info}}
 function render(){
@@ -412,7 +591,7 @@ function render(){
 }
 function drawTile(s){
   const b=$("b"+s.slot);if(!b)return;const m=MODEL[s.alg+":"+s.cfg],on=s.bypass===0;
-  b.className=on?"on":"";b.textContent=SHORT[s.slot]||"Block "+s.slot;b.append(el("small","",m?m.name:"Unknown"));
+  b.className=on?"on":"";b.textContent="";const pc=el("span","pic");if(m)pc.innerHTML=art(m,on,true);b.append(pc,el("span","cap",SHORT[s.slot]||"Block "+s.slot),el("small","",m?m.name:"Unknown"));
   b.setAttribute("aria-pressed",s.slot===sel);b.setAttribute("aria-label",(SLOTS[s.slot]||"Block "+s.slot)+", "+(on?"on":"off"));
 }
 function tile(n){if(n===sel)return toggle(slotOf(n));sel=n;info.slots.forEach(drawTile);drawPanel()}
@@ -434,6 +613,7 @@ function drawPanel(){
   head.append(ar("‹",at<0?1:-1,"Previous"),mid,ar("›",1,"Next"),sw);k.append(head);
   const defs=m?m.params.filter(d=>s.params.some(p=>p.id===d.id)):[];
   k.className="card"+(on?"":" off")+(defs.length>3?" grow":"");
+  if(view==="gear"&&m){drawGear(k,m,s,on,defs);return}
   const bars=el("div","bars");
   for(const d of defs){
     const b=bar(d.name,{min:uiVal(d,d.min*d.mul),max:uiVal(d,d.max*d.mul),step:d.mul,unit:d.max===1000&&d.mul===1?" ms":""},v=>queueParam(s.slot,d.id,v));
@@ -446,65 +626,159 @@ function syncSliders(s){
   for(const p of s.params){const k=s.slot+"/"+p.id,d=m.params.find(x=>x.id===p.id);if(!d||pend.has(k))continue;
     document.querySelectorAll('[data-k="'+k+'"]').forEach(b=>{if(!b.busy())b.show(uiVal(d,p.v))})}
 }
+/* A knob on the drawn gear. Same rules as the bars: drag is relative, tap the number to type a value. */
+const TINY={Threshold:"Thresh",Resonance:"Reso",Frequency:"Freq",Sensitivity:"Sens",Feedback:"Fback","Pre Delay":"P.Delay","Pre Filter":"P.Filter",Release:"Rel"};
+const SHAPES=["Sine","Triangle","Square","Saw","Double"];
+function knob(name,o,on,style,small){
+  const e=el("div","kn"),dec=o.step<1?1:0,num=el("b");let val=0,s=null,t="";
+  for(let i=0;i<=10;i++)t+='<path d="M38 '+(i%5?4.5:2)+'V8.500" transform="rotate('+(-135+27*i)+' 38 38)" stroke="currentColor" stroke-width="'+(i%5?1.6:2.6)+'"/>';
+  e.innerHTML='<svg viewBox="0 0 76 76" role="slider" tabindex="0">'+t+'<use href="#k-'+style+'"/><g><use href="#p-'+style+'"/></g></svg>';
+  const v=e.firstChild,g=v.querySelector("g");for(const [k,x] of [["aria-label",name],["aria-valuemin",o.min],["aria-valuemax",o.max]])v.setAttribute(k,x);
+  e.append(el("span","",small&&TINY[name]||name),num);num.title="Tap to type a value";
+  e.show=x=>{val=+x;g.setAttribute("transform","rotate("+(-135+270*(val-o.min)/(o.max-o.min))+" 38 38)");num.textContent=o.names?o.names[val]:val.toFixed(dec);v.setAttribute("aria-valuenow",val);if(o.names)v.setAttribute("aria-valuetext",o.names[val])};
+  e.busy=()=>!!s;
+  const go=x=>{x=+(Math.round(Math.max(o.min,Math.min(o.max,x))/o.step)*o.step).toFixed(dec);if(x!==val){e.show(x);on(x)}};
+  v.onpointerdown=x=>{if(x.button)return;v.setPointerCapture(x.pointerId);s={x:x.clientX,y:x.clientY,v:val}};
+  v.onpointermove=x=>{if(s)go(s.v+(x.clientX-s.x+s.y-x.clientY)/180*(o.max-o.min))};
+  v.onpointerup=v.onpointercancel=()=>s=null;
+  num.onclick=async()=>{let r=await ask(name+" ("+o.min+" to "+o.max+")",val,true);if(r!==""&&!isNaN(r=r.replace(",",".")))go(+r)};
+  v.onkeydown=x=>{const d={ArrowRight:1,ArrowUp:1,ArrowLeft:-1,ArrowDown:-1,PageUp:10,PageDown:-10}[x.key];if(d){x.preventDefault();go(val+d*o.step)}else if(x.key==="Enter"){x.preventDefault();num.onclick()}};
+  return e;
+}
+let view="gear";try{view=localStorage.getItem("bbr-view")||"gear"}catch(e){}
+function setView(v){view=v;try{localStorage.setItem("bbr-view",v)}catch(e){}document.body.classList.toggle("real",v==="gear");$("view").textContent=v==="gear"?"Sliders":"Knobs";$("view").setAttribute("aria-label","Show "+$("view").textContent.toLowerCase());if(info&&ready)drawPanel()}
+function drawGear(k,m,s,on,defs){
+  const [W,H]=size(m),box=el("div","stage"),g=el("div","gear"),cs=cells(m);
+  g.style.cssText="--w:"+W+";--h:"+H;g.innerHTML=art(m,on);
+  m.params.forEach((d,i)=>{if(!defs.includes(d))return;const [x,y,w]=cs[i],sh=d.name==="Shape";
+    const b=knob(d.name,{min:uiVal(d,d.min*d.mul),max:uiVal(d,d.max*d.mul),step:d.mul,names:sh?SHAPES:null},v=>queueParam(s.slot,d.id,v),knobOf(m),m.params.length>3);
+    b.dataset.k=s.slot+"/"+d.id;b.style.cssText="left:"+(x-w/2)/W*100+"%;top:"+y/H*100+"%;width:"+w/W*100+"%;color:"+inkOf(m);b.show(uiVal(d,s.params.find(p=>p.id===d.id).v));g.append(b)});
+  if(s.slot!==3&&s.slot!==4){const f=el("button","foot");f.setAttribute("aria-label",(SLOTS[s.slot]||"Effect")+" foot switch");f.onclick=()=>toggle(s);g.append(f)}
+  box.append(g);k.append(box);
+}
+$("view").onclick=()=>setView(view==="gear"?"bars":"gear");
+$("gear").onclick=()=>setTimeout(()=>{
+  if(!$("gl").children.length)SLOTS.forEach((t,i)=>{const l=el("div","gl");MODELS.filter(m=>m.slot===i).forEach(m=>{const r=el("div"),p=el("span","pic"),x=el("div","",m.name);p.innerHTML=art(m,true,true);x.append(el("small","",LIKE[m.key]||""));r.append(p,x);l.append(r)});$("gl").append(el("h3","",t),l)});
+  $("gd").showModal();$("gd").scrollTop=0});
 const pushVol=pusher(v=>link.set(0x3406,[CH,inputType,v]));
 const volBar=bar("Guitar volume",{min:0,max:32,step:1},pushVol);volBar.id="vol";volBar.show(0);$("volno").before(volBar);
-function showVol(v){if(!volBar.busy())volBar.show(v)}
-const volUi=()=>{volBar.hidden=!inputType;$("volno").hidden=!!inputType};
+let gVol=0;function showVol(v){gVol=v;for(const b of [volBar,strips.me.b])if(!b.busy())b.show(v)}
+const volUi=()=>{volBar.hidden=!inputType;$("volno").hidden=!!inputType;strips.me.b.classList.toggle("dis",!inputType)};
 $("volre").onclick=()=>guard(readVol);
 
-/* mixer: Stem AI, music volume and key. Commands from Bandbox Stagehand (recorded on a BandBox Trio). */
-const TYPES=["Off","Guitar","Vocals","Drums"],FULL=32;
-const mx={on:null,type:{},lvl:{},prev:{},ok:false},fad={};
-const setLvl=(ch,v)=>link.set(0x3082,[ch,v,0,0,0,0,0,0,0],r=>r[0]===ch&&r[1]===v);
-const setType=(ch,t)=>link.set(0x3081,[ch,t],r=>r[0]===ch&&r[1]===t);
-const setStem=on=>link.set(0x3085,[on?1:0]);
-for(const ch of [1,2,3]){
-  const c=el("div","card fad"),name=ch<3?el("select"):el("b","","Others"),push=pusher(v=>setLvl(ch,v)),b=bar("Stem "+ch,{min:0,max:FULL,step:1,up:true},push),m=el("button","","Mute");
-  if(ch<3){name.setAttribute("aria-label","Stem "+ch+" instrument");TYPES.forEach((t,i)=>name.append(new Option(t,i)));name.onchange=()=>pickType(ch,+name.value)}
-  m.onclick=()=>{const l=mx.lvl[ch];if(l)mx.prev[ch]=l;push(l?0:mx.prev[ch]||FULL)};
-  c.append(name,b,m);$("fads").append(c);fad[ch]={name,b,m};b.show(FULL);
-}
-const musBar=bar("Music volume",{min:0,max:FULL,step:1},pusher(v=>link.set(0x2D42,[v]))),keyBar=bar("Key",{min:-5,max:5,step:1},pusher(v=>link.set(0x30C1,[v&255])));
-musBar.show(0);keyBar.show(0);$("mbars").append(musBar,keyBar);
-// An instrument can only be on one stem, so picking one that is taken swaps the two.
-const pickType=(ch,t)=>mixDo(async()=>{const o=3-ch,old=mx.type[ch];
-  if(t&&mx.type[o]===t){await setType(o,0);await setType(ch,t);await setType(o,old||0)}else await setType(ch,t)});
-let mixBusy=false;
-async function mixDo(fn){if(mixBusy)return;mixBusy=true;showMix();await guard(fn);mixBusy=false;showMix()}
-// Quick mix: turn Stem AI on, find the instrument (or give it a stem) and silence only that one.
-const without=t=>mixDo(async()=>{
-  if(!mx.on){await setStem(true);await readStems()}
-  if(t&&mx.type[1]!==t&&mx.type[2]!==t)await setType(t===1?1:2,t);
-  for(const ch of [1,2,3])await setLvl(ch,t&&mx.type[ch]===t&&ch<3?0:FULL);
-});
-$("noG").onclick=()=>without(1);$("noV").onclick=()=>without(2);$("allB").onclick=()=>without(0);
-$("stem").onclick=()=>mixDo(async()=>{await setStem(!mx.on);await readStems()});
-async function readStems(){
-  for(const ch of [1,2])await link.request(2,0x3083,[ch],0x3081,v=>v[0]===ch,2500);
-  for(const ch of [1,2,3])await link.request(2,0x3084,[ch],0x3082,v=>v[0]===ch,2500);
-}
-async function readMix(){
-  for(const f of [0x2D42,0x30C1])try{await link.request(1,f,[],f,()=>true,2500)}catch(e){if(!link)return}
-  try{await link.request(1,0x3085,[],0x3085,()=>true,2500);await readStems();mx.ok=true;mx.msg=""}
-  catch(e){mx.ok=false;mx.msg="The amp did not answer about Stem AI. Start a song on the amp, then open this tab again."}
-  showMix();
-}
+/* ---------- mixer: Stem AI. Commands from Bandbox Stagehand (recorded on a BandBox Trio). ----------
+   0x3085 on/off, 0x3080 karaoke, 0x3081 part per stem, 0x3082 volume (3 = the others), 0x2D42 song volume, 0x30C1 key.
+   The amp only knows volumes. Mute and Solo are worked out here, so the levels you set are kept. */
+const TYPES=["Off","Guitar","Vocals","Drums"],FULL=32,CHS=[1,2,3];
+const stem={},strips={},volQ=new Map();let stemBusy=false,volRun=false,part=1;
+function stemReset(){Object.assign(stem,{on:null,kar:0,type:[0,1,2],vol:[0,32,32,32],lvl:[0,32,32,32],mute:[],solo:[],music:null,msg:""});stemBusy=false;volQ.clear()}
+const solos=()=>stem.solo.some(Boolean),eff=c=>solos()?(stem.solo[c]?stem.lvl[c]:0):stem.mute[c]?0:stem.lvl[c];
+function adopt(c){const v=stem.vol[c];if(v===eff(c))return; // changed on the amp itself
+  if(solos()){CHS.forEach(k=>{if(!stem.solo[k])stem.mute[k]=true});stem.solo=[]}
+  stem.mute[c]=v===0;if(v)stem.lvl[c]=v}
 function mixFeature(f,v){
-  if(f===0x3085)mx.on=v[0]===1;else if(f===0x3081)mx.type[v[0]]=v[1];else if(f===0x3082)mx.lvl[v[0]]=v[1];
-  else if(f===0x2D42){if(!musBar.busy())musBar.show(v[0]);return}
+  if(f===0x3085)stem.on=v[0];else if(f===0x3080)stem.kar=v[0];
+  else if(f===0x3081){if(v[0]===1||v[0]===2)stem.type[v[0]]=v[1]}
+  else if(f===0x3082){if(v[0]>=1&&v[0]<=3){stem.vol[v[0]]=v[1];if(!stemBusy&&!volRun)adopt(v[0])}}
+  else if(f===0x2D42){if(!volQ.has(0))stem.music=v[0]}
   else if(f===0x30C1){if(!keyBar.busy())keyBar.show(v[0]>127?v[0]-256:v[0]);return}
-  else return;
-  showMix();
+  if(!stemBusy)showMix();
 }
+// Not every amp answers all of these. A missing answer shows on the monitor but does not stop the rest.
+const quiet=async p=>{try{await p;return true}catch(e){if(!link)throw e;return false}};
+async function send(f,v,match){if(!link)return;const p=link.request(2,f,v,f,match||(r=>same([...r],v)),1500);track(p,about(f,v));await quiet(p)}
+async function readMix(){
+  if(!link||stemBusy)return;
+  const get=(f,t=900)=>quiet(link.request(1,f,[],f,()=>true,t)),ask2=(f,c,r)=>quiet(link.request(2,f,[c],r,x=>x[0]===c,900));
+  const ok=await get(0x3085,1500);await get(0x3080);
+  if(await ask2(0x3083,1,0x3081))await ask2(0x3083,2,0x3081);
+  if(await ask2(0x3084,1,0x3082)){await ask2(0x3084,2,0x3082);await ask2(0x3084,3,0x3082)}
+  await get(0x2D42);await get(0x30C1);
+  stem.msg=ok||stem.on!==null?"":"The amp did not report its Stem AI state. The controls may still work.";showMix();
+}
+async function stemPower(on){
+  await send(0x3085,[on?1:0]);stem.on=on?1:0;await new Promise(r=>setTimeout(r,isDemo?40:350)); // the amp resets its volumes here
+  if(on){if(stem.kar){await send(0x3080,[0]);stem.kar=0}await applyMix()}else stem.vol=[0,32,32,32];
+}
+async function putType(c,t){if(stem.type[c]===t)return;await send(0x3081,[c,t]);stem.type[c]=t}
+async function putParts(a,b){ // a part can only be on one stem, so free it first
+  if(a&&stem.type[2]===a&&b!==a)await putType(2,0);
+  if(b&&stem.type[1]===b&&a!==b)await putType(1,0);
+  await putType(1,a);await putType(2,b);
+}
+async function putVol(c,x){await send(0x3082,[c,x,0,0,0,0,0,0,0],r=>r[0]===c&&r[1]===x);stem.vol[c]=x}
+async function applyMix(){for(const c of CHS)if(stem.vol[c]!==eff(c))await putVol(c,eff(c))}
+async function mixDo(fn){
+  if(stemBusy||!link)return;stemBusy=true;showMix();
+  try{while(volRun)await new Promise(r=>setTimeout(r,30));await guard(fn)}finally{stemBusy=false;showMix()}
+}
+// Latest value wins while a fader is dragged. Key 0 is the song volume.
+async function volPump(){if(volRun)return;volRun=true;
+  try{while(volQ.size&&link){const [c,x]=volQ.entries().next().value;await guard(()=>c?putVol(c,x):send(0x2D42,[x]));if(volQ.get(c)===x)volQ.delete(c)}}
+  finally{volRun=false;volQ.clear();showMix()}}
+function mixNow(){for(const c of CHS)if(stem.vol[c]!==eff(c)||volQ.has(c))volQ.set(c,eff(c));showMix();volPump()}
+/* practise modes */
+const chOf=p=>stem.type[1]===p?1:stem.type[2]===p?2:0;
+function modeNow(){
+  if(!stem.on)return "all";const c=chOf(part),s=CHS.filter(k=>stem.solo[k]),m=CHS.filter(k=>stem.mute[k]);
+  if(s.length)return s.length===1&&s[0]===c?"only":"";return !m.length?"all":m.length===1&&m[0]===c?"play":"";
+}
+const setMode=m=>mixDo(async()=>{
+  if(!chOf(part)&&m!=="all"){if(!stem.on)await stemPower(true);await putParts(part===2?1:part,2)}
+  const c=chOf(part);stem.mute=[];stem.solo=[];if(c&&m==="only")stem.solo[c]=true;if(c&&m==="play")stem.mute[c]=true;
+  if(c&&m!=="all"&&!stem.lvl[c])stem.lvl[c]=FULL;
+  if(m!=="all"&&!stem.on)await stemPower(true);else if(stem.on)await applyMix();
+});
+$("part").onchange=e=>{const m=modeNow();part=+e.target.value;setMode(m||"all")};
+document.querySelectorAll("#modes button").forEach(b=>b.onclick=()=>setMode(b.dataset.m));
+$("stem").onclick=()=>mixDo(()=>stemPower(!stem.on));
+/* the desk */
+function strip(key,top,name,on){
+  const c=el("div","card fad f-"+key),b=bar(name,{min:0,max:FULL,step:1,up:true},on);c.append(top,b);$("fads").append(c);b.show(0);return strips[key]={c,top,b};
+}
+strip("me",el("b","","My guitar"),"My guitar volume",v=>pushVol(v));
+for(const c of CHS){
+  const top=c<3?el("select"):el("b","","Others");
+  if(c<3){top.setAttribute("aria-label","Stem "+c+" instrument");TYPES.forEach((t,i)=>top.append(new Option(t,i)));
+    top.onchange=()=>{const t=+top.value,old=stem.type[c],other=stem.type[3-c],b=t&&other===t?old:other;mixDo(async()=>{await (c===1?putParts(t,b):putParts(b,t));await applyMix()})}}
+  const s=strip(c,top,"Stem "+c,x=>{stem.lvl[c]=x;if(x)stem.mute[c]=false;mixNow()});
+  s.so=el("button","so","Solo");s.mu=el("button","mu","Mute");
+  s.so.onclick=()=>{stem.solo[c]=!stem.solo[c];if(stem.solo[c]&&!stem.lvl[c])stem.lvl[c]=FULL;mixNow()};
+  s.mu.onclick=()=>{stem.mute[c]=!stem.mute[c];if(!stem.mute[c]&&!stem.lvl[c])stem.lvl[c]=FULL;mixNow()};
+  s.c.append(s.so,s.mu);
+}
+strip("song",el("b","","Whole song"),"Whole song volume",x=>{stem.music=x;volQ.set(0,x);volPump()});
+const keyBar=bar("Song key",{min:-5,max:5,step:1},pusher(v=>link.set(0x30C1,[v&255])));keyBar.show(0);$("mixes").before(keyBar);
 function showMix(){
-  const on=!!mx.on;$("stem").textContent=on?"Stem AI on":"Stem AI off";$("stem").setAttribute("aria-pressed",on);
-  for(const b of ["stem","noG","noV","allB"])$(b).disabled=mixBusy||!mx.ok;
-  for(const ch of [1,2,3]){const {name,b,m}=fad[ch],t=mx.type[ch],l=mx.lvl[ch],dead=!on||!mx.ok||(ch<3&&!t);
-    if(ch<3){if(document.activeElement!==name||name.value!==String(t))name.value=t>3?"":String(t||0);name.disabled=!on||mixBusy}
-    b.classList.toggle("dis",dead);b.setAttribute("aria-label",ch<3?(TYPES[t]||"Stem "+ch):"Others");if(l!==undefined&&!b.busy())b.show(l);
-    m.disabled=dead;m.setAttribute("aria-pressed",on&&l===0)}
-  $("mixmsg").textContent=mx.msg||(on?"":"Turn on Stem AI to split the song that is playing.");$("mixmsg").hidden=!$("mixmsg").textContent;
+  const on=!!stem.on,mode=modeNow();
+  $("stem").textContent=on?"Stem AI on":"Stem AI off";$("stem").setAttribute("aria-pressed",on);$("stem").disabled=$("part").disabled=stemBusy;$("part").value=part;
+  document.querySelectorAll("#modes button").forEach(b=>{b.disabled=stemBusy;b.setAttribute("aria-pressed",b.dataset.m===mode)});
+  for(const c of CHS){const s=strips[c],empty=c<3&&!stem.type[c],dead=!on||stemBusy,name=c===3?"others":(TYPES[stem.type[c]]||"stem").toLowerCase();
+    if(c<3){s.top.value=stem.type[c];s.top.disabled=dead}
+    s.b.classList.toggle("dis",!on||empty);s.b.classList.toggle("silent",on&&!eff(c));s.b.setAttribute("aria-label",name+" volume");if(!s.b.busy())s.b.show(stem.lvl[c]);
+    s.so.disabled=s.mu.disabled=dead||empty;s.so.setAttribute("aria-pressed",!!stem.solo[c]);s.mu.setAttribute("aria-pressed",!!stem.mute[c]&&!solos());
+    s.so.setAttribute("aria-label","Solo "+name);s.mu.setAttribute("aria-label","Mute "+name)}
+  const g=strips.song.b;g.classList.toggle("dis",stem.music===null);if(!g.busy())g.show(stem.music??0);
+  $("mixmsg").textContent=stem.msg||(on?"":"Play a song on the amp, then pick a button above.");$("mixmsg").hidden=!$("mixmsg").textContent;
 }
+/* saved mixes, on this device only: the amp has no place for them */
+let mixes=[],mixSel="";try{mixes=JSON.parse(localStorage.getItem("bbr-mixes"))||[]}catch(e){}
+function showMixes(){const s=$("mixes");s.textContent="";s.append(new Option("My mixes",""));mixes.forEach(m=>s.append(new Option(m.name,"m:"+m.name)));
+  s.append(new Option("+ Save this mix","+"));if(mixSel)s.append(new Option("Delete "+mixSel,"-"));s.value=mixSel?"m:"+mixSel:""}
+function keepMixes(){try{localStorage.setItem("bbr-mixes",JSON.stringify(mixes))}catch(e){toast("This browser could not store the mix",true)}showMixes()}
+$("mixes").onchange=async e=>{const v=e.target.value;
+  if(v==="+"){const n=await ask("Name of the mix",mixSel||"My mix");if(!n)return showMixes();
+    mixes=mixes.filter(m=>m.name!==n).concat({name:n,on:!!stem.on,type:[...stem.type],lvl:[...stem.lvl],mute:CHS.map(c=>!!stem.mute[c]),solo:CHS.map(c=>!!stem.solo[c]),me:inputType?gVol:null,song:stem.music});mixSel=n;keepMixes();return toast("Mix saved on this device")}
+  if(v==="-"){if(confirm("Delete the mix "+mixSel+"?")){mixes=mixes.filter(m=>m.name!==mixSel);mixSel=""}return keepMixes()}
+  const m=mixes.find(m=>"m:"+m.name===v);mixSel=m?m.name:"";showMixes();if(!m)return;
+  mixDo(async()=>{
+    stem.lvl=[...m.lvl];stem.mute=[,...m.mute];stem.solo=[,...m.solo];
+    if(m.on&&!stem.on)await stemPower(true);else if(!m.on&&stem.on)await stemPower(false);
+    if(m.on){await putParts(m.type[1],m.type[2]);await applyMix()}
+    if(m.song!==null&&stem.music!==null&&m.song!==stem.music){await send(0x2D42,[m.song]);stem.music=m.song}
+    if(m.me!==null&&inputType){showVol(m.me);await pushVol(m.me)}
+  })};
+stemReset();showMixes();
 
 /* looper: one big button that always does the next natural thing */
 const recNow=()=>[1,2,3].includes(loop.rec);
@@ -530,8 +804,8 @@ function showTools(){for(const f in TOOL){const e=$(TOOL[f]),v=tool[f];
 const readTools=async()=>{for(const f of [0x3000,0x3001,0x3002,0x3040,0x3041,0x3042])await link.get(f)};
 for(const f of [0x3000,0x3040])$(TOOL[f]).onclick=()=>guard(()=>link.set(f,[tool[f]?0:1]));
 for(const f of [0x3002,0x3042])$(TOOL[f]).onchange=e=>guard(()=>link.set(f,[+e.target.value]));
-async function tuner(on){
-  if(on){await link.set(0x3804,[1,2]);await link.set(0x3100,[1])}
+let tuneT;async function tuner(on){clearInterval(tuneT);
+  if(on){await link.set(0x3804,[1,2]);await link.set(0x3100,[1]);tuneT=setInterval(()=>{if(link&&tool[0x3100])link.request(2,0x3100,[1],0x3100,()=>true).catch(()=>{});else clearInterval(tuneT)},5000)}
   else{await link.set(0x3100,[0]);await link.set(0x3804,[1,0])}
   if(!on){$("tn").textContent="-";$("tf").textContent="Start the tuner and pluck a string"}
 }
@@ -545,7 +819,7 @@ function showPitch(hz){
 }
 $("nav").onclick=e=>{const b=e.target.closest("button");if(!b)return;tab=b.dataset.t;showTab();
   if(tab!=="tuner"&&tool[0x3100])guard(()=>tuner(false));
-  if(tab==="mixer")guard(readMix);if(tab==="looper")guard(readLoop);if(tab==="rhythm")guard(readTools);
+  if(tab==="mixer"){showMix();guard(readMix)}if(tab==="looper")guard(readLoop);if(tab==="rhythm")guard(readTools);
 };
 
 /* presets */
@@ -589,11 +863,12 @@ function about(f,v){
     return[v[2]===1?nm+(v[6]?" off":" on"):nm+": "+(m?m.name:"model"),$("b"+s)]}
   if(f===0x3442){const p=presets.find(p=>p.id===v[1]);return["Preset: "+(p?p.name:v[1]),$("pre")]}
   if(f===0x3446)return[{3:"Preset renamed",4:"Preset saved",9:"New preset saved"}[v[1]]||"Preset",$("pre")];
-  if(f===0x3406)return["Guitar volume "+v[2],volBar];
+  if(f===0x3406)return["Guitar volume "+v[2],tab==="mixer"?strips.me.b:volBar];
   if(f===0x3085)return["Stem AI "+yes,$("stem")];
-  if(f===0x3081)return["Stem "+v[0]+": "+TYPES[v[1]],fad[v[0]].name];
-  if(f===0x3082)return[(v[0]===3?"Others":TYPES[mx.type[v[0]]]||"Stem "+v[0])+" "+v[1],fad[v[0]].b];
-  if(f===0x2D42)return["Music volume "+v[0],musBar];
+  if(f===0x3080)return["Karaoke "+yes,$("stem")];
+  if(f===0x3081)return["Stem "+v[0]+": "+TYPES[v[1]],strips[v[0]].top];
+  if(f===0x3082)return[(v[0]===3?"Others":TYPES[stem.type[v[0]]]||"Stem "+v[0])+" "+v[1],strips[v[0]].b];
+  if(f===0x2D42)return["Song volume "+v[0],strips.song.b];
   if(f===0x30C1)return["Key "+(v[0]>127?v[0]-256:v[0]),keyBar];
   if(f===0x3140)return["Loop: "+(["stop","record","","","undo","clear"][v[0]]||"changed"),$("lbig")];
   if(f===0x3145)return["Loop: "+(v[0]===2?"pause":"play"),$(v[0]===2?"lpause":"lplay")];
@@ -619,7 +894,7 @@ async function start(writeRaw){
   return link;
 }
 async function firstRead(){presets=parseInventory(await link.get(0x3440));await readCurrent();render();showLoop();await guard(readVol)}
-function stopped(msg){if(!link)return;link.close();link=null;info=null;ready=false;dirty=false;pend.clear();inputType=0;for(const k in tool)delete tool[k];Object.assign(mx,{on:null,type:{},lvl:{},prev:{},ok:false,msg:""});tab="sound";render();if(msg)toast(msg,true)}
+function stopped(msg){if(!link)return;link.close();link=null;info=null;ready=false;dirty=false;pend.clear();inputType=0;for(const k in tool)delete tool[k];stemReset();clearInterval(tuneT);tab="sound";render();if(msg)toast(msg,true)}
 async function connect(){
   $("connect").disabled=true;$("status").textContent="Connecting...";
   try{
@@ -650,7 +925,7 @@ class DemoAmp{
     const mk=(k,on,...v)=>{const m=MODEL[k];return{slot:m.slot,alg:m.alg,cfg:m.cfg,bypass:on?0:1,params:m.params.map((p,i)=>({id:p.id,v:v[i]??(p.min+p.max)/2*p.mul}))}};
     const tone=(amp,cab,drive,mod,dly,rv)=>[mk("28:0",1,30,50),mk("1:0",0,50,4,30,40,50),mk("4:0",drive>60,drive,50,50),mk(amp,1,drive,50,55,60,50),mk(cab,1),mk(mod,0),mk(dly,0,25,380,30),mk("27:0",1,15,50,rv,40,28)];
     this.p=[[1,"Clean",tone("6:0","8:2",20,"11:0","20:0",45)],[2,"Crunch",tone("6:3","8:6",55,"15:0","21:0",30)],[3,"Lead",tone("6:4","8:6",75,"13:0","22:0",50)],[51,"My reverb",tone("6:1","8:11",15,"19:0","24:0",80)]].map(([id,name,slots])=>({id,genre:0,name,slots}));
-    this.sel=51;this.live=structuredClone(this.p[3]);this.f={0x3000:[0],0x3001:[100],0x3002:[13],0x3040:[0],0x3041:[100],0x3042:[2],0x3100:[0],0x3140:[0],0x3143:[0,0],0x3145:[0],0x3148:[0],0x3085:[0],0x2D42:[18],0x30C1:[0]};this.st={t:[0,1,2],l:[0,32,32,32]};this.vol=14;
+    this.sel=51;this.live=structuredClone(this.p[3]);this.f={0x3000:[0],0x3001:[100],0x3002:[13],0x3040:[0],0x3041:[100],0x3042:[2],0x3100:[0],0x3140:[0],0x3143:[0,0],0x3145:[0],0x3148:[0],0x3080:[0],0x3085:[0],0x2D42:[18],0x30C1:[0]};this.st={t:[0,1,2],l:[0,32,32,32]};this.vol=14;
   }
   send(f,v,cmd=1){const body=[0,0,...u16(f),...u16(v.length),...v],cut=180,n=Math.ceil(body.length/cut);
     setTimeout(()=>{for(let i=0;i<n;i++){const c=body.slice(i*cut,(i+1)*cut);this.notify(new Uint8Array([0,0xDD,...u16(cmd),n,i,...u16(c.length),...c]))}},12)}
@@ -696,7 +971,7 @@ if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceW
 /* start screen */
 if(navigator.bluetooth&&isSecureContext)$("intro").innerHTML='<b>Before you connect:</b> turn the amp on, close the JBL One app, and press the Bluetooth button on the amp.<label><input type="checkbox" id="anydev"> My amp is not in the list, show all Bluetooth devices</label>';
 else{$("intro").innerHTML="<b>This browser cannot use Bluetooth.</b> Open the app in Chrome or Edge on a PC, Mac or Android phone. On iPhone and iPad, open this page in the free Bluefy browser from the App Store. You can still try the demo here.";$("connect").disabled=true}
-render();
+setView(view);render();
 </script>
 </body>
 </html>
