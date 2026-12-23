@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BandBox Remote v0.2.1</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-title" content="BandBox Remote">
+<meta name="theme-color" content="#efe6d2">
+<!--
+BandBox Remote by Jordal EDB. Unofficial; not affiliated with JBL or Harman.
+Protocol and effect catalogue from BandBox Studio (github.com/opethlike/bandbox-studio):
+MIT License, Copyright (c) 2026 BandBox Studio contributors
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated
+documentation files (the "Software"), to deal in the Software without restriction, including without limitation the
+rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit
+persons to whom the Software is furnished to do so, subject to the following conditions: The above copyright notice and
+this permission notice shall be included in all copies or substantial portions of the Software. THE SOFTWARE IS PROVIDED
+"AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT
+HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE,
+ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+-->
+<style>
+:root{color-scheme:dark;--bg:#17181b;--panel:#222429;--panel2:#2b2e34;--line:#3b3f47;--cream:#efe6d2;--amber:#ffb340;--ink:#f1eee7;--dim:#a9abb1;--navy:#12355b}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.4 "Avenir Next","Segoe UI Variable","Segoe UI",system-ui,sans-serif}
+button,select,input{font:inherit;color:inherit}
+button{min-height:40px;padding:6px 14px;background:var(--panel2);border:1px solid #555a64;border-radius:8px;cursor:pointer}
+button:hover:not(:disabled){border-color:var(--amber)}
+button.go{background:var(--amber);border-color:var(--amber);color:#241700;font-weight:700}
+button.go:hover:not(:disabled){background:#ffc46b}
+button.rec{background:#a82a20;border-color:#d4483c;font-weight:700}
+button:disabled,select:disabled,input:disabled{opacity:.42;cursor:not-allowed}
+:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
+select,input[type=number],input[type=text],#dn{min-height:40px;border:1px solid #555a64;background:#191b1f;padding:4px 8px;border-radius:8px}
+header{background:var(--cream);color:#221d14;border-bottom:3px solid var(--amber);padding:8px 14px;display:flex;align-items:center;gap:14px}
+.logo{flex:none;text-align:center;font-size:10px;font-weight:700;color:var(--navy);line-height:1.1}
+.logo img{display:block;width:40px;height:40px;margin:0 auto 3px}
+h1{font-size:20px;margin:0;line-height:1.2;letter-spacing:-.01em}
+#status{font-size:13px;color:#5d5442}
+#status b{color:#7a4300}
+.stamp{margin-left:auto;align-self:flex-start;text-align:right;font-size:10px;line-height:1.35;color:#5d5442;white-space:nowrap}
+main{max-width:1180px;margin:0 auto;padding:12px 12px 60px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.note{background:#33291a;border-radius:10px;color:#f7e6c6;padding:10px 14px;margin:12px 0}
+.note .row{margin-top:10px}
+.note label{display:flex;gap:8px;align-items:center;min-height:32px}
+.note input{accent-color:var(--amber);width:18px;height:18px}
+.tabs{display:flex;gap:4px;margin-top:12px;background:var(--panel);border-radius:10px;padding:4px;max-width:560px}
+.tabs button{flex:1;border:0;background:none;padding:6px;color:var(--dim)}
+.tabs button[aria-selected=true]{background:var(--panel2);color:var(--amber);font-weight:700}
+.sheet{background:var(--panel);border-radius:12px;margin-top:12px;overflow:hidden}
+.band{padding:8px 14px;font-weight:700;display:flex;align-items:center;gap:10px;min-height:48px;background:var(--panel2)}
+.cells{padding:12px 14px}
+.presetbar{position:sticky;top:0;z-index:5;box-shadow:0 6px 14px #0007}
+.presetbar select{flex:1 1 200px;min-width:0;font-weight:700}
+#blocks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,350px),1fr));gap:12px;margin-top:12px;align-items:start}
+#blocks .sheet{margin:0}
+.block .band select{margin-left:auto;min-width:0;width:54%;font-weight:400}
+.block.off .band{background:var(--panel);color:var(--dim)}
+.block.off .p,.block.off .empty{display:none}
+.sw{min-width:52px;padding:3px 6px;font-weight:700}
+.sw[aria-pressed=true]{background:var(--amber);border-color:var(--amber);color:#241700}
+.p{display:grid;grid-template-columns:88px 1fr 66px;align-items:center;gap:10px;padding:3px 14px}
+.band+.p{padding-top:8px}.p:last-child{padding-bottom:8px}
+.p input[type=range]{width:100%;height:40px;margin:0;accent-color:var(--amber)}
+.p input[type=number]{width:100%;text-align:right;min-height:34px;font-variant-numeric:tabular-nums}
+.p .rng{display:flex}
+.empty{padding:11px 14px;color:var(--dim)}
+table{border-collapse:collapse;width:100%}
+td,th{border-top:1px solid var(--line);padding:8px 14px;text-align:left}
+th{font-weight:400;color:var(--dim);width:42%}
+.tune{text-align:center;padding:22px 14px}
+.tune .n{font-size:72px;font-weight:700;line-height:1}
+.meter{position:relative;height:28px;border-radius:8px;max-width:420px;margin:16px auto 6px;background:linear-gradient(90deg,#191b1f 45%,#4b3b1d 45% 55%,#191b1f 55%)}
+.meter i{position:absolute;top:0;bottom:0;left:50%;width:4px;margin-left:-2px;background:var(--dim)}
+#toast{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);background:var(--cream);color:#221d14;padding:10px 16px;width:max-content;max-width:92vw;border-radius:10px;z-index:9}
+#toast.bad{background:#a82a20;color:#fff}
+dialog{border:1px solid #555a64;border-radius:12px;background:var(--panel);color:var(--ink);padding:0;width:min(440px,92vw)}
+dialog::backdrop{background:#000a}
+#dn{width:100%;margin:6px 0 12px}
+dialog h2{font-size:15px;margin:14px 0 2px}dialog ul{margin:0;padding-left:20px}dialog p{margin:0 0 8px}
+[hidden]{display:none!important}
+footer{color:var(--dim);font-size:13px;margin-top:20px}
+footer button{min-height:34px;padding:3px 12px;margin-right:8px}
+@media(pointer:coarse){button,select,input[type=number]{min-height:44px}select,input{font-size:16px}}
+</style>
+</head>
+<body>
+<header>
+ <div class="logo"><img alt="" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0OCA0OCI+PHJlY3Qgd2lkdGg9IjQ4IiBoZWlnaHQ9IjQ4IiByeD0iOSIgZmlsbD0iIzEyMzU1YiIvPjxyZWN0IHg9IjciIHk9IjkiIHdpZHRoPSIzNCIgaGVpZ2h0PSIyMyIgcng9IjMiIGZpbGw9IiNmZmZmZmYiLz48cmVjdCB4PSIxMCIgeT0iMTIiIHdpZHRoPSIyOCIgaGVpZ2h0PSIxNyIgcng9IjEuNSIgZmlsbD0iIzEyMzU1YiIvPjxwYXRoIGQ9Ik0xOS41IDE2LjUgMTUgMjAuNWw0LjUgNE0yOC41IDE2LjVsNC41IDQtNC41IDRNMjYgMTUuNWwtNCAxMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZjVhNjIzIiBzdHJva2Utd2lkdGg9IjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxyZWN0IHg9IjIxLjUiIHk9IjMyIiB3aWR0aD0iNSIgaGVpZ2h0PSI0IiBmaWxsPSIjZmZmZmZmIi8+PHJlY3QgeD0iMTUiIHk9IjM2IiB3aWR0aD0iMTgiIGhlaWdodD0iMyIgcng9IjEuNSIgZmlsbD0iI2ZmZmZmZiIvPjwvc3ZnPgo=">Jordal EDB</div>
+ <div><h1>BandBox Remote</h1><div id="status" role="status">Not connected</div></div>
+ <div class="stamp">v0.2.1<br>2026-12-23 20:17</div>
+</header>
+<main>
+ <div class="row">
+  <button class="go" id="connect">Connect amp</button>
+  <button id="disconnect" hidden>Disconnect</button>
+  <button id="demo">Try demo</button>
+ </div>
+ <div class="note" id="intro"></div>
+ <div class="note" id="gate" hidden><b>Load the preset to start editing.</b> The amp only reports saved settings, so loading it makes sure the screen matches what you hear. Unsaved changes on the amp are lost.
+  <div class="row"><button class="go" id="load">Load preset</button></div></div>
+ <div id="app" hidden>
+  <div class="tabs" role="tablist">
+   <button role="tab" data-t="sound" aria-selected="true">Sound</button><button role="tab" data-t="looper" aria-selected="false">Looper</button><button role="tab" data-t="rhythm" aria-selected="false">Rhythm</button><button role="tab" data-t="tuner" aria-selected="false">Tuner</button>
+  </div>
+  <section id="t-sound">
+   <div class="sheet presetbar"><div class="cells row">
+    <select id="preset" aria-label="Preset"></select>
+    <button id="save" class="go">Save</button><button id="saveas">Save as new</button><button id="rename">Rename</button>
+   </div></div>
+   <div class="sheet"><div class="band">Guitar volume</div>
+    <div class="p" id="volrow"><span>Level</span><div class="rng"><input type="range" id="vol" min="0" max="32" aria-label="Guitar volume"></div><input type="number" id="voln" min="0" max="32" aria-label="Guitar volume value"></div>
+    <div class="empty row" id="volno"><span>No guitar detected.</span><button id="volre">Check again</button></div>
+   </div>
+   <div id="blocks"></div>
+  </section>
+  <section id="t-looper" hidden>
+   <div class="sheet"><div class="band">Looper</div><div class="cells row">
+    <button class="rec" id="lrec">Record</button><button id="lstop">Stop recording</button><button id="lplay">Play</button><button id="lpause">Pause</button><button id="lundo">Undo layer</button><button id="lclear">Clear</button></div>
+    <table><tr><th>State</th><td id="lstate">-</td></tr><tr><th>Loop length</th><td id="llen">-</td></tr><tr><th>Layers</th><td id="llay">-</td></tr></table></div>
+   <div class="note">Record again while a loop exists to add a layer. Loops can be up to 60 seconds.</div>
+  </section>
+  <section id="t-rhythm" hidden>
+   <div class="sheet"><div class="band"><button class="sw" id="don">Off</button>Drums</div>
+    <table><tr><th><label for="dpat">Pattern</label></th><td><select id="dpat"></select></td></tr><tr><th><label for="dbpm">Tempo (BPM)</label></th><td><input type="number" id="dbpm" min="30" max="240"></td></tr></table></div>
+   <div class="sheet"><div class="band"><button class="sw" id="mon">Off</button>Metronome</div>
+    <table><tr><th><label for="mmet">Meter</label></th><td><select id="mmet"></select></td></tr><tr><th><label for="mbpm">Tempo (BPM)</label></th><td><input type="number" id="mbpm" min="30" max="240"></td></tr></table></div>
+   <div class="note">These controls are untested on a BandBox Solo.</div>
+  </section>
+  <section id="t-tuner" hidden>
+   <div class="sheet"><div class="band"><button class="sw" id="ton">Off</button>Tuner</div>
+    <div class="tune"><div class="n" id="tn">-</div><div id="tf">Start the tuner and pluck a string</div><div class="meter"><i id="tm"></i></div><div>Flat &nbsp;|&nbsp; In tune &nbsp;|&nbsp; Sharp</div></div></div>
+   <div class="note">The amp is muted while the tuner is on. Untested on a BandBox Solo.</div>
+  </section>
+ </div>
+ <footer><button id="about">About and changelog</button>Presets are saved in the amp, so you can start on one device and continue on another.</footer>
+</main>
+<dialog id="dlg"><div class="band" id="dt"></div><form method="dialog" class="cells"><label for="dn">Preset name</label><input id="dn" maxlength="24" autocomplete="off"><div class="row"><button class="go" value="ok">Save</button><button value="no" formnovalidate>Cancel</button></div></form></dialog>
+<dialog id="abt"><div class="band">About BandBox Remote</div><div class="cells">
+<p>Controls the sound of a JBL BandBox Solo over Bluetooth. Made by Jordal EDB. Unofficial, not affiliated with JBL.</p>
+<p>Based on the open source project BandBox Studio (MIT license).</p>
+<h2>v0.2.1, 23 Dec 2026</h2><ul><li>Web version that can be opened on phone and iPad, and works offline after the first visit</li></ul>
+<h2>v0.2.0, 23 Dec 2026</h2><ul><li>New look with the Jordal EDB logo</li><li>Effects that are off are folded away</li><li>App icon for the Home Screen</li><li>Version numbers now start at 0, until the app is ready for others</li></ul>
+<h2>v0.1.0, 23 Dec 2026</h2><ul><li>First version, delivered as v1.0.0: presets, effects, guitar volume, looper, rhythm and tuner</li></ul>
+<form method="dialog" class="row" style="margin-top:14px"><button class="go">Close</button></form></div></dialog>
+<div id="toast" role="alert" hidden></div>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const SVC="65786365-6c70-6f69-6e74-2e636f6d0000",RX="65786365-6c70-6f69-6e74-2e636f6d0001",TX="65786365-6c70-6f69-6e74-2e636f6d0002";
+const CH=1; // BandBox Solo guitar channel (the Trio uses 3)
+const SLOTS=["Gate","Compressor","Drive and Wah","Amp","Cabinet","Modulation","Delay","Reverb"];
+const MODELS=[[0,0,0,"Noise Gate",2,[[0,"Threshold",0,100,1.0],[1,"Release",0,100,1.0]]],[0,28,0,"Gate",2,[[0,"Threshold",0,100,1.0],[1,"Strength",0,100,1.0]]],[1,1,0,"Compressor",2,[[0,"Threshold",0,100,1.0],[1,"Ratio",10,1000,0.1],[2,"Attack",0,100,1.0],[3,"Release",0,100,1.0],[4,"Output",0,100,1.0]]],[2,2,0,"Auto-Wah",2,[[0,"Mix",0,100,1.0],[1,"Speed",0,100,1.0],[2,"Frequency",0,100,1.0],[3,"Depth",0,100,1.0],[4,"Resonance",0,100,1.0]]],[2,3,0,"Touch-Wah",2,[[0,"Mix",0,100,1.0],[1,"Sensitivity",0,100,1.0],[2,"Frequency",0,100,1.0],[3,"Resonance",0,100,1.0]]],[2,4,0,"Precision Drive",2,[[0,"Drive",0,100,1.0],[1,"Bright",0,100,1.0],[2,"Level",0,100,1.0]]],[3,6,0,"American Clean",3,[[0,"Drive",0,100,1.0],[1,"Bass",0,100,1.0],[2,"Mid",0,100,1.0],[3,"Treble",0,100,1.0],[4,"Volume",0,100,1.0]]],[3,6,1,"Jazz Sound",3,[[0,"Drive",0,100,1.0],[1,"Bass",0,100,1.0],[2,"Mid",0,100,1.0],[3,"Treble",0,100,1.0],[4,"Volume",0,100,1.0]]],[3,6,2,"Yellow Tweed",3,[[0,"Drive",0,100,1.0],[1,"Bass",0,100,1.0],[2,"Mid",0,100,1.0],[3,"Treble",0,100,1.0],[4,"Volume",0,100,1.0]]],[3,6,3,"UK Crunch",3,[[0,"Drive",0,100,1.0],[1,"Bass",0,100,1.0],[2,"Mid",0,100,1.0],[3,"Treble",0,100,1.0],[4,"Volume",0,100,1.0]]],[3,6,4,"British Lead",3,[[0,"Drive",0,100,1.0],[1,"Bass",0,100,1.0],[2,"Mid",0,100,1.0],[3,"Treble",0,100,1.0],[4,"Volume",0,100,1.0]]],[3,6,5,"Vintage Drive",3,[[0,"Drive",0,100,1.0],[1,"Bass",0,100,1.0],[2,"Mid",0,100,1.0],[3,"Treble",0,100,1.0],[4,"Volume",0,100,1.0]]],[3,6,6,"American Gain Stack",3,[[0,"Drive",0,100,1.0],[1,"Bass",0,100,1.0],[2,"Mid",0,100,1.0],[3,"Treble",0,100,1.0],[4,"Volume",0,100,1.0]]],[3,6,7,"US Metal",3,[[0,"Drive",0,100,1.0],[1,"Bass",0,100,1.0],[2,"Mid",0,100,1.0],[3,"Treble",0,100,1.0],[4,"Volume",0,100,1.0]]],[3,6,8,"Bass Amp",3,[[0,"Drive",0,100,1.0],[1,"Bass",0,100,1.0],[2,"Mid",0,100,1.0],[3,"Treble",0,100,1.0],[4,"Volume",0,100,1.0]]],[3,29,0,"Acoustic Amp",3,[[0,"Notch",0,100,1.0],[1,"Bass",0,100,1.0],[2,"Mid",0,100,1.0],[3,"Treble",0,100,1.0],[4,"Volume",0,100,1.0]]],[3,30,0,"Studio Bass",3,[[0,"Notch",0,100,1.0],[1,"Bass",0,100,1.0],[2,"Mid",0,100,1.0],[3,"Treble",0,100,1.0],[4,"Volume",0,100,1.0]]],[4,8,0,"Champion 1x8",3,[]],[4,8,1,"Voks 2x12",3,[]],[4,8,2,"TR65 2x12",3,[]],[4,8,3,"UK 2550 2x12",3,[]],[4,8,4,"BM59 4x10",3,[]],[4,8,5,"Tanger 4x12",3,[]],[4,8,6,"UK 1960 4x12",3,[]],[4,8,7,"6505 4x12",3,[]],[4,8,8,"Mebo 4x12",3,[]],[4,8,9,"M Bass 2x10",3,[]],[4,8,10,"A Bass 8x10",3,[]],[4,8,11,"JC120 2x12",3,[]],[5,14,0,"Echo Phase",2,[[0,"Speed",0,100,1.0]]],[5,15,0,"Green Phaser",2,[[0,"Speed",0,100,1.0],[1,"Depth",0,100,1.0],[2,"Feedback",0,100,1.0]]],[5,17,0,"Notch Phaser",2,[[0,"Speed",0,100,1.0],[1,"Depth",0,100,1.0],[2,"Feedback",0,100,1.0],[3,"Level",0,100,1.0]]],[5,18,0,"Minivibe",2,[[0,"Speed",0,100,1.0],[1,"Depth",0,100,1.0],[2,"Feedback",0,100,1.0]]],[5,19,0,"Tremolo",2,[[0,"Mix",0,100,1.0],[1,"Shape",0,4,1.0],[2,"Speed",0,100,1.0],[3,"Depth",0,100,1.0],[4,"Bias",0,100,1.0],[5,"Color",0,100,1.0]]],[5,11,0,"Chorus",2,[[0,"Speed",0,100,1.0],[1,"Depth",0,100,1.0],[2,"Offset",0,100,1.0],[3,"Feedback",0,100,1.0],[4,"Mix",0,100,1.0]]],[5,12,0,"Retro Shiver",2,[[0,"Speed",0,100,1.0],[1,"Depth",0,100,1.0]]],[5,13,0,"Jetter Flanger",2,[[0,"Speed",0,100,1.0],[1,"Depth",0,100,1.0],[2,"Offset",0,100,1.0],[3,"Feedback",0,100,1.0]]],[5,9,0,"Grand Vibrato",2,[[0,"Speed",0,100,1.0],[1,"Depth",0,100,1.0],[2,"Volume",0,100,1.0]]],[6,20,0,"Pure Echo",2,[[0,"Mix",0,100,1.0],[1,"Time",20,1000,1.0],[2,"Feedback",0,100,1.0]]],[6,21,0,"Analog Echo",2,[[0,"Mix",0,100,1.0],[1,"Time",20,1000,1.0],[2,"Feedback",0,100,1.0]]],[6,22,0,"Echopress 900",2,[[0,"Mix",0,100,1.0],[1,"Time",20,1000,1.0],[2,"Feedback",0,100,1.0]]],[6,23,0,"Sweep Echo",2,[[0,"Mix",0,100,1.0],[1,"Time",20,1000,1.0],[2,"Feedback",0,100,1.0],[3,"Speed",0,100,1.0],[4,"Depth",0,100,1.0]]],[6,24,0,"Sweet Echo",2,[[0,"Mix",0,100,1.0],[1,"Time",20,1000,1.0],[2,"Feedback",0,100,1.0]]],[7,27,0,"Reverb",2,[[0,"Pre Delay",0,100,1.0],[1,"Pre Filter",0,100,1.0],[2,"Decay",0,100,1.0],[3,"Damp",0,100,1.0],[4,"Mix",0,100,1.0]]]].map(m=>({slot:m[0],alg:m[1],cfg:m[2],name:m[3],code:m[4],key:m[1]+":"+m[2],params:m[5].map(p=>({id:p[0],name:p[1],min:p[2],max:p[3],mul:p[4]}))}));
+const MODEL=Object.fromEntries(MODELS.map(m=>[m.key,m]));
+const PATTERNS=["Blues 1","Blues 2","Country","Funk","Metal","Pop","Punk","RnB","Reggae","Rock 1","Rock 2","Jazz"]; // ids 4..15
+const METERS=["2/4","3/4","4/4","6/8"];
+
+/* ---------- protocol ---------- */
+const u16=n=>[n&255,n>>8];
+const f32=v=>[...new Uint8Array(new Float32Array([v]).buffer)];
+const rf32=(b,o)=>new DataView(b.buffer,b.byteOffset).getFloat32(o,true);
+const le=b=>b.reduceRight((a,x)=>a*256+x,0);
+const same=(a,b)=>a.length===b.length&&a.every((x,i)=>x===b[i]);
+function frame(cmd,feature,value){
+  const body=cmd===1?u16(feature):[...u16(feature),...u16(value.length),...value];
+  return new Uint8Array([0,0xDD,...u16(cmd),1,0,...u16(body.length),...body]);
+}
+function parseSlot(b,o){
+  const s={slot:b[o],alg:b[o+1],cfg:b[o+2],bypass:b[o+3],params:[]};const n=b[o+4];o+=5;
+  if(!(o+n*5<=b.length))throw Error("short slot");
+  for(let i=0;i<n;i++,o+=5)s.params.push({id:b[o],v:rf32(b,o+1)});
+  return [s,o];
+}
+function parseInfo(b){
+  const nl=b[2];let o=3+nl;const info={id:b[0],genre:b[1],name:new TextDecoder().decode(b.slice(3,o)),slots:[]};
+  const n=b[o++];
+  for(let i=0;i<n;i++){let s;[s,o]=parseSlot(b,o);info.slots.push(s)}
+  if(o!==b.length)throw Error("bad preset data");
+  return info;
+}
+function parseInventory(b){
+  const r=[];let o=0;
+  while(o<b.length){const n=b[o+2];if(o+3+n>b.length)throw Error("short list");
+    r.push({id:b[o],genre:b[o+1],name:new TextDecoder().decode(b.slice(o+3,o+3+n))});o+=3+n}
+  return r;
+}
+
+class Link{
+  constructor(writeRaw,onFeature){this.writeRaw=writeRaw;this.onFeature=onFeature;this.jobs=Promise.resolve();this.writes=Promise.resolve();this.wait=null;this.frag=null;this.dead=false}
+  // One GATT write at a time; browsers reject overlapping operations.
+  write(bytes){const p=this.writes.then(()=>{if(this.dead)throw Error("Not connected");return this.writeRaw(bytes)});this.writes=p.catch(()=>{});return p}
+  request(cmd,feature,value,respFeature,match,timeout=5000){
+    const p=this.jobs.then(()=>new Promise((res,rej)=>{
+      const t=setTimeout(()=>done(rej,Error("The amp did not confirm. Nothing was sent again.")),timeout);
+      const done=(f,x)=>{clearTimeout(t);if(this.wait===w)this.wait=null;f(x)};
+      const w={respFeature,match,ok:v=>done(res,v),fail:e=>done(rej,e)};
+      this.wait=w;
+      this.write(frame(cmd,feature,value)).catch(w.fail);
+    }));
+    this.jobs=p.catch(()=>{});return p;
+  }
+  get(f){return this.request(1,f,[],f,()=>true)}
+  set(f,v,match){return this.request(2,f,v,f,match||(r=>same([...r],v)))}
+  close(){this.dead=true;if(this.wait)this.wait.fail(Error("Disconnected"))}
+  receive(raw){
+    if(raw.length<8||raw[0]!==0||raw[1]!==0xDD)return;
+    const cmd=raw[2]|raw[3]<<8,count=raw[4],index=raw[5];
+    if(raw.length!==8+(raw[6]|raw[7]<<8))return;
+    let pay=raw.slice(8);
+    if(count>1){
+      if(index===0)this.frag={cmd,count,parts:[pay]};
+      else if(this.frag&&this.frag.cmd===cmd&&this.frag.count===count&&this.frag.parts.length===index)this.frag.parts.push(pay);
+      else{this.frag=null;return}
+      if(index<count-1)return;
+      pay=Uint8Array.from(this.frag.parts.flatMap(p=>[...p]));this.frag=null;
+    }
+    if(pay.length<2)return;
+    const status=pay[0]|pay[1]<<8;
+    if(status){if(cmd!==3&&this.wait)this.wait.fail(Error("The amp refused the change (code "+status+")."));return}
+    if(cmd!==1&&cmd!==3)return;
+    let o=2;
+    while(o+4<=pay.length){
+      const f=pay[o]|pay[o+1]<<8,n=pay[o+2]|pay[o+3]<<8;o+=4;
+      if(o+n>pay.length)return;
+      const v=pay.slice(o,o+n);o+=n;
+      if(f===2){this.write(new Uint8Array([0,0xDD,4,0,1,0,4,0,2,0,0,0])).catch(()=>{});continue} // heartbeat echo
+      const w=this.wait;let hit=false;
+      try{hit=!!w&&w.respFeature===f&&!!w.match(v)}catch(e){}
+      this.onFeature(f,v,hit);
+      if(hit)w.ok(v);
+    }
+  }
+}
+
+/* ---------- state ---------- */
+let link=null,device=null,isDemo=false,ready=false,info=null,presets=[],dirty=false,inputType=0,busy=false;
+const loop={rec:0,len:0,play:0,layers:0},tool={};
+let toastT;
+function toast(msg,bad){const t=$("toast");t.textContent=msg;t.className=bad?"bad":"";t.hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>t.hidden=true,bad?7000:2600)}
+const slotOf=n=>info&&info.slots.find(s=>s.slot===n);
+const uiVal=(d,v)=>+v.toFixed(d.mul<1?1:0);
+
+function applyReport(b){ // feature 0x3445: channel, preset, change, slot...
+  if(b.length<8||b[0]!==CH||!info||b[1]!==info.id)return;
+  let n;try{[n]=parseSlot(b,3)}catch(e){return}
+  const s=slotOf(n.slot);if(!s)return;
+  const changed=(n.alg!==255&&n.alg!==s.alg)||(n.cfg!==255&&n.cfg!==s.cfg);
+  if(n.alg!==255)s.alg=n.alg;if(n.cfg!==255)s.cfg=n.cfg;
+  if(n.bypass!==255)s.bypass=n.bypass;else if(changed)s.bypass=0; // a new model is switched on by the amp
+  if(b[2]===0||changed)s.params=n.params;
+  else for(const p of n.params){const q=s.params.find(x=>x.id===p.id);if(q)q.v=p.v;else s.params.push(p)}
+  setDirty(true);
+  if(b[2]===4&&!changed)syncSliders(s);else renderSlot(s);
+}
+function onFeature(f,v,hit){
+  if(f===0x3445)applyReport(v);
+  else if(f===0x3442&&!hit&&ready&&v[0]===CH&&info&&v[1]!==info.id)external();
+  else if(f===0x3406&&v[0]===CH)showVol(v[2]);
+  else if(f===0x3140){loop.rec=v[0];showLoop()}
+  else if(f===0x3143){loop.len=le(v);showLoop()}
+  else if(f===0x3145){loop.play=v[0];showLoop()}
+  else if(f===0x3148){loop.layers=v[0];showLoop()}
+  else if(TOOL[f]){tool[f]=v[0];showTools()}
+  else if(f===0x3106&&v.length===10&&tool[0x3100])showPitch(rf32(v,0));
+}
+// Preset switched with the buttons on the amp: that loads saved values, so follow it.
+let extT;function external(){clearTimeout(extT);extT=setTimeout(()=>guard(async()=>{await readCurrent();render()}),250)}
+
+async function readCurrent(){
+  const sel=await link.request(2,0x3441,[CH],0x3442,v=>v[0]===CH);
+  info=await readInfo(sel[1]);setDirty(false);
+}
+const readInfo=async id=>parseInfo(await link.request(2,0x3443,[id],0x3444,v=>v[0]===id));
+async function readVol(){
+  const i=await link.request(2,0x3400,[CH],0x3401,v=>v[0]===CH);
+  inputType=i[1]?i[2]:0;
+  if(inputType)await link.request(2,0x3405,[CH,inputType],0x3406,v=>v[0]===CH);
+  volUi();
+}
+const volUi=()=>{$("volrow").hidden=!inputType;$("volno").hidden=!!inputType};
+async function guard(fn,lock){
+  if(!link)return;
+  try{return await fn()}
+  catch(e){toast(e.message||String(e),true);if(lock&&link){ready=false;render()}}
+}
+async function selectPreset(id){
+  busy=true;
+  try{await link.set(0x3442,[CH,id]);info=await readInfo(id);ready=true;setDirty(false)}
+  catch(e){ready=false;throw e}finally{busy=false;pend.clear();render()}
+}
+
+/* ---------- edits ---------- */
+const pend=new Map();let pumping=false;
+function queueParam(slot,id,ui){pend.set(slot+"/"+id,{slot,id,ui,preset:info.id});pump()}
+async function pump(){ // latest value wins while a slider is dragged
+  if(pumping)return;pumping=true;
+  try{while(pend.size&&ready){
+    const [k,e]=pend.entries().next().value;pend.delete(k);
+    const s=slotOf(e.slot),m=s&&MODEL[s.alg+":"+s.cfg],d=m&&m.params.find(p=>p.id===e.id);
+    if(!d||e.preset!==info.id)continue;
+    const steps=Math.min(d.max,Math.max(d.min,Math.round(e.ui/d.mul))),raw=f32(steps*d.mul);
+    await link.set(0x3445,[CH,info.id,4,e.slot,s.alg,s.cfg,s.bypass,1,e.id,...raw],
+      r=>r[0]===CH&&r[1]===e.preset&&r[2]===4&&r[3]===e.slot&&r[7]===1&&r[8]===e.id&&same([...r.slice(9)],raw));
+  }}catch(x){pend.clear();ready=false;toast(x.message,true);render()}
+  finally{pumping=false}
+}
+const setModel=(s,key)=>guard(async()=>{
+  const cur=MODEL[s.alg+":"+s.cfg],m=MODEL[key],pid=info.id;
+  await link.set(0x3445,[CH,pid,cur?cur.code:m.code,s.slot,m.alg,m.cfg,255,0],
+    r=>r[0]===CH&&r[1]===pid&&r[3]===s.slot&&r[4]===m.alg&&r[5]===m.cfg&&(r[2]===0||r[2]===(cur||m).code));
+},true);
+const setActive=(s,on)=>guard(async()=>{
+  const pid=info.id,bp=on?0:1;
+  await link.set(0x3445,[CH,pid,1,s.slot,s.alg,s.cfg,bp,s.params.length,...s.params.flatMap(p=>[p.id,...f32(p.v)])],
+    r=>r[0]===CH&&r[1]===pid&&r[3]===s.slot&&r[2]<=1&&r[6]===bp);
+},true);
+
+const sig=i=>JSON.stringify(i.slots.map(s=>[s.slot,s.alg,s.cfg,s.bypass,s.params.map(p=>[p.id,p.v]).sort((a,b)=>a[0]-b[0])]).sort((a,b)=>a[0]-b[0]));
+async function settle(){while(pumping||pend.size)await new Promise(r=>setTimeout(r,40))}
+async function presetOp(op,name){
+  const src=info.id,nb=name?[...new TextEncoder().encode(name)]:[],genre=op===9?(info.genre<255?info.genre:0):255;
+  const r=await link.set(0x3446,[CH,op,src,255,genre,nb.length,...nb],
+    v=>v[0]===CH&&v[1]===op&&(op===9?v[3]!==255&&v[3]!==src:v[2]===src));
+  presets=parseInventory(await link.get(0x3440));
+  return r[3];
+}
+async function savePreset(){
+  await settle();if(!ready)return;
+  const want=sig(info);await presetOp(4);
+  if(sig(await readInfo(info.id))!==want)throw Error("Saved, but the amp reports different values. Load the preset to check.");
+  setDirty(false);render();toast("Saved in the amp");
+}
+async function saveAs(name){
+  await settle();if(!ready)return;
+  const want=sig(info),id=await presetOp(9,name),ok=sig(await readInfo(id))===want;
+  await selectPreset(id);
+  if(!ok)throw Error("A new preset was made, but its values differ from what you had.");
+  toast("Saved as "+name);
+}
+
+/* ---------- drawing ---------- */
+function setDirty(d){dirty=d;$("save").disabled=!ready||!info||info.id<51||!d;document.title=(d?"* ":"")+"BandBox Remote v0.2.1"}
+function render(){
+  const on=!!link;
+  $("connect").hidden=on;$("demo").hidden=on;$("disconnect").hidden=!on;$("intro").hidden=on;
+  $("app").hidden=!on||!info;$("gate").hidden=!on||!info||ready;
+  $("status").innerHTML=on?(isDemo?"<b>Demo</b> (no amp connected)":"<b>Connected</b>"):"Not connected";
+  if(!info)return;
+  const p=$("preset");p.textContent="";
+  for(const [label,f] of [["My presets",x=>x.id>=51],["Factory presets",x=>x.id<51]]){
+    const l=presets.filter(f);if(!l.length)continue;
+    const g=document.createElement("optgroup");g.label=label;l.forEach(x=>g.append(new Option(x.name,x.id)));p.append(g);
+  }
+  p.value=info.id;p.disabled=busy;
+  $("saveas").disabled=!ready;$("rename").disabled=!ready||info.id<51;setDirty(dirty);
+  $("blocks").textContent="";
+  [...info.slots].sort((a,b)=>a.slot-b.slot).forEach(s=>{const d=document.createElement("div");d.id="b"+s.slot;$("blocks").append(d);renderSlot(s)});
+}
+function renderSlot(s){
+  const el=$("b"+s.slot);if(!el)return;
+  const m=MODEL[s.alg+":"+s.cfg],on=s.bypass===0,name=SLOTS[s.slot]||"Block "+s.slot;
+  el.className="sheet block"+(on?"":" off");el.textContent="";
+  const band=document.createElement("div");band.className="band";
+  const sw=document.createElement("button");sw.className="sw";sw.textContent=on?"On":"Off";sw.setAttribute("aria-pressed",on);sw.setAttribute("aria-label",name);
+  sw.disabled=!ready||!m;sw.onclick=async()=>{sw.disabled=true;await settle();if(ready)await setActive(s,!on);renderSlot(s)};
+  const sel=document.createElement("select");sel.setAttribute("aria-label",name+" model");
+  if(!m)sel.append(new Option("Unknown model",""));
+  MODELS.filter(x=>x.slot===s.slot).forEach(x=>sel.append(new Option(x.name,x.key)));
+  sel.value=m?m.key:"";sel.disabled=!ready;
+  sel.onchange=async()=>{const k=sel.value;sel.disabled=true;await settle();if(ready)await setModel(s,k);renderSlot(s)};
+  const t=document.createElement("span");t.textContent=name;band.append(sw,t,sel);el.append(band);
+  const defs=m?m.params.filter(d=>s.params.some(p=>p.id===d.id)):[];
+  for(const d of defs){
+    const v=uiVal(d,s.params.find(p=>p.id===d.id).v),row=document.createElement("div");row.className="p";
+    const lab=document.createElement("span");lab.textContent=d.name+(d.max===1000&&d.mul===1?" (ms)":"");
+    const r=document.createElement("input"),n=document.createElement("input"),w=document.createElement("div");w.className="rng";
+    r.type="range";n.type="number";
+    for(const i of [r,n]){i.min=uiVal(d,d.min*d.mul);i.max=uiVal(d,d.max*d.mul);i.step=d.mul;i.value=v;i.disabled=!ready;i.dataset.k=s.slot+"/"+d.id;i.setAttribute("aria-label",name+" "+d.name+(i===n?" value":""))}
+    r.oninput=()=>{n.value=r.value;queueParam(s.slot,d.id,+r.value)};
+    n.onchange=()=>{if(n.value==="")n.value=r.value;n.value=Math.min(+n.max,Math.max(+n.min,+n.value));r.value=n.value;queueParam(s.slot,d.id,+n.value)};
+    w.append(r);row.append(lab,w,n);el.append(row);
+  }
+  if(!defs.length){const e=document.createElement("div");e.className="empty";e.textContent=m?"No settings for this model":"This model is not in the catalogue";el.append(e)}
+}
+function syncSliders(s){
+  const m=MODEL[s.alg+":"+s.cfg];if(!m)return;
+  for(const p of s.params){const k=s.slot+"/"+p.id,d=m.params.find(x=>x.id===p.id);if(!d||pend.has(k))continue;
+    document.querySelectorAll('[data-k="'+k+'"]').forEach(i=>{if(!i.matches(":active"))i.value=uiVal(d,p.v)})}
+}
+function showVol(v){if(!$("vol").matches(":active")&&volNext===null){$("vol").value=v;$("voln").value=v}}
+let volNext=null,volBusy=false;
+async function pushVol(v){volNext=v;if(volBusy)return;volBusy=true;
+  while(volNext!==null&&link){const x=volNext;volNext=null;await guard(()=>link.set(0x3406,[CH,inputType,x]))}volBusy=false}
+$("vol").oninput=e=>{$("voln").value=e.target.value;pushVol(+e.target.value)};
+$("voln").onchange=e=>{const v=Math.min(32,Math.max(0,Math.round(+e.target.value||0)));e.target.value=$("vol").value=v;pushVol(v)};
+$("volre").onclick=()=>guard(readVol);
+
+/* looper */
+function showLoop(){
+  const rec=[1,2,3].includes(loop.rec),has=loop.len>0||loop.layers>0;
+  $("lstate").textContent=rec?"Recording":!has?"Empty":[1,3].includes(loop.play)?"Playing":"Stopped";
+  $("llen").textContent=has?(loop.len/1000).toFixed(1)+" s":"-";$("llay").textContent=has?loop.layers:"-";
+  $("lrec").textContent=has&&!rec?"Record layer":"Record";$("lrec").disabled=rec;$("lstop").disabled=!rec;
+  for(const i of ["lplay","lpause","lundo","lclear"])$(i).disabled=rec||!has;
+}
+async function readLoop(){for(const f of [0x3140,0x3143,0x3145,0x3148])await link.get(f)}
+const looper=(f,v)=>guard(async()=>{await link.set(f,[v]);await readLoop()});
+$("lrec").onclick=()=>guard(()=>link.set(0x3140,[1]));$("lstop").onclick=()=>looper(0x3140,0);
+$("lplay").onclick=()=>looper(0x3145,3);$("lpause").onclick=()=>looper(0x3145,2);$("lundo").onclick=()=>looper(0x3140,4);
+$("lclear").onclick=()=>confirm("Clear the loop? It cannot be recovered.")&&looper(0x3140,5);
+
+/* drums, metronome, tuner */
+const TOOL={0x3000:"don",0x3001:"dbpm",0x3002:"dpat",0x3040:"mon",0x3041:"mbpm",0x3042:"mmet",0x3100:"ton"};
+PATTERNS.forEach((p,i)=>$("dpat").append(new Option(p,i+4)));METERS.forEach((p,i)=>$("mmet").append(new Option(p,i)));
+function showTools(){for(const f in TOOL){const e=$(TOOL[f]),v=tool[f];if(e.className==="sw"){e.textContent=v?"On":"Off";e.setAttribute("aria-pressed",!!v)}else if(v!==undefined&&document.activeElement!==e)e.value=v}}
+const readTools=async()=>{for(const f of [0x3000,0x3001,0x3002,0x3040,0x3041,0x3042])await link.get(f)};
+for(const f of [0x3000,0x3040])$(TOOL[f]).onclick=()=>guard(()=>link.set(f,[tool[f]?0:1]));
+for(const f of [0x3002,0x3042])$(TOOL[f]).onchange=e=>guard(()=>link.set(f,[+e.target.value]));
+for(const f of [0x3001,0x3041])$(TOOL[f]).onchange=e=>{const v=Math.min(240,Math.max(30,Math.round(+e.target.value||100)));e.target.value=v;guard(()=>link.set(f,[v]))};
+async function tuner(on){
+  if(on){await link.set(0x3804,[1,2]);await link.set(0x3100,[1])}
+  else{await link.set(0x3100,[0]);await link.set(0x3804,[1,0])}
+  if(!on){$("tn").textContent="-";$("tf").textContent="Start the tuner and pluck a string"}
+}
+$("ton").onclick=()=>guard(()=>tuner(!tool[0x3100]));
+const NOTES=["C","C#","D","D#","E","F","F#","G","G#","A","A#","B"];
+function showPitch(hz){
+  if(!(hz>20&&hz<5000))return;
+  const n=69+12*Math.log2(hz/440),r=Math.round(n),c=Math.round((n-r)*100);
+  $("tn").textContent=NOTES[r%12]+(Math.floor(r/12)-1);$("tf").textContent=hz.toFixed(1)+" Hz, "+(c>0?"+":"")+c+" cents";
+  $("tm").style.left=50+c+"%";$("tm").style.background=Math.abs(c)<=5?"var(--amber)":"var(--dim)";
+}
+document.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>{
+  document.querySelectorAll(".tabs button").forEach(x=>{x.setAttribute("aria-selected",x===b);$("t-"+x.dataset.t).hidden=x!==b});
+  if(b.dataset.t!=="tuner"&&tool[0x3100])guard(()=>tuner(false));
+  if(b.dataset.t==="looper")guard(readLoop);if(b.dataset.t==="rhythm")guard(readTools);
+});
+
+/* presets */
+$("preset").onchange=e=>{const id=+e.target.value;
+  if(dirty&&!confirm("Discard unsaved changes to "+info.name+"?")){e.target.value=info.id;return}
+  guard(async()=>{pend.clear();await selectPreset(id)})};
+$("load").onclick=()=>guard(()=>selectPreset(info.id));
+$("save").onclick=()=>guard(savePreset,true);
+function askName(title,val){return new Promise(res=>{$("dt").textContent=title;$("dn").value=val;const d=$("dlg");d.returnValue="";d.onclose=()=>res(d.returnValue==="ok"?$("dn").value.trim():"");d.showModal();$("dn").select()})}
+$("saveas").onclick=async()=>{const n=await askName("Save as new preset",info.name.slice(0,19)+" copy");if(n)guard(()=>saveAs(n),true)};
+$("rename").onclick=async()=>{const n=await askName("Rename preset",info.name);if(n&&n!==info.name)guard(async()=>{await presetOp(3,n);info.name=n;render();toast("Renamed")})};
+
+/* ---------- connection ---------- */
+async function start(writeRaw){
+  link=new Link(writeRaw,onFeature);ready=false;info=null;
+  return link;
+}
+async function firstRead(){presets=parseInventory(await link.get(0x3440));await readCurrent();render();showLoop();await guard(readVol)}
+function stopped(msg){if(!link)return;link.close();link=null;info=null;ready=false;dirty=false;pend.clear();inputType=0;volNext=null;for(const k in tool)delete tool[k];render();if(msg)toast(msg,true)}
+async function connect(){
+  $("connect").disabled=true;$("status").textContent="Connecting...";
+  try{
+    if(!device)device=await navigator.bluetooth.requestDevice($("anydev")&&$("anydev").checked?{acceptAllDevices:true,optionalServices:[SVC]}:{filters:[{namePrefix:"JBL BandBox"},{namePrefix:"BandBox"}],optionalServices:[SVC]});
+    device.ongattserverdisconnected=()=>{if(!isDemo)stopped("The amp disconnected. Press Connect amp to try again.")};
+    const g=await device.gatt.connect(),svc=await g.getPrimaryService(SVC),tx=await svc.getCharacteristic(TX),rx=await svc.getCharacteristic(RX);
+    const l=await start(b=>tx.writeValueWithResponse(b));isDemo=false;
+    rx.addEventListener("characteristicvaluechanged",e=>{const d=e.target.value;l.receive(new Uint8Array(d.buffer,d.byteOffset,d.byteLength).slice())});
+    await rx.startNotifications();await firstRead();
+  }catch(e){
+    const picked=!!device;try{device&&device.gatt.disconnect()}catch(_){}
+    device=null;stopped();render();
+    if(picked||e.name!=="NotFoundError")toast(e.name==="NotFoundError"?"That device is not a BandBox.":"Could not connect. Close JBL One, press the Bluetooth button on the amp and try again. ("+e.message+")",true);
+  }finally{$("connect").disabled=false}
+}
+$("connect").onclick=connect;
+$("disconnect").onclick=async()=>{
+  if(dirty&&!confirm("Disconnect without saving your changes?"))return;
+  if(tool[0x3100])await guard(()=>tuner(false));
+  const d=device;stopped();if(d&&!isDemo)d.gatt.disconnect();
+};
+$("demo").onclick=async()=>{const amp=new DemoAmp();isDemo=true;const l=await start(b=>amp.write(b));amp.notify=b=>l.receive(b);await guard(firstRead)};
+addEventListener("beforeunload",e=>{if(dirty&&!isDemo)e.preventDefault()});
+
+/* ---------- demo amp: speaks the same protocol, so the demo runs the real code ---------- */
+class DemoAmp{
+  constructor(){
+    const mk=(k,on,...v)=>{const m=MODEL[k];return{slot:m.slot,alg:m.alg,cfg:m.cfg,bypass:on?0:1,params:m.params.map((p,i)=>({id:p.id,v:v[i]??(p.min+p.max)/2*p.mul}))}};
+    const tone=(amp,cab,drive,mod,dly,rv)=>[mk("28:0",1,30,50),mk("1:0",0,50,4,30,40,50),mk("4:0",drive>60,drive,50,50),mk(amp,1,drive,50,55,60,50),mk(cab,1),mk(mod,0),mk(dly,0,25,380,30),mk("27:0",1,15,50,rv,40,28)];
+    this.p=[[1,"Clean",tone("6:0","8:2",20,"11:0","20:0",45)],[2,"Crunch",tone("6:3","8:6",55,"15:0","21:0",30)],[3,"Lead",tone("6:4","8:6",75,"13:0","22:0",50)],[51,"My reverb",tone("6:1","8:11",15,"19:0","24:0",80)]].map(([id,name,slots])=>({id,genre:0,name,slots}));
+    this.sel=51;this.live=structuredClone(this.p[3]);this.f={0x3000:[0],0x3001:[100],0x3002:[13],0x3040:[0],0x3041:[100],0x3042:[2],0x3100:[0],0x3140:[0],0x3143:[0,0],0x3145:[0],0x3148:[0]};this.vol=14;
+  }
+  send(f,v,cmd=1){const body=[0,0,...u16(f),...u16(v.length),...v],cut=180,n=Math.ceil(body.length/cut);
+    setTimeout(()=>{for(let i=0;i<n;i++){const c=body.slice(i*cut,(i+1)*cut);this.notify(new Uint8Array([0,0xDD,...u16(cmd),n,i,...u16(c.length),...c]))}},12)}
+  enc(s){return[s.slot,s.alg,s.cfg,s.bypass,s.params.length,...s.params.flatMap(p=>[p.id,...f32(p.v)])]}
+  async write(b){
+    (window.__sent||=[]).push([...b].map(x=>x.toString(16).padStart(2,"0")).join("").toUpperCase());
+    const cmd=b[2],f=b[8]|b[9]<<8,v=[...b.slice(12)],nm=s=>[...new TextEncoder().encode(s)];
+    if(cmd===4)return;
+    if(cmd===1){if(f===0x3440)this.send(f,this.p.flatMap(p=>{const n=nm(p.name);return[p.id,p.genre,n.length,...n]}));else if(this.f[f])this.send(f,this.f[f]);return}
+    if(f===0x3441)this.send(0x3442,[CH,this.sel]);
+    else if(f===0x3442){this.sel=v[1];this.live=structuredClone(this.p.find(p=>p.id===v[1]));this.send(f,v,3)}
+    else if(f===0x3443){const p=this.p.find(p=>p.id===v[0]),n=nm(p.name);this.send(0x3444,[p.id,p.genre,n.length,...n,p.slots.length,...p.slots.flatMap(s=>this.enc(s))])}
+    else if(f===0x3400)this.send(0x3401,[CH,1,2]);
+    else if(f===0x3405)this.send(0x3406,[CH,2,this.vol]);
+    else if(f===0x3406){this.vol=v[2];this.send(f,v,3)}
+    else if(f===0x3445){
+      const s=this.live.slots.find(s=>s.slot===v[3]);
+      if(v[2]===4){s.params.find(p=>p.id===v[8]).v=rf32(Uint8Array.from(v),9);this.send(f,v,3)}
+      else if(v[2]===1){s.bypass=v[6];this.send(f,v,3)}
+      else{const m=MODEL[v[4]+":"+v[5]];Object.assign(s,{alg:m.alg,cfg:m.cfg,bypass:0,params:m.params.map(p=>({id:p.id,v:Math.round((p.min+p.max)/2)*p.mul}))});this.send(f,[CH,this.sel,v[2],...this.enc(s)],3)}
+    }
+    else if(f===0x3446){
+      const p=this.p.find(p=>p.id===v[2]),name=new TextDecoder().decode(Uint8Array.from(v.slice(6)));let nid=255;
+      if(v[1]===4)p.slots=structuredClone(this.live.slots);if(v[1]===3)p.name=name;
+      if(v[1]===9){nid=Math.max(50,...this.p.map(p=>p.id))+1;this.p.push({id:nid,genre:v[4],name,slots:structuredClone(this.live.slots)})}
+      this.send(f,[v[0],v[1],v[2],nid,...v.slice(4)],3)}
+    else if(f===0x3140){const F=this.f;if(v[0]===1)this.t=Date.now();
+      if(v[0]===0&&F[f][0]===1){if(!F[0x3148][0])F[0x3143]=u16(Math.min(60000,Date.now()-this.t));F[0x3148][0]++;F[0x3145]=[1]}
+      if(v[0]===4&&F[0x3148][0]>1)F[0x3148][0]--;else if(v[0]===4||v[0]===5){F[0x3143]=[0,0];F[0x3148]=[0];F[0x3145]=[0]}
+      F[f]=[v[0]===1?1:0];this.send(f,v,3)}
+    else{this.f[f]=v;this.send(f,v,3);
+      if(f===0x3100){clearInterval(this.ti);let k=0;if(v[0])this.ti=setInterval(()=>this.send(0x3106,[...f32(110*2**(Math.sin(k++/9)*18/1200)),5,...f32(0),1],3),120)}}
+  }
+}
+
+$("about").onclick=()=>$("abt").showModal();
+if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js").catch(()=>{});
+/* start screen */
+if(navigator.bluetooth&&isSecureContext)$("intro").innerHTML='<b>Before you connect:</b> turn the amp on, close the JBL One app, and press the Bluetooth button on the amp.<div class="row"><label><input type="checkbox" id="anydev"> My amp is not in the list, show all Bluetooth devices</label></div>';
+else{$("intro").innerHTML="<b>This browser cannot use Bluetooth.</b> Open the app in Chrome or Edge on a PC, Mac or Android phone. On iPhone and iPad, open this page in the free Bluefy browser from the App Store. You can still try the demo here.";$("connect").disabled=true}
+render();
+</script>
+</body>
+</html>
