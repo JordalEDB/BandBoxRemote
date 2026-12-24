@@ -1,6 +1,6 @@
 # BandBox Remote
 
-Version: v0.8.1
+Version: v0.8.2
 
 Unofficial Bluetooth remote for the JBL BandBox Solo, by Jordal EDB. Not affiliated with JBL or Harman.
 
