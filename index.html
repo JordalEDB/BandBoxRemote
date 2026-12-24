@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>BandBox Remote v0.7.11</title>
+<title>BandBox Remote v0.7.12</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -480,8 +480,8 @@ h1,.wm{font:700 22px/1.05 Badge,Georgia,serif!important;color:var(--head)!import
 #chain#chain button{height:auto!important;align-self:center;background:none!important;padding:4px 1px;gap:3px;border:3px solid #0000;border-radius:12px;overflow:visible;color:#fff;font-size:12px}
 #chain#chain .t3{align-self:stretch;margin:0 7px;padding:5px 4px;background:#ffffff12!important}[data-mode=light] #chain#chain button{color:var(--ink)}[data-mode=light] #chain#chain .t3{background:#fff!important;box-shadow:0 1px 6px #0003}
 #chain#chain [aria-pressed=true]{border-color:var(--fill)!important;box-shadow:0 0 0 2px #0005}#chain#chain [aria-pressed=true]::after{bottom:-15px;border-top-color:var(--fill)}
-#chain#chain .pic{flex:none;width:100%;height:clamp(44px,7.6dvh,84px);opacity:1;transition:.2s}#chain#chain .t3 .pic{height:clamp(66px,11.6dvh,132px);flex:1}
-#chain#chain button:not(.on) .pic{filter:grayscale(1) brightness(.75);opacity:.3!important}
+#chain#chain .pic{flex:none;width:100%;height:clamp(44px,7.6dvh,84px);opacity:1}#chain#chain .t3 .pic{height:clamp(66px,11.6dvh,132px);flex:1}
+#chain#chain button:not(.on) .pic{opacity:.5!important}
 #chain#chain .cap{background:none!important;padding:0!important;font-weight:700;line-height:1.1}#chain#chain .cap::before{display:none}#chain#chain button:not(.on) .cap{opacity:.6}
 #chain#chain .st{flex:none;min-width:34px;text-align:center;border-radius:99px;padding:1px 7px;font-size:12px;line-height:16px;font-weight:800;border:1.5px solid currentColor;opacity:.6}#chain#chain .on .st{background:var(--on);border-color:var(--on);color:#fff;opacity:1;box-shadow:0 0 9px color-mix(in srgb,var(--on) 75%,#0000)}
 #chain#chain small{max-width:100%;color:inherit!important}#chain#chain button:not(.on) small{opacity:.5}
@@ -491,7 +491,7 @@ h1,.wm{font:700 22px/1.05 Badge,Georgia,serif!important;color:var(--head)!import
 #chain#chain button:not(.on) .symb{background:none;box-shadow:none;border:2px dashed currentColor;opacity:.42}
 /* panel: green is on, grey is off */
 .real .mod .sw[aria-pressed=true]{background:#12964a!important;color:#fff!important}.real .mod .sw:not([aria-pressed=true]){background:#6d777d!important;color:#fff!important}
-.card.off .gear,.card.off .plate{filter:grayscale(.9) brightness(.8);opacity:.6}
+.card.off .gear,.card.off .plate{opacity:.5}
 #cview{flex:none;height:42px;min-height:0;border-radius:21px;background:var(--track);color:var(--ink);padding:0 13px;font-size:14px;font-weight:700;white-space:nowrap}#cview[hidden]{display:none}
 @media(max-width:699px){#chain#chain{gap:1px;padding:5px 3px}#chain#chain button{font-size:10px!important;border-width:2px;padding:3px 0;letter-spacing:-.02em}#chain#chain .t3{margin:0 5px;font-size:13px!important}#chain#chain .symb{width:29px}#chain#chain .t3 .symb{width:46px}#chain#chain .pic{height:30px}#chain#chain .t3 .pic{height:47px}#chain#chain .st{min-width:27px;padding:0 4px;font-size:9.500px;line-height:12px}#chain#chain small{display:none}#cview{width:38px;height:38px;padding:0;display:grid;place-items:center}#cvt{display:none}#cview::before{margin:0!important;width:21px!important;height:21px!important}#chain#chain [aria-pressed=true]::after{bottom:-12px}}
 @media(max-height:500px) and (orientation:landscape){#chain#chain{grid-template-columns:repeat(3,1fr)!important;gap:3px}#chain#chain .t3{grid-column:span 2;margin:0}#chain#chain button{font-size:11px!important;display:grid!important;grid-template-columns:auto 1fr;gap:0 5px;text-align:left;align-items:center;padding:3px 4px}#chain#chain .symb,#chain#chain .pic{grid-row:1/3;width:30px;height:30px}#chain#chain .t3 .symb{width:46px}#chain#chain .t3 .pic{width:70px;height:50px}#chain#chain .st{justify-self:start;min-width:26px;padding:0 4px;font-size:9.500px;line-height:12px}#cview{height:38px;width:38px;padding:0;display:grid;place-items:center}#cvt{display:none}#cview::before{margin:0!important;width:20px!important;height:20px!important}}
@@ -670,6 +670,9 @@ h1,.wm{font:400 24px/1.05 Badge,Georgia,serif!important}.who .wm{font-size:30px!
 /* ---------- info box: tap to close, slides behind the bottom bar ---------- */
 #ibox{cursor:pointer}#ibox.going{position:fixed!important;inset:auto;max-height:none;margin:0;z-index:4;pointer-events:none}#ibox.slide{z-index:4}#app:has(#ibox.slide) #nav{position:relative;z-index:5}
 .ix{float:right;position:sticky;top:0;width:34px;height:30px;min-height:0;padding:0;margin:-2px -5px 2px 8px;border-radius:9px;background:#ffc84a;color:#2b2018;display:grid;place-items:center}.ix::before{margin:0!important;width:19px!important;height:19px!important}
+/* gear that is off: a faint tile and an empty ring, so it is seen on any screen */
+#chain#chain#chain button:not(.on):not([aria-pressed=true]){background:#ffffff17!important}[data-mode=light] #chain#chain#chain button:not(.on):not([aria-pressed=true]){background:#0000000d!important}
+#t-sound[data-lv="2"] #chain#chain button:not(.on)::before{content:"";position:absolute;right:max(3px,calc(50% - 21px));top:2px;width:10px;height:10px;box-sizing:border-box;border-radius:50%;background:#3a3d41;border:2px solid #b9bdc2;z-index:2}
 </style>
 </head>
 <body><div id="app">
@@ -677,7 +680,7 @@ h1,.wm{font:400 24px/1.05 Badge,Georgia,serif!important}.who .wm{font-size:30px!
 <header>
  <div class="logo"><img class="ai" alt="BandBox Remote" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImEiIHgxPSIwIiB5MT0iMCIgeDI9IjAiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiM0YTQ1NDEiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMxNjE0MTIiLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0ibSIgZ3JhZGllbnRVbml0cz0idXNlclNwYWNlT25Vc2UiIHgxPSIwIiB5MT0iNjYiIHgyPSIwIiB5Mj0iMTkwIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNmZjlhM2MiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNlMjU2MWEiLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0icyIgeDE9IjAiIHkxPSIwIiB4Mj0iMCIgeTI9IjEiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iI2Y0ZjFlYyIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2E5YTQ5ZCIvPjwvbGluZWFyR3JhZGllbnQ+PHJhZGlhbEdyYWRpZW50IGlkPSJvIiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSIgY3g9IjI1MCIgY3k9IjM3MiIgcj0iMTc4Ij48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNmZjlhM2MiLz48c3RvcCBvZmZzZXQ9Ii40NSIgc3RvcC1jb2xvcj0iI2UyNTYxYSIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzRhMjQxMyIvPjwvcmFkaWFsR3JhZGllbnQ+PC9kZWZzPjxyZWN0IHdpZHRoPSI1MTIiIGhlaWdodD0iNTEyIiByeD0iMTEyIiBmaWxsPSJ1cmwoI2EpIi8+CjxnIGZpbGw9Im5vbmUiIHN0cm9rZT0idXJsKCNtKSIgc3Ryb2tlLXdpZHRoPSIzMyI+PHBhdGggZD0iTTIwMyAxNzhhNzUgNzUgMCAwIDEgMTA2IDAiLz48cGF0aCBkPSJNMTU1IDEzMGExNDMgMTQzIDAgMCAxIDIwMiAwIi8+PC9nPgo8cGF0aCBkPSJNOTYgMjAySDQxNkw0NTIgMjM4VjQwNEw0MTYgNDQwSDk2TDYwIDQwNFYyMzhaIiBmaWxsPSIjMGIwYTA5IiBzdHJva2U9InVybCgjcykiIHN0cm9rZS13aWR0aD0iMTciIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KPGcgZmlsbD0idXJsKCNzKSI+PGNpcmNsZSBjeD0iMTI2IiBjeT0iMjU4IiByPSIyMiIvPjxjaXJjbGUgY3g9IjE5NCIgY3k9IjI1OCIgcj0iMjIiLz48Y2lyY2xlIGN4PSIyNjIiIGN5PSIyNTgiIHI9IjIyIi8+PC9nPjxnIHN0cm9rZT0iIzBiMGEwOSIgc3Ryb2tlLXdpZHRoPSI5Ij48cGF0aCBkPSJNMTI2IDI1OGwtMTAtMTlNMTk0IDI1OHYtMjJNMjYyIDI1OGwxMS0xOCIvPjwvZz48Y2lyY2xlIGN4PSIzODQiIGN5PSIyNTgiIHI9IjE3IiBmaWxsPSIjMjVkMzY2Ii8+CjxwYXRoIGQ9Ik04OCAyOTZINDI0IiBzdHJva2U9InVybCgjcykiIHN0cm9rZS13aWR0aD0iOSIvPgo8ZyBzdHJva2U9InVybCgjbykiIHN0cm9rZS13aWR0aD0iMjEiPjxwYXRoIGQ9Ik0xMDYgMzE4djk4TTE0MiAzMTh2OThNMTc4IDMxOHY5OE0yMTQgMzE4djk4TTI1MCAzMTh2OThNMjg2IDMxOHY5OE0zMjIgMzE4djk4TTM1OCAzMTh2OThNMzk0IDMxOHY5OCIvPjwvZz48L3N2Zz4K"></div>
  <div><h1>BandBox Remote</h1><div id="status" role="status">Not connected</div></div>
- <div id="bat" role="img" hidden><i><u></u></i><b></b></div><div class="stamp">v0.7.11<br>2026-12-24 15:17</div><button id="cview" hidden><span id="cvt">Auto</span></button><button id="infob" aria-label="Info mode" aria-pressed="false">Info</button><button id="menu" aria-label="Settings">Settings</button>
+ <div id="bat" role="img" hidden><i><u></u></i><b></b></div><div class="stamp">v0.7.12<br>2026-12-24 22:11</div><button id="cview" hidden><span id="cvt">Auto</span></button><button id="infob" aria-label="Info mode" aria-pressed="false">Info</button><button id="menu" aria-label="Settings">Settings</button>
 </header>
 <button id="mon1" aria-live="polite" title="Tap to ping the amp" hidden><i id="led"></i><span id="mtext">Tap to ping the amp</span><b id="mms"></b></button>
 <div class="pre" id="pre" hidden><button id="inb" aria-label="Choose instrument"></button><button id="prev" aria-label="Previous preset">‹</button><select id="preset" aria-label="Preset"></select><button id="next" aria-label="Next preset">›</button><button id="save">Save</button></div>
@@ -809,6 +812,7 @@ h1,.wm{font:400 24px/1.05 Badge,Georgia,serif!important}.who .wm{font-size:30px!
 <p>Presets are saved in the amp, so you can start on one device and continue on another.</p>
 <p>The name shows the gear a sound resembles. Brand names belong to their owners, who have no part in this app.</p>
 <p>Based on the open source project BandBox Studio. Stem AI commands come from Bandbox Stagehand. Both use the MIT license. Title font: DM Serif Display (SIL Open Font License). Icons: Lucide (ISC License).</p>
+<h3>v0.7.12, 24 Dec 2026</h3><ul><li>Fixed: when you show everything, the gear that is off can be seen again on iPhone. It is dimmed and has an empty ring</li></ul>
 <h3>v0.7.11, 24 Dec 2026</h3><ul><li>Tone page: Only on shows just the gear that is on, and is on from the start. Tap it to see everything. The app remembers your choice</li><li>The info box closes with a tap on it, and slides up and down</li></ul>
 <h3>v0.7.10, 24 Dec 2026</h3><ul><li>Search in Settings: write a word and the app guesses what you mean. Each answer shows the group and the part it is in, and a tap takes you there</li><li>The search also knows Norwegian words, small slips and the names of the pages</li></ul>
 <h3>v0.7.9, 24 Dec 2026</h3><ul><li>The code is tidied: later additions are written into the parts they belong to, and leftovers are removed. Nothing looks or works differently</li></ul>
@@ -1113,7 +1117,7 @@ function bar(name,o,on){
 }
 const pusher=fn=>{let n=null,b=false;return async v=>{n=v;if(b)return;b=true;while(n!==null&&link){const x=n;n=null;await guard(()=>fn(x))}n=null;b=false}};
 const ordered=()=>[...presets.filter(x=>x.id>=51),...presets.filter(x=>x.id<51)];
-function setDirty(d){dirty=d;if(!d)setBase();const own=info&&info.id>=51,b=$("save");b.disabled=!ready||!info||!d;b.textContent=!d?"Saved":own?"Save":"Save as";document.title=(d?"* ":"")+"BandBox Remote v0.7.11";if(!d)savedSlots=info?slotsOf(info):null;remember()}
+function setDirty(d){dirty=d;if(!d)setBase();const own=info&&info.id>=51,b=$("save");b.disabled=!ready||!info||!d;b.textContent=!d?"Saved":own?"Save":"Save as";document.title=(d?"* ":"")+"BandBox Remote v0.7.12";if(!d)savedSlots=info?slotsOf(info):null;remember()}
 let tab="sound",tabWas=tab;
 function showTab(){document.body.dataset.tab=tab;for(const b of $("nav").children){if(!b.dataset.t)continue;const on=b.dataset.t===tab;b.setAttribute("aria-selected",on);$("t-"+b.dataset.t).hidden=!on||!link||!info||homeHold}showInfo();if(tab==="sounds"&&!$("list").children.length&&!$("q").value)showLib();
   showChain();
@@ -2657,7 +2661,7 @@ function fitChain(){
 }
 /* the chosen piece is off: go to the amp, or to the first piece that is on */
 function selOn(){const s=slotOf(sel);if(!opt.only||s&&s.bypass===0)return false;const t=[slotOf(3),...info.slots].find(x=>x&&x.bypass===0);if(!t)return false;sel=t.slot;return true}
-$("onb").onclick=()=>{opt.only=!opt.only;if(info&&selOn()){info.slots.forEach(drawTile);if(ready)drawPanel();showInfo()}keepOpt();toast(opt.only?"Showing only what is on":"Showing everything")};
+$("onb").onclick=()=>{opt.only=!opt.only;if(info){const moved=selOn();info.slots.forEach(drawTile);if(moved){if(ready)drawPanel();showInfo()}}keepOpt();toast(opt.only?"Showing only what is on":"Showing everything")};
 $("oonly").onclick=()=>$("onb").click();
 if(!opt.fold){const n=+localStorage_("bbr-lv");if(n>=0&&n<5)lv=n}
 function setLv(n,keep){
