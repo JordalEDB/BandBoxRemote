@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>BandBox Remote v0.7.12</title>
+<title>BandBox Remote v0.8.0</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -673,6 +673,24 @@ h1,.wm{font:400 24px/1.05 Badge,Georgia,serif!important}.who .wm{font-size:30px!
 /* gear that is off: a faint tile and an empty ring, so it is seen on any screen */
 #chain#chain#chain button:not(.on):not([aria-pressed=true]){background:#ffffff17!important}[data-mode=light] #chain#chain#chain button:not(.on):not([aria-pressed=true]){background:#0000000d!important}
 #t-sound[data-lv="2"] #chain#chain button:not(.on)::before{content:"";position:absolute;right:max(3px,calc(50% - 21px));top:2px;width:10px;height:10px;box-sizing:border-box;border-radius:50%;background:#3a3d41;border:2px solid #b9bdc2;z-index:2}
+
+/* listen to a song */
+#hearb{flex:none;display:flex;align-items:center;gap:10px;text-align:left;background:var(--deep);color:#fff;padding:9px 14px;min-height:56px;box-shadow:inset 0 0 0 2px var(--fill)}#hearb::before{width:28px;height:28px;margin:0}#hearb .tx{display:grid;gap:1px}#hearb b{font-size:16px}#hearb small{color:#fff!important;font-size:12.5px;opacity:.85;font-weight:500}
+#hear{width:min(560px,95vw)}#hear h2{display:flex;justify-content:space-between;align-items:center;gap:8px;position:sticky;top:-16px;background:var(--card);margin:-16px 0 0;padding:12px 0 8px;z-index:2}#hx{flex:none;width:44px;font-size:0;padding:0}#hx::before{margin:0;width:22px;height:22px}
+#hbody{display:grid;gap:10px}#hbody p{margin:0;line-height:1.4}#hbody>button,.hact button{min-height:50px}.hnote{font-size:13px;color:var(--dim)}.herr{background:#c9302518;border-left:4px solid #d4301f;padding:9px 11px;border-radius:6px;font-weight:600;font-size:14px}
+.hopt{display:grid;gap:8px}.hopt button{display:flex;gap:12px;align-items:center;text-align:left;padding:10px 12px;white-space:normal;min-height:84px}.hopt button:disabled{opacity:.5}.hpic{flex:none;width:104px}.hpic svg{display:block;width:100%}.hopt .tx,.hlist .tx{display:grid;gap:2px;min-width:0}.hopt b{font-size:16px}.hopt small{font-size:13px;font-weight:500;line-height:1.35}.hopt [data-h=amp]:not(:disabled){box-shadow:inset 0 0 0 2px var(--deep)}
+.hsteps{margin:0;padding-left:22px;display:grid;gap:6px;line-height:1.4}
+.hring{--p:0;justify-self:center;width:176px;height:176px;border-radius:50%;display:grid;place-content:center;justify-items:center;gap:2px;text-align:center;background:radial-gradient(closest-side,var(--card) 86%,#0000 87%),conic-gradient(var(--fill) calc(var(--p)*360deg),var(--track) 0)}.hring span::before{width:38px;height:38px;margin:0}.hring b{font-size:24px}.hring small{font-size:13px;max-width:130px}
+#hbody[data-s=work] .hring{animation:hpulse 1.1s infinite alternate}@keyframes hpulse{to{opacity:.55}}@media(prefers-reduced-motion:reduce){#hbody[data-s=work] .hring{animation:none}}
+#hspec,#hwave{width:100%;height:auto;color:var(--ink);display:block}.hmsg{text-align:center;font-size:14px;min-height:20px}.htime{text-align:center;font-weight:700;font-variant-numeric:tabular-nums}#hbody input[type=range]{width:100%;height:36px;accent-color:var(--deep);margin:0}
+#hfind{position:relative;display:block}#hfind::before{position:absolute;left:12px;top:13px;width:22px;height:22px;margin:0}#hq,#hn{width:100%;box-sizing:border-box;height:48px;border:2px solid var(--fill);border-radius:12px;font:600 16px/1 inherit;font-family:inherit;background:var(--card);color:var(--ink);margin:0;padding:0 12px}#hq{padding-left:42px}.hname{display:grid;gap:4px;font-size:13px;font-weight:600}
+.hlist{display:grid;gap:6px}.hlist button{display:flex;align-items:center;gap:10px;text-align:left;min-height:52px;padding:6px 12px;white-space:normal}.hlist small{font-size:13px;font-weight:500}.hsong{font-weight:600}
+.hchain{display:flex;gap:6px;overflow-x:auto;background:linear-gradient(var(--deep),#101418);border-radius:12px;padding:10px;color:#fff}.hchain>span{flex:1 0 84px;display:grid;gap:4px;justify-items:center;align-content:end;text-align:center}.hchain .pic{height:62px;display:flex;align-items:end;justify-content:center;background:none}.hchain svg{max-width:84px;height:62px}.hchain small{font-size:11.5px;line-height:1.2}
+.hrows{display:grid}.hrows>div{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.2fr) 128px;gap:8px;align-items:center;padding:7px 2px;border-bottom:1px solid var(--line);font-size:14px}.hrows i{justify-self:end;font-style:normal;font-size:12px;font-weight:600;padding:3px 8px;border-radius:9px;background:var(--track);white-space:nowrap}.hrows .f-heard,.hrows .f-both{background:var(--deep);color:#fff}
+#hbody[data-s=tuned] .hrows>div{grid-template-columns:1fr auto}.hact{display:grid;grid-template-columns:1fr 1fr;gap:8px;position:sticky;bottom:-16px;background:var(--card);padding:8px 0 10px}.hact .go{grid-column:1/-1}.hact button:nth-child(2):nth-last-child(3){grid-column:1/-1}#hear .go{color:#fff!important}
+#rgh{display:grid;grid-template-columns:1fr auto;gap:8px;margin-top:8px}#rgh[hidden]{display:none}
+@media(max-height:760px){.hact{position:static}}
+@media(max-height:500px) and (orientation:landscape){#hearb{min-height:38px;padding:4px 12px}#hearb small{display:none}.hring{width:120px;height:120px}}
 </style>
 </head>
 <body><div id="app">
@@ -680,7 +698,7 @@ h1,.wm{font:400 24px/1.05 Badge,Georgia,serif!important}.who .wm{font-size:30px!
 <header>
  <div class="logo"><img class="ai" alt="BandBox Remote" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImEiIHgxPSIwIiB5MT0iMCIgeDI9IjAiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiM0YTQ1NDEiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMxNjE0MTIiLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0ibSIgZ3JhZGllbnRVbml0cz0idXNlclNwYWNlT25Vc2UiIHgxPSIwIiB5MT0iNjYiIHgyPSIwIiB5Mj0iMTkwIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNmZjlhM2MiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNlMjU2MWEiLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0icyIgeDE9IjAiIHkxPSIwIiB4Mj0iMCIgeTI9IjEiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iI2Y0ZjFlYyIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2E5YTQ5ZCIvPjwvbGluZWFyR3JhZGllbnQ+PHJhZGlhbEdyYWRpZW50IGlkPSJvIiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSIgY3g9IjI1MCIgY3k9IjM3MiIgcj0iMTc4Ij48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNmZjlhM2MiLz48c3RvcCBvZmZzZXQ9Ii40NSIgc3RvcC1jb2xvcj0iI2UyNTYxYSIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzRhMjQxMyIvPjwvcmFkaWFsR3JhZGllbnQ+PC9kZWZzPjxyZWN0IHdpZHRoPSI1MTIiIGhlaWdodD0iNTEyIiByeD0iMTEyIiBmaWxsPSJ1cmwoI2EpIi8+CjxnIGZpbGw9Im5vbmUiIHN0cm9rZT0idXJsKCNtKSIgc3Ryb2tlLXdpZHRoPSIzMyI+PHBhdGggZD0iTTIwMyAxNzhhNzUgNzUgMCAwIDEgMTA2IDAiLz48cGF0aCBkPSJNMTU1IDEzMGExNDMgMTQzIDAgMCAxIDIwMiAwIi8+PC9nPgo8cGF0aCBkPSJNOTYgMjAySDQxNkw0NTIgMjM4VjQwNEw0MTYgNDQwSDk2TDYwIDQwNFYyMzhaIiBmaWxsPSIjMGIwYTA5IiBzdHJva2U9InVybCgjcykiIHN0cm9rZS13aWR0aD0iMTciIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KPGcgZmlsbD0idXJsKCNzKSI+PGNpcmNsZSBjeD0iMTI2IiBjeT0iMjU4IiByPSIyMiIvPjxjaXJjbGUgY3g9IjE5NCIgY3k9IjI1OCIgcj0iMjIiLz48Y2lyY2xlIGN4PSIyNjIiIGN5PSIyNTgiIHI9IjIyIi8+PC9nPjxnIHN0cm9rZT0iIzBiMGEwOSIgc3Ryb2tlLXdpZHRoPSI5Ij48cGF0aCBkPSJNMTI2IDI1OGwtMTAtMTlNMTk0IDI1OHYtMjJNMjYyIDI1OGwxMS0xOCIvPjwvZz48Y2lyY2xlIGN4PSIzODQiIGN5PSIyNTgiIHI9IjE3IiBmaWxsPSIjMjVkMzY2Ii8+CjxwYXRoIGQ9Ik04OCAyOTZINDI0IiBzdHJva2U9InVybCgjcykiIHN0cm9rZS13aWR0aD0iOSIvPgo8ZyBzdHJva2U9InVybCgjbykiIHN0cm9rZS13aWR0aD0iMjEiPjxwYXRoIGQ9Ik0xMDYgMzE4djk4TTE0MiAzMTh2OThNMTc4IDMxOHY5OE0yMTQgMzE4djk4TTI1MCAzMTh2OThNMjg2IDMxOHY5OE0zMjIgMzE4djk4TTM1OCAzMTh2OThNMzk0IDMxOHY5OCIvPjwvZz48L3N2Zz4K"></div>
  <div><h1>BandBox Remote</h1><div id="status" role="status">Not connected</div></div>
- <div id="bat" role="img" hidden><i><u></u></i><b></b></div><div class="stamp">v0.7.12<br>2026-12-24 22:11</div><button id="cview" hidden><span id="cvt">Auto</span></button><button id="infob" aria-label="Info mode" aria-pressed="false">Info</button><button id="menu" aria-label="Settings">Settings</button>
+ <div id="bat" role="img" hidden><i><u></u></i><b></b></div><div class="stamp">v0.8.0<br>2026-12-24 23:01</div><button id="cview" hidden><span id="cvt">Auto</span></button><button id="infob" aria-label="Info mode" aria-pressed="false">Info</button><button id="menu" aria-label="Settings">Settings</button>
 </header>
 <button id="mon1" aria-live="polite" title="Tap to ping the amp" hidden><i id="led"></i><span id="mtext">Tap to ping the amp</span><b id="mms"></b></button>
 <div class="pre" id="pre" hidden><button id="inb" aria-label="Choose instrument"></button><button id="prev" aria-label="Previous preset">‹</button><select id="preset" aria-label="Preset"></select><button id="next" aria-label="Next preset">›</button><button id="save">Save</button></div>
@@ -710,6 +728,7 @@ h1,.wm{font:400 24px/1.05 Badge,Georgia,serif!important}.who .wm{font-size:30px!
  </section>
  <section id="t-sounds" hidden>
   <div id="lbar"><button id="segS">Songs</button><button id="segR">Setups</button><label id="find"><input id="q" type="search" placeholder="Search song or artist" aria-label="Search song or artist" autocomplete="off" enterkeyhint="search"></label></div>
+  <button id="hearb"><span class="tx"><b>Listen to a song</b><small>The app hears the guitar and makes a preset</small></span></button>
   <div id="fitb" hidden></div>
   <div id="chips" role="group" aria-label="Style"></div>
   <p id="qnone" role="status" hidden></p>
@@ -805,13 +824,15 @@ h1,.wm{font:400 24px/1.05 Badge,Georgia,serif!important}.who .wm{font-size:30px!
 <dialog id="gd"><h2>Gear list</h2><p>The gear each sound resembles, with the name used in the amp below. JBL has not published an official list. The pictures are our own designs.</p><div id="gl"></div><form method="dialog" class="row" style="margin-top:14px"><button class="go">Close</button></form></dialog>
 <dialog id="rg"><h2><span id="rgt"></span><button id="rgx" aria-label="Close">Close</button></h2><p id="rga"></p>
 <div class="why"><p><b>Why it is set like this:</b> <span id="rgw"></span></p><p><b>On your guitar:</b> <span id="rgg"></span></p><p id="rgfit"></p></div>
-<div id="rgc" role="group" aria-label="Signal chain, in order"></div><div id="rgd"></div><p id="rge"></p><button class="go" id="rguse">Use this sound</button></dialog>
+<div id="rgc" role="group" aria-label="Signal chain, in order"></div><div id="rgd"></div><p id="rge"></p><button class="go" id="rguse">Use this sound</button><div id="rgh" hidden><button id="rgmatch">Match my guitar to the song</button><button id="rgdel">Delete it</button></div></dialog>
+<dialog id="hear"><h2><span id="htt"></span><button id="hx" aria-label="Close">Close</button></h2><div id="hbody"></div><input type="file" id="hfile" accept="audio/*,video/*" hidden></dialog>
 <dialog id="ps"><h2><span id="pst"></span><button id="psx" aria-label="Close">Close</button></h2><div id="psl"></div><button id="pssave">Save my settings now</button></dialog>
 <dialog id="abt"><h2>About BandBox Remote</h2>
 <p>Controls the sound of a JBL BandBox Solo over Bluetooth. Made by Jordal EDB. Unofficial, not affiliated with JBL.</p>
 <p>Presets are saved in the amp, so you can start on one device and continue on another.</p>
 <p>The name shows the gear a sound resembles. Brand names belong to their owners, who have no part in this app.</p>
 <p>Based on the open source project BandBox Studio. Stem AI commands come from Bandbox Stagehand. Both use the MIT license. Title font: DM Serif Display (SIL Open Font License). Icons: Lucide (ISC License).</p>
+<h3>v0.8.0, 24 Dec 2026</h3><ul><li>Listen to a song: play a song, and the app makes a preset from the guitar in it. Stem AI in the amp takes the other instruments away, and the microphone listens</li><li>Works with a song on the BandBox, on another speaker, or with a file or a video</li><li>Finds two sounds when the guitar changes, for example a quiet part and a rough part</li><li>Each value shows if it was heard, is from our notes, or is a guess</li><li>The preset keeps the song and the band, and gets a title you can change</li><li>Match my guitar: play the same riff, and the app moves the knobs closer to the song</li></ul>
 <h3>v0.7.12, 24 Dec 2026</h3><ul><li>Fixed: when you show everything, the gear that is off can be seen again on iPhone. It is dimmed and has an empty ring</li></ul>
 <h3>v0.7.11, 24 Dec 2026</h3><ul><li>Tone page: Only on shows just the gear that is on, and is on from the start. Tap it to see everything. The app remembers your choice</li><li>The info box closes with a tap on it, and slides up and down</li></ul>
 <h3>v0.7.10, 24 Dec 2026</h3><ul><li>Search in Settings: write a word and the app guesses what you mean. Each answer shows the group and the part it is in, and a tap takes you there</li><li>The search also knows Norwegian words, small slips and the names of the pages</li></ul>
@@ -843,7 +864,7 @@ h1,.wm{font:400 24px/1.05 Badge,Georgia,serif!important}.who .wm{font-size:30px!
 /* MAP OF THIS SCRIPT. The parts come in this order. Search for the "---------- name" headers.
    protocol · state · edits · gear pictures (GIMG) · drawing · mixer · feedback · connection · demo amp · more settings from the open source projects ·
    sound library · guitar shapes · instruments · icons · from text to settings · the chain as pictures · library page · presets for one amp or effect ·
-   info mode · app settings · unsaved changes · rhythm · themes · tuner · signal chain · folding chain · living gear · fading ring ·
+   listen to a song · info mode · app settings · unsaved changes · rhythm · themes · tuner · signal chain · folding chain · living gear · fading ring ·
    the amp and the app in step · battery · continue where you left off · main volume · quiet gate · choose the guitar · settings page · bottom bar · status line.
    How it hangs together: render() draws the page when the connection or the preset changes. Every show...() function refreshes one part, and calls
    the show...() of the parts that follow it. A function is written ONCE: add to it where it stands, and do not wrap it further down.
@@ -1117,7 +1138,7 @@ function bar(name,o,on){
 }
 const pusher=fn=>{let n=null,b=false;return async v=>{n=v;if(b)return;b=true;while(n!==null&&link){const x=n;n=null;await guard(()=>fn(x))}n=null;b=false}};
 const ordered=()=>[...presets.filter(x=>x.id>=51),...presets.filter(x=>x.id<51)];
-function setDirty(d){dirty=d;if(!d)setBase();const own=info&&info.id>=51,b=$("save");b.disabled=!ready||!info||!d;b.textContent=!d?"Saved":own?"Save":"Save as";document.title=(d?"* ":"")+"BandBox Remote v0.7.12";if(!d)savedSlots=info?slotsOf(info):null;remember()}
+function setDirty(d){dirty=d;if(!d)setBase();const own=info&&info.id>=51,b=$("save");b.disabled=!ready||!info||!d;b.textContent=!d?"Saved":own?"Save":"Save as";document.title=(d?"* ":"")+"BandBox Remote v0.8.0";if(!d)savedSlots=info?slotsOf(info):null;remember()}
 let tab="sound",tabWas=tab;
 function showTab(){document.body.dataset.tab=tab;for(const b of $("nav").children){if(!b.dataset.t)continue;const on=b.dataset.t===tab;b.setAttribute("aria-selected",on);$("t-"+b.dataset.t).hidden=!on||!link||!info||homeHold}showInfo();if(tab==="sounds"&&!$("list").children.length&&!$("q").value)showLib();
   showChain();
@@ -2287,7 +2308,7 @@ async function loadRig(r,ns,want){
 }
 $("undo").onclick=async()=>{const o=was;if(!o||applying)return;if(await applyTone(o.s)){now=o.now;was=null;for(const k in nowSlot)delete nowSlot[k];Object.assign(nowSlot,o.ns);base=o.b;Object.assign(slotBase,o.sb);render();toast("Back to the sound you had")}};
 /* a preset in the amp with the name of a song or setup gets its explanation back */
-const byName=n=>{n=n.trim().toLowerCase();return n&&[...RIGS,...SONGS].find(r=>{const a=r.name.toLowerCase();return a===n||n.length>=10&&a.startsWith(n)})||null};
+const byName=n=>{n=n.trim().toLowerCase();return n&&(heard.find(r=>r.name.toLowerCase()===n)||[...RIGS,...SONGS].find(r=>{const a=r.name.toLowerCase();return a===n||n.length>=10&&a.startsWith(n)}))||null};
 function nowReset(){if(applying)return;now=info?byName(info.name):null;was=null;for(const k in nowSlot)delete nowSlot[k]}
 function showNow(){const b=$("now");b.hidden=!applying&&!now&&!was;$("nowt").textContent=applying?"Setting up "+(now?now.name:"the sound"):now?now.name+(now.artist?", "+now.artist:""):"Sound changed";$("undo").hidden=!was||applying;$("nowb").disabled=!now}
 $("nowb").onclick=()=>now&&openRig(now);
@@ -2296,7 +2317,8 @@ $("nowb").onclick=()=>now&&openRig(now);
 const valText=(m,v)=>m.params.filter(d=>v[d.id]!==undefined).map(d=>d.name+" "+(d.name==="Shape"?SHAPES[v[d.id]]:uiVal(d,+v[d.id])+(d.max===1000&&d.mul===1?" ms":"")));
 function openRig(r){
   $("rgt").textContent=r.name;$("rga").textContent=r.song?r.artist+(r.year?", "+r.year:""):r.preset?r.artist:(STYLES[r.g]||[""])[0];
-  $("rgw").textContent=r.why;$("rgg").textContent=r.guitar||"Any guitar";$("rge").textContent=r.preset?"Amp preset with the effects that belong to it.":r.est?"This is an estimate, not research on this song.":r.song?"The gear is from what is publicly known. The knob values are our own starting points for this amp, not measured from the record.":"Our own starting point for this type of sound.";
+  $("rgw").textContent=r.why;$("rgg").textContent=r.guitar||"Any guitar";{$("rgh").hidden=!r.heard;$("rgmatch").disabled=!(ready&&now===r);H.open=r;const o=$("rgd").nextElementSibling;if(o.classList.contains("hrows"))o.remove();if(r.heard&&r.rows.length)$("rgd").after(hearRows(r))}
+  $("rge").textContent=r.heard?"Made by listening. Turn the knobs until your ears agree."+(now===r?"":" To match your guitar, use the sound first."):r.preset?"Amp preset with the effects that belong to it.":r.est?"This is an estimate, not research on this song.":r.song?"The gear is from what is publicly known. The knob values are our own starting points for this amp, not measured from the record.":"Our own starting point for this type of sound.";
   const t=r.chain?quietFit(structuredClone(r.chain)):fitTone(r),c=$("rgc"),d=$("rgd");c.textContent="";
   {const i=instNow(),raw=r.chain||parseTone(r.tone),df=[];if(i){if(t[3]&&raw[3])["Drive","Bass","Mid","Treble"].forEach((q,x)=>{const d=t[3].v[x]-raw[3].v[x];if(d)df.push(q+" "+(d>0?"+":"\u2212")+Math.abs(d))});if(t[0]&&t[0].on&&t[0]!==raw[0]&&(!raw[0]||raw[0].v[0]!==t[0].v[0]))df.push("quiet gate "+t[0].v[0])}$("rgfit").textContent=df.length?"Adjusted for your "+i.n+": "+df.join(", "):""}
   c.append(instNow()?(()=>{const e=el("div","end");e.append(symb(instNow()),el("small","",instNow().n));return e})():node("guitar","Your guitar"));let n=0;
@@ -2327,10 +2349,10 @@ let seg="S",style="",allInst=false;
 function card(r){
   const b=el("button","sc"),t=parseTone(r.tone),x=el("span","tx"),p=el("span","pics");x.append(el("b","",r.name),el("small","",r.song?r.artist+(r.year?", "+r.year:""):real(MODEL[t[3].key])));
   const s=t[4]&&t[4].on&&!r.song?[3,4]:[3];s.forEach(n=>{const q=el("span","pic");q.innerHTML=art(MODEL[t[n].key],true,true);p.append(q)});
-  b.append(setIcon(el("span","ico"),(STYLES[r.g]||["","music"])[1]),x,p);b.onclick=()=>openRig(r);const I=instNow();if(I&&named(r,I))b.classList.add("mine");return b;
+  b.append(setIcon(el("span","ico"),r.heard?"ear":(STYLES[r.g]||["","music"])[1]),x,p);b.onclick=()=>openRig(r);const I=instNow();if(I&&named(r,I))b.classList.add("mine");return b;
 }
 function showLib(){
-  const q=$("q").value,l=$("list"),I=instNow(),lim_=I&&!allInst,pool=(seg==="S"?SONGS:RIGS).filter(r=>!lim_||fits(r,I));if(lim_)pool.sort((a,b)=>named(b,I)-named(a,I)||0);
+  const q=$("q").value,l=$("list"),I=instNow(),lim_=I&&!allInst,pool=(seg==="S"?[...heard,...SONGS]:RIGS).filter(r=>!lim_||r.heard||fits(r,I));if(lim_)pool.sort((a,b)=>!!b.heard-!!a.heard||named(b,I)-named(a,I)||0);
   if(style&&!pool.some(r=>r.g===style))style="";const src=q.trim()?search(q):pool.filter(r=>!style||r.g===style);
   const fb=$("fitb");fb.hidden=!I||!!q.trim();if(I){fb.textContent="";const x=el("button","",allInst?"Only my "+(I.t==="a"?"acoustic":"guitar"):"Show all");x.onclick=()=>{allInst=!allInst;showLib()};fb.append(symb(I),el("b","",allInst?"All "+pool.length+" are shown":pool.length+" suit your "+I.n),x)}
   $("segS").setAttribute("aria-pressed",seg==="S"&&!q.trim());$("segR").setAttribute("aria-pressed",seg==="R"&&!q.trim());
@@ -2346,13 +2368,16 @@ function estimate(x){
   const y=+String(x.releaseDate||"").slice(0,4)||0,g=x.primaryGenreName||"",a=plain(x.artistName||""),same=a&&SONGS.find(s=>s.g!=="bass"&&plain(s.artist)===a),known=SONGS.find(s=>plain(s.name)===plain(x.trackName||"")&&plain(s.artist)===a);
   if(known)return known;
   const n=(GUESS.find(q=>q[0].test(g))||[0,y&&y<1970?"Deluxe style, edge of breakup":y>=1980&&y<1990?"80s Sunset Strip":y>=1990&&y<2000?"Grunge switch":"70s arena"])[1],r=same||[...RIGS,...SONGS].find(r=>r.name===n);
-  return{name:x.trackName,artist:x.artistName,year:y||"",g:r.g,tone:r.tone,guitar:r.guitar,song:true,est:true,why:same?"We have no notes on this song. This is the setup for "+same.name+" by the same artist. "+same.why:"We have no notes on this song or artist. The music search calls it "+(g||"rock")+(y?" from "+y:"")+", so this is our "+r.name+" setup. "+r.why};
+  return{name:x.trackName,artist:x.artistName,year:y||"",g:r.g,tone:r.tone,guitar:r.guitar,song:true,est:true,by:same?"artist":"style",why:same?"We have no notes on this song. This is the setup for "+same.name+" by the same artist. "+same.why:"We have no notes on this song or artist. The music search calls it "+(g||"rock")+(y?" from "+y:"")+", so this is our "+r.name+" setup. "+r.why};
+}
+async function musicSearch(q){
+  const c=new AbortController(),t=setTimeout(()=>c.abort(),9000);try{const r=await fetch("https://itunes.apple.com/search?media=music&entity=song&limit=12&term="+encodeURIComponent(q),{signal:c.signal});
+    if(!r.ok)throw Error();const seen=new Set();return((await r.json()).results||[]).filter(x=>x.trackName&&x.artistName&&!seen.has(plain(x.trackName+x.artistName))&&seen.add(plain(x.trackName+x.artistName)))}finally{clearTimeout(t)}
 }
 async function online(){
   const q=$("q").value.trim();if(!q)return;const b=$("qon");b.disabled=true;b.textContent="Searching...";
   try{
-    const c=new AbortController(),t=setTimeout(()=>c.abort(),9000),r=await fetch("https://itunes.apple.com/search?media=music&entity=song&limit=12&term="+encodeURIComponent(q),{signal:c.signal});clearTimeout(t);
-    if(!r.ok)throw Error();const seen=new Set(),l=((await r.json()).results||[]).filter(x=>x.trackName&&x.artistName&&!seen.has(plain(x.trackName+x.artistName))&&seen.add(plain(x.trackName+x.artistName)));
+    const l=await musicSearch(q);
     if($("q").value.trim()!==q)return;$("qnone").hidden=false;$("qnone").textContent=l.length?"Found online. Pick the right one:":"Nothing found online either. Check the spelling.";
     const o=$("list");o.textContent="";l.forEach(x=>o.append(card(estimate(x))));
   }catch(e){toast("Could not reach the music search. Are you online?",true)}
@@ -2360,6 +2385,234 @@ async function online(){
 }
 $("qon").onclick=online;
 for(const [d,x] of [["rg","rgx"],["ps","psx"]]){$(x).onclick=()=>$(d).close();$(d).addEventListener("click",e=>{if(e.target===$(d))$(d).close()})}
+
+/* ---------- listen to a song: the microphone or a file, what is heard, and a preset made from it ----------
+   How it works: Stem AI in the amp plays only the guitar, the microphone records it, hearDSP measures it in a worker, and hearTone turns the
+   numbers into gear and knobs. HW holds the weights: fitted on 420 made-up clips of a real guitar through a model amp in rooms, and checked on
+   recordings of real amps. Gear names, modulation and compression can not be heard safely, so they come from our notes or from the style. */
+/* Listens to a clip and measures the guitar in it. No page, no network: it runs in a worker. x: mono samples, sr: sample rate, iso: true when Stem AI already took the rest away */
+function hearDSP(x,sr,iso){
+  const N=4096,HOP=1024,B=Math.min(N/2,Math.floor(8000*N/sr)),hz=sr/N,F=Math.max(0,Math.floor((x.length-N)/HOP)+1);
+  function fft(re,im){const n=re.length;for(let i=1,j=0;i<n;i++){let b=n>>1;for(;j&b;b>>=1)j^=b;j^=b;if(i<j){let t=re[i];re[i]=re[j];re[j]=t;t=im[i];im[i]=im[j];im[j]=t}}
+    for(let L=2;L<=n;L<<=1){const h=L>>1,a=-2*Math.PI/L,cs=new Float64Array(h),sn=new Float64Array(h);for(let k=0;k<h;k++){cs[k]=Math.cos(a*k);sn[k]=Math.sin(a*k)}
+      for(let i=0;i<n;i+=L)for(let k=0;k<h;k++){const p=i+k,q=p+h,r=re[q]*cs[k]-im[q]*sn[k],s=re[q]*sn[k]+im[q]*cs[k];re[q]=re[p]-r;im[q]=im[p]-s;re[p]+=r;im[p]+=s}}}
+  if(F<60)return{err:"short"};
+  const win=new Float64Array(N);for(let i=0;i<N;i++)win[i]=.5-.5*Math.cos(2*Math.PI*i/N);
+  const S=[],lev=new Float64Array(F);
+  for(let f=0;f<F;f++){const re=new Float64Array(N),im=new Float64Array(N);for(let i=0;i<N;i++)re[i]=x[f*HOP+i]*win[i];fft(re,im);const m=new Float32Array(B);let e=0;for(let k=1;k<B;k++){m[k]=Math.hypot(re[k],im[k]);e+=m[k]*m[k]}S.push(m);lev[f]=Math.sqrt(e)}
+  const sorted=a=>Float64Array.from(a).sort(),pct=(a,q)=>{const s=sorted(a);return s[Math.min(s.length-1,Math.floor(q*s.length))]},mean=a=>a.reduce((p,c)=>p+c,0)/a.length;
+  const top=pct(lev,.95),floor=pct(lev,.03);if(!(top>1e-3))return{err:"silent"};
+  /* drums are short in time and wide in pitch, a guitar note is the other way round: keep what lasts */
+  const W=8,buf=new Float32Array(2*W+1),med=()=>{for(let i=1;i<buf.length;i++){const v=buf[i];let j=i-1;while(j>=0&&buf[j]>v){buf[j+1]=buf[j];j--}buf[j+1]=v}return buf[W]};
+  const H=S;if(!iso){const O=S.map(m=>m.slice());for(let f=0;f<F;f++)for(let k=1;k<B;k++){
+      for(let d=-W;d<=W;d++)buf[d+W]=O[Math.max(0,Math.min(F-1,f+d))][k];const h=med();
+      for(let d=-W;d<=W;d++)buf[d+W]=O[f][Math.max(1,Math.min(B-1,k+d))];const p=med();H[f][k]=O[f][k]*h*h/(h*h+p*p+1e-12)}}
+  const EDG=[80,160,250,400,630,1000,1600,2500,4000,6000],bin=h=>Math.max(1,Math.min(B-1,Math.round(h/hz)));
+  const hl=new Float64Array(F);for(let f=0;f<F;f++){let e=0;for(let k=bin(80);k<bin(6000);k++)e+=H[f][k]**2;hl[f]=Math.sqrt(e)}
+  const gate=pct(hl,.95)*.1;
+  /* the shape of the sound, over a set of moments */
+  function shape(fr){
+    const P=new Float64Array(B);for(const f of fr){const g=1/(hl[f]*hl[f]+1e-12);for(let k=1;k<B;k++)P[k]+=H[f][k]**2*g}
+    const band=[];for(let i=0;i<9;i++){let e=0;for(let k=bin(EDG[i]);k<bin(EDG[i+1]);k++)e+=P[k];band.push(10*Math.log10(e/fr.length+1e-9))}
+    let fl=0,n=0;for(const f of fr){for(const[a,b]of[[600,1500],[1500,3500]]){let lg=0,ar=0,c=0;for(let k=bin(a);k<bin(b);k++){const p=H[f][k]**2+1e-12*hl[f]**2;lg+=Math.log(p);ar+=p;c++}fl+=10/Math.LN10*(lg/c-Math.log(ar/c));n++}}
+    let pk=0;for(const f of fr){let s=0,m=0;const o=f*HOP;for(let i=0;i<N;i+=2){const v=x[o+i]*x[o+i];s+=v;if(v>m)m=v}pk+=10*Math.log10(m/(s/(N/2)+1e-15)+1e-9)}
+    const l=fr.map(f=>20*Math.log10(hl[f]+1e-9)),dyn=pct(l,.9)-pct(l,.2);
+    let fall=[];for(let i=2;i<fr.length;i++)if(fr[i]===fr[i-2]+2)fall.push(l[i]-l[i-2]);
+    return{band,flat:fl/n,crest:pk/fr.length,dyn,fall:fall.length?pct(fall,.25):0,n:fr.length}}
+  const live=[];for(let f=0;f<F;f++)if(hl[f]>gate)live.push(f);if(live.length<40)return{err:"quiet"};
+  /* echo: a true copy of the sound a moment later. Found in the whitened spectrum, so a steady rhythm does not fool it */
+  let echo=null;{const M=1<<17,use=Math.min(x.length,M),step=4,Q=M>>2,re=new Float64Array(Q),im=new Float64Array(Q),L=Math.floor(use/step);
+    /* brought down to a quarter of the rate after a simple low-pass */
+    for(let i=0;i<Math.min(Q,Math.floor(x.length/step));i++){let s=0;for(let j=0;j<step;j++)s+=x[i*step+j];re[i]=s*Math.min(1,i/500,Math.max(0,Math.min(Q,Math.floor(x.length/step))-i)/500)}
+    fft(re,im);const r4=sr/step,p=new Float64Array(Q);for(let i=0;i<Q;i++)p[i]=re[i]*re[i]+im[i]*im[i];
+    const sm=new Float64Array(Q+1);for(let i=0;i<Q;i++)sm[i+1]=sm[i]+p[i];const wd=Math.round(25*Q/r4),a=Q*150/r4,b=Q*3500/r4;
+    for(let i=0;i<Q;i++){const m=Math.min(i,Q-i),lo=Math.max(0,i-wd),hi=Math.min(Q,i+wd),u=(sm[hi]-sm[lo])/(hi-lo)+1e-15;re[i]=m>a&&m<b?Math.min(4,p[i]/u)-1:0;im[i]=0}
+    let nrm=0;for(let i=0;i<Q;i++)nrm+=re[i]?re[i]+1:0;fft(re,im);const from=Math.round(.07*r4),to=Math.round(.75*r4),c=re.subarray(from,to);let sd=0;for(const v of c)sd+=v*v;sd=Math.sqrt(sd/c.length);let bi=0;for(let i=1;i<c.length;i++)if(c[i]>c[bi])bi=i;
+    let second=0;for(let i=0;i<c.length;i++)if(Math.abs(i-bi)>r4*.012&&c[i]>second)second=c[i];
+    echo={ms:Math.round((bi+from)/r4*1000),z:c[bi]/sd,over:c[bi]/(second+1e-12),amt:c[bi]/(nrm+1e-12)}}
+  /* how long the sound hangs after it stops */
+  let tail=0;{const d=[];const lb=hl.map(v=>20*Math.log10(v+1e-9));for(let f=4;f<F-14;f++){if(lb[f]<20*Math.log10(gate)+12)continue;let ok=true;for(let i=1;i<=8;i++)if(lb[f+i]>lb[f+i-1]+.4)ok=false;if(ok&&lb[f]-lb[f+8]>5)d.push(60/((lb[f]-lb[f+8])/(8*HOP/sr)))}if(d.length>2)tail=pct(d,.5)}
+  /* two sounds in one clip? Sort the seconds by how rough they are */
+  const all=shape(live),segs=[],SG=Math.round(1.5*sr/HOP);for(let a=0;a+SG<=F;a+=SG){const fr=live.filter(f=>f>=a&&f<a+SG);if(fr.length>SG*.5)segs.push({a,fr,s:shape(fr)})}
+  return{all,segs:segs.map(s=>({t:s.a*HOP/sr,...s.s,fr:null})),echo,tail,sn:20*Math.log10(top/(floor+1e-9)),secs:x.length/sr}
+}
+const HW={"i":{"m":[-3.92,2.54,3.65,1.15,-1.53,-3.26,-5.52,-9.04,-17.69,-7.11,10.37,7.38,-1.39],"s":[8.413,6.431,3.507,2.051,2.197,2.907,5.271,7.067,8.271,2.571,1.104,3.802,1.222],"w":[[2.582,-3.987,-3.344,2.706,4.646,-1.388,2.978,-7.497,14.663,15.248,-0.545,-0.486,10.983,1.277,-0.568,50.834],[2.077,-0.542,-0.382,0.356,0.541,-0.2,0.478,0.444,0.013,0.02,-1.614,-0.093,-0.56,-0.059,-0.039,0.307],[-0.004,-0.678,-0.82,0.381,0.831,0.092,-0.61,-2.215,-0.127,0.623,0.57,0.071,0.642,-0.315,-0.035,0.059],[-0.104,0.48,0.657,0.135,-0.165,-0.763,1.124,3.972,-3.28,-0.766,1.383,0.006,0.204,-0.157,-0.006,0.01]]},"m":{"m":[-0.85,3.86,3.71,1.68,-1.21,-4.18,-6.67,-10.27,-16.67,-11.65,10.91,9.49,-1.25],"s":[6.982,6.018,3.636,2.251,2.591,3.1,4.911,6.272,6.424,3.859,0.882,4.22,0.676],"w":[[-3.046,-1.702,-3.698,0.216,3.716,1.074,4.209,3.026,3.352,20.418,-4.866,0.997,9.301,1.253,-0.51,45.414],[0.041,0.471,0.265,-0.402,0.267,-0.242,-0.797,2.017,-0.823,0.189,-1.349,0.403,-0.106,-0.173,-0.235,0.026],[-0.632,0.063,-1.087,0.398,0.14,0.869,-0.823,-1.919,-0.32,0.929,0.394,-0.149,-0.059,-0.12,0.026,0.305],[0.641,-0.194,0.685,0.209,-0.519,-0.522,0.115,2.009,-1.551,-1.242,2.043,-0.606,0.159,-0.298,0.203,0.051]]}};
+const ACREF=[2.5,7.5,6.5,.5,-2.6,-4.4,-10.7,-13.3];
+function hearGuess(a,iso){
+  const W=HW[iso?"i":"m"],b=a.band,c=(b[2]+b[3]+b[4]+b[5])/4,f=[...b.map(v=>v-c),a.flat,a.crest,a.dyn,a.fall],z=f.map((v,i)=>Math.max(-3,Math.min(3,(v-W.m[i])/W.s[i])));z.push(z[9]**2,z[10]**2,1);
+  const o=W.w.map(w=>w.reduce((p,v,i)=>p+v*z[i],0)),r=f.map((v,i)=>i<8?v-ACREF[i]:0);
+  return{d:lim(o[0]),eq:o.slice(1).map(v=>+v.toFixed(1)),ac:[(r[0]+r[1])/2,(r[4]+r[5])/2,(r[6]+r[7])/2].map(v=>+v.toFixed(1))}}
+/* one sound, or a quiet and a heavy one in the same clip */
+function hearParts(h,iso){
+  const all=hearGuess(h.all,iso),s=h.segs.map(x=>({...hearGuess(x,iso),t:x.t})).sort((a,b)=>a.d-b.d);let best=null;
+  const avg=(l,f)=>l.reduce((p,c)=>p+f(c),0)/l.length,mk=l=>({d:lim(avg(l,x=>x.d)),eq:[0,1,2].map(i=>+avg(l,x=>x.eq[i]).toFixed(1)),ac:[0,1,2].map(i=>+avg(l,x=>x.ac[i]).toFixed(1)),secs:l.length*1.5});
+  for(let i=3;i<=s.length-3;i++){const a=s.slice(0,i),b=s.slice(i),ma=avg(a,x=>x.d),mb=avg(b,x=>x.d),v=avg(a,x=>Math.abs(x.d-ma))+avg(b,x=>Math.abs(x.d-mb)),q=mb-ma-v;if(mb-ma>30&&(!best||q>best.q))best={q,a,b}}
+  return best&&best.q>12?[mk(best.a),mk(best.b)]:[{...all,secs:h.secs}]}
+/* how rough each amp gets from Drive 20 to Drive 90, on the same 0 to 100 scale as what is heard. Our own judgement of the amp types */
+const DIRT={JC:[0,24],TW:[4,46],VD:[14,60],BM:[18,64],PL:[28,76],J8:[44,88],MK:[50,94],RC:[60,100]};
+const codeOf=k=>Object.keys(CODE).find(c=>CODE[c]===k);
+const WORDS=[[18,"clean"],[38,"edge"],[60,"crunch"],[80,"lead"],[101,"heavy"]],wordOf=d=>WORDS.find(w=>d<w[0])[1];
+const songShort=s=>s.replace(/\s*[([].*$/,"").replace(/\s+-\s+.*(remaster|live|version|mix|edit).*$/i,"").trim()||s;
+function hearTitle(p,x,echo){
+  const w=H.kind==="a"?"acoustic":wordOf(p.d),tail=(echo?" echo ":" ")+w;
+  if(x&&x.name){const s=songShort(x.name),room=24-tail.length;return(s.length>room?s.slice(0,room).replace(/\s+\S*$/,"")||s.slice(0,room):s)+tail}
+  const t=new Date(),n=(p.eq[2]>1.2?"Bright ":p.eq[2]<-1.2?"Dark ":"Warm ")+w;return n+" "+t.getDate()+" "+["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][t.getMonth()]}
+/* from what is heard, and what is known about the song, to a complete rig. rows: what each value rests on */
+function hearTone(p,h,x){
+  const est=x?estimate(x):null,known=est&&!est.est?est:null,by=est&&est.by,bt=est?est.tone.split(";"):[],rows=[],ac=H.kind==="a",part=[];
+  const ampS=bt.find(s=>/^(TW|JC|BM|PL|J8|VD|MK|RC)\b/.test(s)),base=ampS?ampS.match(/^(\w+) ([\d,]+)(?:@(\w+))?/):null,bv=base?base[2].split(",").map(Number):null;
+  let code,drive=0,cab="",eq;const mid=(a,b)=>Math.round((a+b)/2);
+  if(ac){code="AC";eq=[44,50,56].map((c,i)=>lim(c+Math.max(-14,Math.min(14,p.ac[i]*1.2)),20,80))}
+  else{
+    const inside=c=>p.d>=DIRT[c][0]-8&&p.d<=DIRT[c][1]+8,pref=base&&DIRT[base[1]]?base[1]:"",centre=c=>Math.abs(p.d-(DIRT[c][0]+DIRT[c][1])/2);
+    code=pref&&inside(pref)?pref:Object.keys(DIRT).sort((a,b)=>centre(a)-centre(b))[0];if(code===pref&&base[3])cab="@"+base[3];
+    const[lo,hi]=DIRT[code];drive=lim(20+70*(p.d-lo)/(hi-lo),20,88);eq=[44,52,58].map((c,i)=>lim(c+p.eq[i]*5,22,80));
+    if(known&&code===pref){drive=mid(drive,bv[0]);eq=eq.map((v,i)=>mid(v,bv[i+1]))}
+    rows.push(["Amp",real(MODEL[CODE[code]]),code!==pref?"match":known?"known":by==="artist"?"artist":"style"]);
+    rows.push(["Drive",drive,known&&code===pref?"both":"heard"])}
+  if(ac)rows.push(["Amp",real(MODEL[CODE.AC]),"match"]);
+  rows.push(["Bass, Mid, Treble",eq.join(", "),!ac&&known&&code===(base&&base[1])?"both":"heard"]);
+  part.push(code+" "+[drive,...eq].join(",")+cab);
+  const e=h.echo,echo=!!(e&&e.ms>=95&&(e.z>17||e.z>14&&e.over>1.7||e.z>11&&e.over>2.6)),D=/^(pe|ae|e9|sw|se) /,R=/^rv /;
+  if(known)for(const s of bt)if(s!==ampS&&!/^(gt|ng) /.test(s)&&!D.test(s)&&!R.test(s)){part.push(s);const m=MODEL[CODE[s.slice(0,2)]];if(m.slot!==3&&m.slot!==4)rows.push([SHORT[m.slot],real(m),"known"])}
+  const kd=known&&bt.find(s=>D.test(s)),mix=echo?lim(e.amt/.6*62,10,42):0;
+  if(echo){part.push("ae "+e.ms+","+(mix>28?34:24)+","+mix);rows.push(["Echo",e.ms+" ms","heard"])}
+  else if(kd){part.push(kd);rows.push(["Echo",kd.split(" ")[1].split(",")[0]+" ms","known"])}
+  const kr=known&&bt.find(s=>R.test(s)),rm=lim(8+Math.max(0,(h.tail||0)-.8)*13,8,!ac&&p.d>60?14:32);
+  if(kr){part.push(kr);rows.push(["Reverb","Mix "+kr.split(",").pop(),"known"])}else{part.push("rv "+(rm>20?6:0)+","+lim(18+rm)+","+rm);rows.push(["Reverb","Mix "+rm,"rough"])}
+  const g=ac?"acoustic":known?known.g:p.d>74?"metal":p.d>40?"rock":est?est.g:"fender";
+  const src=x&&x.name?songShort(x.name):"",band=x?x.artistName||x.artist||"":"";
+  const why="The app heard a "+(ac?"":wordOf(p.d)==="edge"?"nearly clean, slightly rough ":wordOf(p.d)==="lead"?"strongly driven ":wordOf(p.d)==="heavy"?"heavily distorted ":wordOf(p.d)+" ")+(ac?"acoustic guitar":"guitar")+(echo?" with an echo of "+e.ms+" ms":"")+". "+(known&&!ac&&code!==(base&&base[1])?"That is not the sound in our notes on this song, so the amp is the closest match in the BandBox. Other parts of the song may differ. ":known?"The gear is from our notes on this song. ":by==="artist"&&rows[0][2]==="artist"?"The amp is the one we use for this artist. ":"The amp is the closest match in the BandBox. ")+(known&&(ac||code===(base&&base[1]))?known.why:"");
+  return{name:hearTitle(p,x,echo),artist:src?src+(band?", "+band:""):"No song chosen",track:src,band,year:est&&est.year||"",g:STYLES[g]?g:"rock",tone:part.join(";"),guitar:known?known.guitar:"",why,song:true,heard:true,rows,m:{d:p.d,eq:p.eq,ac:p.ac,kind:H.kind},via:H.src}}
+const FROM={both:["Heard, notes","ear"],heard:["Heard","ear"],known:["Our notes","library-big"],artist:["Same artist","music"],style:["From the style","music"],match:["Best match","check"],rough:["Rough guess","ear"]};
+
+/* kept on this device, and it goes along in "Continue on another device" */
+let heard=[];const goodHeard=r=>{try{if(!r||!r.name||typeof r.tone!=="string"||!parseTone(r.tone)[3])return null;const s=(v,n)=>String(v||"").slice(0,n),q=r.m||{},n3=a=>Array.isArray(a)&&a.length===3&&a.every(Number.isFinite)?a:[0,0,0];
+  return{name:s(r.name,24),artist:s(r.artist,120),track:s(r.track,80),band:s(r.band,80),year:s(r.year,4),g:STYLES[r.g]?r.g:"rock",tone:r.tone,guitar:s(r.guitar,120),why:s(r.why,900),song:true,heard:true,rows:(Array.isArray(r.rows)?r.rows:[]).filter(x=>Array.isArray(x)&&FROM[x[2]]).slice(0,12).map(x=>[s(x[0],30),s(x[1],60),x[2]]),m:{d:+q.d||0,eq:n3(q.eq),ac:n3(q.ac),kind:q.kind==="a"?"a":"e"},via:s(r.via,8)}}catch(e){return null}};
+try{heard=(JSON.parse(localStorage.getItem("bbr-heard"))||[]).map(goodHeard).filter(Boolean)}catch(e){}
+function keepHeard(){for(let i=idx.length;i--;)if(idx[i][0].heard)idx.splice(i,1);for(const r of heard)idx.unshift([r,plain(r.name+" "+r.artist)]);try{localStorage.setItem("bbr-heard",JSON.stringify(heard))}catch(e){toast("This browser could not store it",true)}}
+function addHeard(r){heard=[r,...heard.filter(x=>x!==r&&x.name!==r.name)].slice(0,100);keepHeard();showLib()}
+keepHeard();
+
+/* ---------- the pages of the dialog ---------- */
+const H={step:"start",kind:"e",src:"amp",run:0,tune:null};
+const pic=s=>'<svg viewBox="0 0 120 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+s+'</svg>',PHONE='<rect x="88" y="10" width="24" height="44" rx="5"/><path d="M96 47h8"/>',WAVE='<path d="M62 24q5 8 0 16M70 18q9 14 0 28"/>',
+ HPIC={amp:pic('<rect x="6" y="12" width="46" height="42" rx="7"/><circle cx="29" cy="36" r="11"/><path d="M16 19h10"/><path d="M25 41v-9l8-2v9" stroke-width="2.400"/>'+WAVE+PHONE),room:pic('<rect x="10" y="6" width="34" height="52" rx="5"/><circle cx="27" cy="40" r="10"/><circle cx="27" cy="18" r="5"/>'+WAVE+PHONE),file:pic('<path d="M36 6h32l16 16v36H36zM68 6v16h16"/><path d="M50 34v8M58 28v20M66 33v10M74 36v4"/>')};
+const hb=(text,icon,cls,fn)=>{const b=setIcon(el("button",cls||"",text),icon);b.type="button";b.onclick=fn;return b};
+function hearOpen(tune){stopMic();H.tune=tune||null;H.err="";H.step=tune?"tune":"start";H.kind=tune?tune.m.kind:instNow()&&instNow().t==="a"?"a":"e";H.song=null;H.res=null;H.src=link&&info?"amp":"room";drawHear();if(!$("hear").open)$("hear").showModal()}
+function drawHear(){
+  const b=$("hbody"),s=H.step;b.textContent="";b.dataset.s=s;$("hear").scrollTop=0;$("htt").textContent={start:"Listen to a song",tune:"Match my guitar",wait:H.tune?"Play the same riff":"Play the song now",file:"Choose the part",work:"Finding the sound",name:"Which song was it?",done:"Your new sound",tuned:"Match my guitar"}[s];
+  if(s==="start"){
+    const seg=el("div","seg2");for(const[k,t]of[["e","Electric guitar"],["a","Acoustic guitar"]]){const x=el("button","",t);x.type="button";x.setAttribute("aria-pressed",H.kind===k);x.onclick=()=>{H.kind=k;drawHear()};seg.append(x)}b.append(seg);
+    const g=el("div","hopt"),opt_=(k,t,d,fn,off)=>{const x=el("button"),p=el("span","hpic"),w=el("span","tx");x.type="button";p.innerHTML=HPIC[k];w.append(el("b","",t),el("small","",d));x.append(p,w);x.disabled=!!off;x.dataset.h=k;x.onclick=fn;g.append(x)},on=!!(link&&info);
+    opt_("amp","Song on the BandBox",on?"Best. Stem AI plays only the guitar, and the phone listens to it.":"Best, but connect to the amp first.",()=>{H.src="amp";hearListen()},!on);
+    opt_("room","Song on another speaker","The app hears the whole band and takes out drums as well as it can.",()=>{H.src="room";hearListen()});
+    opt_("file","File or video","Pick a song or a video, or film the speaker for 20 seconds.",()=>$("hfile").click());b.append(g);
+    if(H.err)b.append(el("p","herr",H.err));
+    b.append(el("p","hnote","Play the song from another phone, a PC or an iPad if you can. An iPhone can stop its own music when the microphone opens."),el("p","hnote","The sound stays on this device. Nothing is sent away."))}
+  if(s==="tune"){b.append(el("p","","The app compares your guitar with "+H.tune.name+", and moves Drive, Bass, Mid and Treble closer."));const o=el("ol","hsteps");for(const t of["Load the sound first. It must be the one you hear now.","Put the phone where it was when you listened to the song.","Play the same riff as in the song for 12 seconds."])o.append(el("li","",t));b.append(o);if(H.err)b.append(el("p","herr",H.err));b.append(hb("Start listening","mic","go",()=>{H.src="tune";hearListen()}))}
+  if(s==="wait"){
+    const r=el("div","hring");r.id="hring";r.append(setIcon(el("span"),H.tune?"guitar":"mic"),el("b","","Waiting"),el("small","","It starts by itself"));const c=el("canvas");c.id="hspec";c.width=640;c.height=120;b.append(r,c,el("p","hmsg",""));
+    const f=hb("Finish now","check","go",()=>H.finish&&H.finish());f.id="hfin";f.disabled=true;b.append(f,hb("Cancel","x","",()=>{stopMic();H.step=H.tune?"tune":"start";drawHear()}))}
+  if(s==="file"){const c=el("canvas");c.id="hwave";c.width=700;c.height=150;const n=H.file,r=el("input"),t=el("p","htime"),max=Math.max(0,n.dur-20);r.type="range";r.min=0;r.max=max.toFixed(1);r.step=.5;r.value=n.at;r.disabled=!max;r.setAttribute("aria-label","Start of the part");
+    const mm=v=>Math.floor(v/60)+":"+String(Math.floor(v%60)).padStart(2,"0"),show=()=>{n.at=+r.value;t.textContent=mm(n.at)+" to "+mm(Math.min(n.dur,n.at+20));drawWave(c,n)};r.oninput=()=>{stopPlay();show()};b.append(el("p","","Choose 20 seconds where the guitar is easy to hear."),c,r,t);show();
+    const pl=hb("Play this part","play","",()=>{if(H.play){stopPlay();return}const x=micCtx();H.play=x.createBufferSource();H.play.buffer=n.buf;H.play.connect(x.destination);H.play.onended=stopPlay;H.play.start(0,n.at,20);pl.textContent="Stop";pl.dataset.i="square"});H.playB=pl;b.append(pl,hb("Use this part","check","go",()=>{stopPlay();hearFile()}))}
+  if(s==="work"){const r=el("div","hring on");r.append(setIcon(el("span"),"audio-waveform"),el("b","","Listening back"),el("small","","A few seconds"));b.append(r)}
+  if(s==="name")drawName(b);if(s==="done")drawDone(b);
+  if(s==="tuned"){const t=H.fix;b.append(el("p","",t.rows.length?"Your guitar was "+t.say+". These knobs will move:":"Your guitar is already as close as the app can hear. Nothing needs to move."));
+    const l=el("div","hrows");for(const[n,a,c]of t.rows){const r=el("div");r.append(el("span","",n),el("b","",a+" \u2192 "+c));l.append(r)}b.append(l);if(t.rows.length)b.append(hb("Move the knobs","check","go",async()=>{$("hear").close();for(const[,,v,id]of t.rows)queueParam(3,id,v);await settle();render();toast("Closer to the song. Save it if you like it")}));b.append(hb("Play and compare again","mic","",()=>hearListen()),hb("Close","x","",()=>$("hear").close()))}
+}
+function drawName(b){
+  const f=setIcon(el("label"),"search"),q=el("input"),l=el("div","hlist"),n=el("p","hnote","Your search text goes to Apple's open music search. The recording does not.");f.id="hfind";q.id="hq";q.type="search";q.placeholder="Song and artist";q.setAttribute("aria-label","Song and artist");q.autocomplete="off";q.enterKeyHint="search";q.value=H.q||"";f.append(q);
+  b.append(el("p","","The name gives the preset its title, and lets the app use what we know about the song."),f,l,n);let t=0,no=0;
+  const row=x=>{const r=el("button"),w=el("span","tx");r.type="button";w.append(el("b","",x.trackName),el("small","",x.artistName+(x.releaseDate?", "+x.releaseDate.slice(0,4):"")));r.append(setIcon(el("span","ico"),x.own?"library-big":"music"),w);r.onclick=()=>pickSong(x);l.append(r)};
+  const go=async()=>{H.q=q.value;const s=q.value.trim(),me=++no;l.textContent="";if(s.length<2)return;const own=search(s).filter(r=>r.song&&!r.heard&&r.g!=="bass").slice(0,3).map(r=>({trackName:r.name,artistName:r.artist,releaseDate:String(r.year),own:1}));own.forEach(row);
+    clearTimeout(t);t=setTimeout(async()=>{let a=[];try{a=await musicSearch(s)}catch(e){if(me===no)l.append(el("p","hnote","The online search did not answer. Write the name as you like it, and use the button below."))}
+      if(me!==no)return;const have=new Set(own.map(o=>plain(o.trackName+o.artistName)));a.filter(x=>!have.has(plain(x.trackName+x.artistName))).slice(0,6).forEach(row);
+      const u=hb("Use \u201c"+s.slice(0,40)+"\u201d as written","pencil","",()=>{const[p,...r]=s.split(/\s+-\s+|,\s*/);pickSong({trackName:p,artistName:r.join(", ")})});l.append(u)},450)};
+  q.oninput=go;q.onkeydown=e=>{if(e.key==="Enter")q.blur()};if(q.value)go();
+  b.append(hb("I do not know the song","arrow-right","",()=>pickSong(null)))}
+function pickSong(x){H.song=x?{...x,name:x.trackName}:null;H.part=null;H.name="";H.step=H.res?"done":"work";drawHear()}
+function drawDone(b){
+  const h=H.res,P=H.parts;if(!H.part)H.part=P[P.length-1];const r=hearTone(H.part,h,H.song);if(H.name)r.name=H.name;H.rig=r;
+  const f=el("label","hname","Title"),i=el("input");i.id="hn";i.maxLength=24;i.value=r.name;i.oninput=()=>{r.name=H.name=i.value.trim()||hearTitle(H.part,H.song)};f.append(i);b.append(f,el("p","hsong",r.track?r.track+(r.band?", "+r.band:"")+(r.year?", "+r.year:""):"No song chosen"));
+  if(P.length>1){const s=el("div","seg2");P.forEach((p,n)=>{const x=el("button","",(n?"Rough part":"Quiet part"));x.type="button";x.setAttribute("aria-pressed",p===H.part);x.onclick=()=>{H.part=p;H.name="";drawHear()};s.append(x)});b.append(el("p","hnote","The guitar has two sounds in this clip. Save each one if you want both."),s)}
+  const c=el("div","hchain"),t=parseTone(r.tone);for(const n of[0,1,2,3,4,5,6,7])if(t[n]&&t[n].on&&MODEL[t[n].key]){const m=MODEL[t[n].key],e=el("span"),p=el("span","pic");p.innerHTML=art(m,true,true);e.append(p,el("small","",real(m)));c.append(e)}b.append(c,hearRows(r));
+  if(H.clip)b.append(el("p","herr","The recording was too loud, and that sounds like more Drive than the song has. Turn the music down and listen again."));
+  else if(H.weak)b.append(el("p","herr","The guitar was weak in this recording. Listen again closer to the speaker for a safer answer."));
+  b.append(el("p","hnote",(H.iso?"":"The whole band was heard, so voices and keys can disturb the answer. ")+"Chorus, phaser, wah and tremolo cannot be heard safely. The app only adds them when our notes know the song."));
+  const on=!!(link&&info),a=el("div","hact"),go=async save=>{addHeard(r);$("hear").close();await opened_();await loadRig(r);if(now!==r||!ready)return;if(save)await guard(()=>saveAs(r.name,CATS.indexOf({metal:"Metal",blues:"Blues",acoustic:"Acoustic",pop:"Pop",funk:"Funk"}[r.g]||"Rock")),true)};
+  if(on)a.append(hb("Save as preset","save","go",()=>go(true)),hb("Only try it","play","",()=>go(false)));else a.append(hb("Keep it in Sounds","save","go",()=>{addHeard(r);$("hear").close();toast(r.name+" is in Sounds, Songs")}));
+  a.append(hb("Listen again","mic","",()=>{H.step="start";H.err="";drawHear()}),hb("Change the song","pencil","",()=>{H.step="name";drawHear()}));b.append(a)}
+function hearRows(r){const l=el("div","hrows");for(const[n,v,k]of r.rows){const e=el("div");e.append(el("span","",n),el("b","",String(v)),setIcon(el("i","f-"+k,FROM[k][0]),FROM[k][1]));l.append(e)}return l}
+
+/* ---------- the microphone ---------- */
+let mctx=null;const micCtx=()=>{mctx=mctx&&mctx.state!=="closed"?mctx:new (window.AudioContext||window.webkitAudioContext)();if(mctx.state!=="running")mctx.resume().catch(()=>{});return mctx};
+function stopPlay(){const p=H.play;H.play=null;if(p){p.onended=null;try{p.stop()}catch(e){}}if(H.playB){H.playB.textContent="Play this part";H.playB.dataset.i="play"}}
+function stopMic(){H.run++;H.finish=null;stopPlay();cancelAnimationFrame(H.raf);if(H.stream)H.stream.getTracks().forEach(t=>t.stop());H.stream=null;for(const n of H.nodes||[])try{n.disconnect()}catch(e){}H.nodes=[];return stemBack()}
+/* Stem AI plays only the guitar while we listen. Afterwards the mixer is put back as it was */
+async function stemOnly(){
+  if(!link||H.keep)return false;await readMix();const l=link;H.keep={l,part,on:!!stem.on,kar:stem.kar,type:[...stem.type],lvl:[...stem.lvl],mute:[...stem.mute],solo:[...stem.solo]};
+  part=1;await setMode("only");return link===l&&!!stem.on&&modeNow()==="only"&&stem.vol[chOf(1)]>0}
+async function stemBack(){
+  const k=H.keep;H.keep=null;if(!k||link!==k.l)return;while(stemBusy)await wait(60);if(link!==k.l)return;part=k.part;
+  await mixDo(async()=>{stem.lvl=k.lvl;stem.mute=k.mute;stem.solo=k.solo;if(k.kar){if(!stem.on)await stemPower(true);await karaoke(true)}else{if(k.on||stem.on){await putParts(k.type[1],k.type[2]);await applyMix()}}if(!k.on)await stemPower(false)})}
+async function hearListen(){
+  await stopMic();const me=H.run,bad=t=>{stopMic();H.err=t;H.step=H.tune?"tune":"start";drawHear()};H.err="";
+  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)return bad("This browser does not give the app a microphone. Choose File or video and film the speaker for 20 seconds. That works too.");
+  const ctx=micCtx();H.iso=H.src!=="room";let st;
+  try{st=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}})}
+  catch(e){if(me===H.run)bad(e.name==="NotAllowedError"?"The microphone is off for this app. Allow it in the settings of the browser, or choose File or video and film the speaker.":"The microphone could not start. Choose File or video and film the speaker instead.");return}
+  const gone=()=>me!==H.run||!$("hear").open;
+  if(gone()){st.getTracks().forEach(t=>t.stop());return}
+  H.stream=st;H.step="wait";drawHear();const msg=$("hbody").querySelector(".hmsg");
+  if(H.src==="amp"){msg.textContent="Asking the amp for only the guitar";const ok=await stemOnly();if(gone())return;H.iso=ok;msg.textContent=ok?"Stem AI is on: you should hear only the guitar":"Stem AI did not answer. The app listens to the whole song"}
+  else msg.textContent=H.tune?"Play as you normally do":"Hold the phone about half a metre from the speaker";
+  const NEED=H.tune?12:20,src=ctx.createMediaStreamSource(st),an=ctx.createAnalyser(),sp=ctx.createScriptProcessor(4096,1,1),mute=ctx.createGain();mute.gain.value=0;an.fftSize=1024;src.connect(an);src.connect(sp);sp.connect(mute);mute.connect(ctx.destination);H.nodes=[src,an,sp,mute];
+  const sr=ctx.sampleRate,got=[];let len=0,on=false,loud=0,clip=0,lv=0;const t0=performance.now();
+  sp.onaudioprocess=e=>{if(gone()||H.step!=="wait")return;const d=e.inputBuffer.getChannelData(0);let s=0,c=0;for(const v of d){s+=v*v;if(v>.985||v<-.985)c++}lv=Math.sqrt(s/d.length);
+    if(!on){loud=lv>.006?loud+1:0;if(loud>2)on=true;else return}
+    got.push(d.slice());len+=d.length;clip+=c;if(len>=NEED*sr)H.finish()};
+  H.finish=()=>{if(gone()||len<6*sr)return;H.finish=null;const x=new Float32Array(len);let o=0;for(const g of got){x.set(g,o);o+=g.length}H.clip=clip/len>.0008;stopMic();hearWork([x],sr)};
+  st.getTracks()[0].onended=()=>{if(!gone()&&H.step==="wait")bad("The microphone was stopped by the phone. Try again, or choose File or video.")};
+  const bins=new Uint8Array(an.frequencyBinCount),cv=$("hspec"),g=cv.getContext("2d"),ring=$("hring"),col=getComputedStyle(cv).color;
+  const paint=()=>{if(gone()||H.step!=="wait")return;an.getByteFrequencyData(bins);g.clearRect(0,0,640,120);g.fillStyle=col;for(let i=0;i<40;i++){const f=80*Math.pow(75,i/40),v=bins[Math.min(bins.length-1,Math.round(f*1024/sr))]/255,h=Math.max(3,v*116);g.fillRect(i*16+2,120-h,12,h)}
+    const s=len/sr;ring.classList.toggle("on",on);ring.style.setProperty("--p",Math.min(1,s/NEED));ring.querySelector("b").textContent=on?Math.max(0,Math.ceil(NEED-s))+" s":"Waiting";ring.querySelector("small").textContent=on?(clip/Math.max(1,len)>.0008?"Too loud, turn it down":lv<.004?"Very quiet":"Good, let it play"):performance.now()-t0>9000?"No sound yet. Turn it up":"It starts by itself";$("hfin").disabled=len<6*sr;H.raf=requestAnimationFrame(paint)};paint()}
+
+/* ---------- a file ---------- */
+$("hfile").onchange=async e=>{const f=e.target.files[0];e.target.value="";if(!f)return;stopMic();const me=H.run,bad=t=>{if(me!==H.run)return;H.err=t;H.step="start";drawHear()};if(f.size>150e6)return bad("That file is too large. Choose one below 150 MB.");H.step="work";drawHear();
+  try{const buf=await new Promise(async(ok,no)=>{const p=micCtx().decodeAudioData(await f.arrayBuffer(),ok,no);if(p&&p.catch)p.catch(no)});if(me!==H.run)return;if(buf.duration<7)return bad("That clip is too short. The app needs at least 7 seconds.");
+    const d=buf.getChannelData(0),n=350,pk=[];for(let i=0;i<n;i++){let m=0;const a=Math.floor(i*d.length/n),z=Math.floor((i+1)*d.length/n);for(let j=a;j<z;j+=16){const v=Math.abs(d[j]);if(v>m)m=v}pk.push(m)}
+    H.file={buf,dur:buf.duration,pk,at:0};if(!H.q&&!/^(img|vid|mov|rec|audio|new recording|opptak|trim|dji|pxl)[\W_\d]/i.test(f.name))H.q=f.name.replace(/\.\w+$/,"").replace(/^\d+[\s._-]+/,"").replace(/_/g," ").slice(0,80);H.step="file";drawHear()}catch(x){bad("The app could not read the sound in that file. Try MP3, M4A, WAV or a video from the camera.")}};
+function drawWave(c,n){const g=c.getContext("2d"),col=getComputedStyle(c).color,w=c.width/n.pk.length;g.clearRect(0,0,c.width,c.height);g.fillStyle=col;n.pk.forEach((v,i)=>{const t=i/n.pk.length*n.dur,h=Math.max(2,v*c.height*.94);g.globalAlpha=t>=n.at&&t<n.at+20?1:.25;g.fillRect(i*w,(c.height-h)/2,w*.7,h)});g.globalAlpha=1}
+function hearFile(){const n=H.file,b=n.buf,a=Math.floor(n.at*b.sampleRate),z=Math.min(b.length,a+20*b.sampleRate),l=b.getChannelData(0).slice(a,z);H.iso=false;H.clip=false;H.src="file";let ch=[l];
+  if(b.numberOfChannels>1){const r=b.getChannelData(1).slice(a,z);let m=0,s=0;const M=new Float32Array(l.length),S=new Float32Array(l.length);for(let i=0;i<l.length;i++){M[i]=(l[i]+r[i])/2;S[i]=(l[i]-r[i])/2;m+=M[i]*M[i];s+=S[i]*S[i]}ch=[M];if(s/(m+1e-12)>.12)ch=[S]} // wide guitars: the difference between left and right leaves out what sits in the middle, such as the voice and the bass
+  hearWork(ch,b.sampleRate)}
+
+/* ---------- measure ---------- */
+let hw=null;
+const measure=(x,sr,iso)=>new Promise((ok,no)=>{const slow=()=>setTimeout(()=>{try{ok(hearDSP(x,sr,iso))}catch(e){no(e)}},60);
+  try{if(!hw)hw=URL.createObjectURL(new Blob([hearDSP.toString()+";onmessage=e=>{const d=e.data;postMessage(hearDSP(d.x,d.sr,d.iso))}"],{type:"text/javascript"}));const w=new Worker(hw);w.onmessage=e=>{w.terminate();ok(e.data)};w.onerror=()=>{w.terminate();slow()};w.postMessage({x,sr,iso})}catch(e){slow()}});
+async function to44(x,sr){if(sr===44100)return x;const O=window.OfflineAudioContext||window.webkitOfflineAudioContext,o=new O(1,Math.floor(x.length*44100/sr),44100),b=o.createBuffer(1,x.length,sr);b.copyToChannel(x,0);const s=o.createBufferSource();s.buffer=b;s.connect(o.destination);s.start();return(await new Promise((ok,no)=>{o.oncomplete=e=>ok(e.renderedBuffer);const p=o.startRendering();if(p&&p.catch)p.catch(no)})).getChannelData(0)}
+async function hearWork(ch,sr){
+  const me=H.run,fail=t=>{H.err=t;H.step=H.tune?"tune":"start";drawHear()};H.res=null;H.part=null;H.name="";H.step=H.tune?"work":"name";drawHear();let h;
+  try{h=await measure(await to44(ch[0],sr),44100,H.iso)}catch(e){h={err:"x"}}
+  if(me!==H.run||!$("hear").open)return;
+  if(!h.err&&h.all.flat>-3.2)h={err:"noise"};
+  if(h.err)return fail({noise:"The app heard mostly noise, not a guitar. Move closer to the speaker or turn the music up.",short:"That was too short. The app needs at least 6 seconds.",silent:"The app heard no sound. Turn the music up and try again.",quiet:"The app could not hear a guitar for long enough. Choose a part with more guitar."}[h.err]||"The app could not measure that recording. Try again.");
+  H.res=h;H.parts=H.kind==="a"?[{...hearGuess(h.all,H.iso),secs:h.secs}]:hearParts(h,H.iso);H.weak=h.all.n<150;
+  if(H.tune){H.fix=hearFix();H.step="tuned";drawHear()}else if(H.step==="work"){H.step="done";drawHear()}}
+/* your guitar against the song: half the way each time, so it does not overshoot */
+function hearFix(){
+  const p=hearGuess(H.res.all,true),t=H.tune.m,s=slotOf(3),rows=[],say=[],m=s&&MODEL[s.alg+":"+s.cfg],a=t.kind==="a",mv=(id,n,v,min)=>{const q=s&&s.params.find(q=>q.id===id);if(!q)return;const w=lim(q.v+Math.max(-12,Math.min(12,v)),5,95);if(Math.abs(w-q.v)>=min)rows.push([n,Math.round(q.v),w,id])};
+  if(!a){mv(0,"Drive",(t.d-p.d)*.5,4);if(Math.abs(t.d-p.d)>7)say.push(p.d>t.d?"rougher than the song":"cleaner than the song")}
+  const A=a?p.ac:p.eq,B=a?t.ac:t.eq,k=a?.8:3;["Bass","Mid","Treble"].forEach((n,i)=>mv(i+1,n,(B[i]-A[i])*k,3));if(Math.abs(A[2]-B[2])>1)say.push(A[2]>B[2]?"brighter":"darker");
+  return{rows,say:say.join(" and ")||"close to the song"}}
+$("hearb").onclick=()=>hearOpen();$("hx").onclick=()=>$("hear").close();$("hear").addEventListener("close",()=>{stopMic();H.file=null});
+document.addEventListener("visibilitychange",()=>{if(document.hidden&&H.step==="wait"&&$("hear").open){stopMic();H.err="Listening stopped because the app went to the background.";H.step=H.tune?"tune":"start";drawHear()}});
+for(const[q,i]of[["hearb","ear"],["hx","x"],["rgmatch","mic"],["rgdel","trash-2"]])setIcon($(q),i);
+$("rgmatch").onclick=()=>{const r=H.open;$("rg").close();hearOpen(r)};
+$("rgdel").onclick=()=>{const r=H.open;if(confirm("Delete "+r.name+" from Songs? A preset in the amp is not touched.")){heard=heard.filter(x=>x!==r);keepHeard();$("rg").close();showLib()}};
 
 /* ---------- presets for one amp or one effect, ours and your own ---------- */
 let mine={};try{mine=JSON.parse(localStorage.getItem("bbr-gear"))||{}}catch(e){}
@@ -2385,7 +2638,7 @@ function openSets(s,m){
 setIcon($("pssave"),"plus");
 const setName=s=>{const n=nowSlot[s.slot];if(!n||n.key!==s.alg+":"+s.cfg)return null;return n.name+(Object.entries(n.v).some(([id,v])=>{const p=s.params.find(p=>p.id===+id);return p&&Math.abs(p.v-v)>.5})?" (changed)":"")};
 /* move what is stored in the browser to another device */
-const packAll=()=>btoa(unescape(encodeURIComponent(JSON.stringify({gear:mine,mixes,opt,rhy:rmine,look:{theme:look.theme,mode:look.mode},at:packPlace()}))));
+const packAll=()=>btoa(unescape(encodeURIComponent(JSON.stringify({gear:mine,mixes,heard,opt,rhy:rmine,look:{theme:look.theme,mode:look.mode},at:packPlace()}))));
 $("mout").onclick=()=>openCont();
 $("min").onclick=()=>setTimeout(async()=>{const t=await ask("Paste the link or the text","");if(t)takeAll(t)});
 function takeAll(t){
@@ -2393,12 +2646,13 @@ function takeAll(t){
     for(const k in o.gear||{})if(MODEL[k]&&Array.isArray(o.gear[k]))for(const x of o.gear[k]){const clean=(k,w)=>{const v={};for(const d of MODEL[k].params){const q=+(w||{})[d.id];if(w&&w[d.id]!==undefined&&isFinite(q))v[d.id]=Math.max(d.min*d.mul,Math.min(d.max*d.mul,q))}return v},v=clean(k,x.v),name=String(x.name).slice(0,40),y={name,v};
       if(x.chain){y.chain={};for(let i=0;i<8;i++){const c=x.chain[i];y.chain[i]=c&&MODEL[c.key]&&MODEL[c.key].slot===i?{key:c.key,on:!!c.on,v:clean(c.key,c.v)}:{on:false}}}
       mine[k]=(mine[k]||[]).filter(y=>y.name!==name).concat(y);n++}
+    for(const x of Array.isArray(o.heard)?o.heard.slice(0,100):[]){const y=goodHeard(x);if(y){heard=[y,...heard.filter(z=>z.name!==y.name)].slice(0,100);n++}}keepHeard();showLib();
     for(const x of o.mixes||[])if(x&&x.name&&[x.type,x.lvl,x.mute,x.solo].every(Array.isArray)){mixes=mixes.filter(y=>y.name!==x.name).concat(x);n++}
     for(const k in opt)if(o.opt&&typeof o.opt[k]==="boolean")opt[k]=o.opt[k];{const q=o.opt&&goodBar(o.opt.bar);if(q){barNow=q;opt.bar=[...q];drawBar()}}if(o.opt&&(o.opt.inst===""||INST.some(i=>i.id===o.opt.inst))){opt.inst=o.opt.inst;gateAt=null;for(const i of INST){const q=+((o.opt.qoff||{})[i.id]);if(q>=-30&&q<=40)opt.qoff[i.id]=q}showInst();showLib()}for(const x of o.rhy||[])if(x&&x.n&&(x.k==="d"||x.k==="m")&&x.b>=30&&x.b<=240&&Number.isInteger(x.p)&&x.p>=0&&x.p<16){rmine=rmine.filter(y=>y.n!==x.n||y.k!==x.k).concat({n:String(x.n).slice(0,24),k:x.k,p:x.p,b:Math.round(x.b)});n++}if(o.look&&THEMES[o.look.theme])look.theme=o.look.theme;if(o.look&&["sun","light","dark"].includes(o.look.mode))look.mode=o.look.mode;keepLook();keepRhy();showRhythm();keepOpt();keepMine();keepMixes();takePlace(o.at);toast("Your settings are here"+(n?", with "+n+" of your own sounds":""))}catch(e){toast("That text is not from this app",true)}}
 
 /* ---------- info mode ---------- */
 let infoOn=false;try{infoOn=localStorage.getItem("bbr-info")==="1"}catch(e){}
-const TABINFO={sounds:["Find a sound","Search for a song or an artist, or open Setups for complete rigs by style. Tap one to see the chain, what each piece does and why it was chosen. Nothing is sent to the amp until you press Use this sound, and Undo brings back what you had. Tap Save as to keep it in the amp."],
+const TABINFO={sounds:["Find a sound","Tap Listen to a song to make a preset from a song you play. Search for a song or an artist, or open Setups for complete rigs by style. Tap one to see the chain, what each piece does and why it was chosen. Nothing is sent to the amp until you press Use this sound, and Undo brings back what you had. Tap Save as to keep it in the amp."],
 mixer:["Stem AI mixer","The amp splits the music into parts. Two of guitar, vocals and drums can be split at the same time, the rest is Others. Hear only this part is for learning a part, Mute it, I play is for playing it yourself."],
 looper:["Looper","Press the big button to record, press again to loop. After that it adds layers. With drums or metronome the loop follows whole bars, so it stays in time."],
 rhythm:["Drums and metronome","Pick a rhythm from the list, press Start, then change the tempo. Tap the tempo at least three times to follow a song. Under Practise faster the tempo goes up by itself while you play, and Echo in time sets your delay to the beat."],
