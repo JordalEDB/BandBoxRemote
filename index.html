@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>BandBox Remote v0.9.20</title>
+<title>BandBox Remote v0.9.21</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -44,6 +44,7 @@ button:disabled,select:disabled{opacity:.5;cursor:default}
 header{display:flex;align-items:center;gap:8px}
 .logo{flex:none;text-align:center;font-size:9px;font-weight:700;line-height:1.1;color:#12355b}.logo img{display:block;width:28px;height:28px;margin:0 auto 2px}
 h1{white-space:nowrap;font-size:17px;margin:0;line-height:1.15}#status{font-size:13px;font-weight:500;color:var(--deep)}
+.stamp.new{background:#12803f!important;color:#fff!important;font-size:14px!important;font-weight:700!important;padding:0 13px;border-radius:99px;height:40px;display:flex;align-items:center;cursor:pointer}
 .stamp{margin-left:auto;text-align:right;font-size:10px;font-weight:500;line-height:1.35;white-space:nowrap}
 #menu{min-height:40px;flex:none;font-size:14px}
 #mon1{display:flex;align-items:center;gap:9px;height:clamp(26px,4.6dvh,40px);min-height:0;padding:0 12px;border-radius:9px;background:#0a2b28;color:#d9f5ea;font-size:14px;text-align:left}
@@ -868,7 +869,7 @@ body[data-tab=music] #pre{display:none}
 <header>
  <div class="logo"><img class="ai" alt="BandBox Remote" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImEiIHgxPSIwIiB5MT0iMCIgeDI9IjAiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiM0YTQ1NDEiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMxNjE0MTIiLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0ibSIgZ3JhZGllbnRVbml0cz0idXNlclNwYWNlT25Vc2UiIHgxPSIwIiB5MT0iNjYiIHgyPSIwIiB5Mj0iMTkwIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNmZjlhM2MiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNlMjU2MWEiLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0icyIgeDE9IjAiIHkxPSIwIiB4Mj0iMCIgeTI9IjEiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iI2Y0ZjFlYyIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2E5YTQ5ZCIvPjwvbGluZWFyR3JhZGllbnQ+PHJhZGlhbEdyYWRpZW50IGlkPSJvIiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSIgY3g9IjI1MCIgY3k9IjM3MiIgcj0iMTc4Ij48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNmZjlhM2MiLz48c3RvcCBvZmZzZXQ9Ii40NSIgc3RvcC1jb2xvcj0iI2UyNTYxYSIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzRhMjQxMyIvPjwvcmFkaWFsR3JhZGllbnQ+PC9kZWZzPjxyZWN0IHdpZHRoPSI1MTIiIGhlaWdodD0iNTEyIiByeD0iMTEyIiBmaWxsPSJ1cmwoI2EpIi8+CjxnIGZpbGw9Im5vbmUiIHN0cm9rZT0idXJsKCNtKSIgc3Ryb2tlLXdpZHRoPSIzMyI+PHBhdGggZD0iTTIwMyAxNzhhNzUgNzUgMCAwIDEgMTA2IDAiLz48cGF0aCBkPSJNMTU1IDEzMGExNDMgMTQzIDAgMCAxIDIwMiAwIi8+PC9nPgo8cGF0aCBkPSJNOTYgMjAySDQxNkw0NTIgMjM4VjQwNEw0MTYgNDQwSDk2TDYwIDQwNFYyMzhaIiBmaWxsPSIjMGIwYTA5IiBzdHJva2U9InVybCgjcykiIHN0cm9rZS13aWR0aD0iMTciIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KPGcgZmlsbD0idXJsKCNzKSI+PGNpcmNsZSBjeD0iMTI2IiBjeT0iMjU4IiByPSIyMiIvPjxjaXJjbGUgY3g9IjE5NCIgY3k9IjI1OCIgcj0iMjIiLz48Y2lyY2xlIGN4PSIyNjIiIGN5PSIyNTgiIHI9IjIyIi8+PC9nPjxnIHN0cm9rZT0iIzBiMGEwOSIgc3Ryb2tlLXdpZHRoPSI5Ij48cGF0aCBkPSJNMTI2IDI1OGwtMTAtMTlNMTk0IDI1OHYtMjJNMjYyIDI1OGwxMS0xOCIvPjwvZz48Y2lyY2xlIGN4PSIzODQiIGN5PSIyNTgiIHI9IjE3IiBmaWxsPSIjMjVkMzY2Ii8+CjxwYXRoIGQ9Ik04OCAyOTZINDI0IiBzdHJva2U9InVybCgjcykiIHN0cm9rZS13aWR0aD0iOSIvPgo8ZyBzdHJva2U9InVybCgjbykiIHN0cm9rZS13aWR0aD0iMjEiPjxwYXRoIGQ9Ik0xMDYgMzE4djk4TTE0MiAzMTh2OThNMTc4IDMxOHY5OE0yMTQgMzE4djk4TTI1MCAzMTh2OThNMjg2IDMxOHY5OE0zMjIgMzE4djk4TTM1OCAzMTh2OThNMzk0IDMxOHY5OCIvPjwvZz48L3N2Zz4K"></div>
  <div><h1>BandBox Remote</h1><div id="status" role="status">Not connected</div></div>
- <div id="bat" role="img" hidden><i><u></u></i><b></b></div><div class="stamp">v0.9.20<br>2026-12-25 21:09</div><button id="cview" hidden><span id="cvt">Auto</span></button><button id="infob" aria-label="Info mode" aria-pressed="false">Info</button><button id="menu" aria-label="Settings">Settings</button>
+ <div id="bat" role="img" hidden><i><u></u></i><b></b></div><div class="stamp">v0.9.21<br>2026-12-25 22:10</div><button id="cview" hidden><span id="cvt">Auto</span></button><button id="infob" aria-label="Info mode" aria-pressed="false">Info</button><button id="menu" aria-label="Settings">Settings</button>
 </header>
 <button id="mon1" aria-live="polite" title="Tap to ping the amp" hidden><i id="led"></i><span id="mtext">Tap to ping the amp</span><b id="mms"></b></button>
 <div id="mmb" hidden><button id="mmgo" data-i="disc-3"><span>Music mode</span><em></em></button><button id="mmx" data-i="x">Exit</button></div>
@@ -1018,6 +1019,7 @@ body[data-tab=music] #pre{display:none}
 <p>The name shows the gear a sound resembles. Brand names belong to their owners, who have no part in this app.</p>
 <p>Based on the open source project BandBox Studio. Stem AI commands come from Bandbox Stagehand. Both use the MIT license. Title font: DM Serif Display (SIL Open Font License). Icons: Lucide (ISC License).</p>
 <p>Part of the song search is the <a href="https://guitartoneadapt.com/guitar-tone-dataset/" target="_blank" rel="noopener noreferrer">Guitar Tone Dataset</a> by GuitarToneAdapt, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>. Changes: entries without sources are marked Estimate, texts are shortened, and the settings are converted to the models in the BandBox. GuitarToneAdapt has not approved this app.</p>
+<h3>v0.9.21, 25 Dec 2026</h3><ul><li>New: the version at the top becomes a green Update button when there is a newer version. Tap it to get it</li><li>Fixed: Tune to room could still be refused the microphone on iPad. The app no longer uses the sound type that caused it</li><li>Fixed: Tune to room could start Spotify when you had paused the song yourself</li></ul>
 <h3>v0.9.20, 25 Dec 2026</h3><ul><li>Fixed: Tune to room could stop with the message AudioSession category is not compatible with audio capture. It happened when the app got ready to play a click while the microphone was starting</li></ul>
 <h3>v0.9.19, 25 Dec 2026</h3><ul><li>New in Rhythm: Learn. Hear and count time signatures such as 4/4, 3/4 and 6/8, with strumming and songs you may know</li><li>Find in a song: tap the beat, then tap on ONE, and the app works out the time signature</li><li>Test my ear: listen to drums and choose the time signature. It gets harder when you do well</li><li>Basic and Advanced: Basic hides what you seldom need. Advanced has more time signatures, your own accents and silent bars</li></ul>
 <h3>v0.9.18, 25 Dec 2026</h3><ul><li>Tidier Mixer: the practise choices, my mixes and song key are folded under Mix. Tap Mix once more to open them</li><li>With Stem AI off you see two faders and one button, Split the song. The other faders come when you tap it</li><li>Solo and Mute are S and M on one line</li><li>Bottom bar: hold a button for three seconds, then drag the buttons to new places. Settings, App, Bottom bar has Reset the order</li></ul>
@@ -1353,7 +1355,7 @@ function bar(name,o,on){
 }
 const pusher=fn=>{let n=null,b=false;return async v=>{n=v;if(b)return;b=true;while(n!==null&&link){const x=n;n=null;await guard(()=>fn(x))}n=null;b=false}};
 const ordered=()=>[...presets.filter(x=>x.id>=51),...presets.filter(x=>x.id<51)];
-function setDirty(d){dirty=d;if(!d)setBase();const own=info&&info.id>=51,b=$("save");b.disabled=!ready||!info||!d;b.textContent=!d?"Saved":own?"Save":"Save as";document.title=(d?"* ":"")+"BandBox Remote v0.9.20";if(!d)savedSlots=info?slotsOf(info):null;remember()}
+function setDirty(d){dirty=d;if(!d)setBase();const own=info&&info.id>=51,b=$("save");b.disabled=!ready||!info||!d;b.textContent=!d?"Saved":own?"Save":"Save as";document.title=(d?"* ":"")+"BandBox Remote v0.9.21";if(!d)savedSlots=info?slotsOf(info):null;remember()}
 let tab="sound",tabWas=tab;
 function showTab(){if(tab!=="rhythm"&&typeof lrStop==="function")lrStop();document.body.dataset.tab=tab;for(const b of $("nav").children){if(!b.dataset.t)continue;const on=b.dataset.t===tab;b.setAttribute("aria-selected",on);$("t-"+b.dataset.t).hidden=!on||!link||!info||homeHold}showInfo();if(tab==="sounds"&&!$("list").children.length&&!$("q").value)showLib();
   showChain();
@@ -4246,7 +4248,7 @@ async function hearListen(){
   const ctx=micCtx();H.iso=!!H.tune;H.at=.5;let st;
   if(pc)try{st=await navigator.mediaDevices.getDisplayMedia({video:true,audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false},systemAudio:"include"});if(!st.getAudioTracks().length){st.getTracks().forEach(t=>t.stop());if(me===H.run)bad("No sound was shared. Choose the tab that plays the song, and turn on the sound in the same window.");return}}
   catch(e){if(me===H.run)bad(e.name==="NotAllowedError"?"Nothing was shared. Try again and choose the tab that plays the song.":"This browser could not share the sound. Choose File or video instead.");return}
-  else try{st=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}})}
+  else try{st=await micAsk({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}})}
   catch(e){if(me===H.run)bad(e.name==="NotAllowedError"?"The microphone is off for this app. Allow it in the settings of the browser, or choose File or video and film the speaker.":"The microphone could not start. Choose File or video and film the speaker instead.");return}
   const gone=()=>me!==H.run||!$("hear").open;
   if(gone()){st.getTracks().forEach(t=>t.stop());return}
@@ -5460,6 +5462,11 @@ setInterval(()=>{
 document.querySelectorAll("#un [data-i]").forEach(e=>setIcon(e,e.dataset.i));showLine();
 
 $("pkx").onclick=()=>$("pk").close();$("pk").onclick=e=>{if(e.target===$("pk"))$("pk").close()};
+/* a newer version on the web: the stamp becomes a button. An open page never gets it by itself, and a new load ends the Bluetooth connection, so the user chooses when */
+{const st=document.querySelector(".stamp"),nr=t=>{const m=/v(\d+)\.(\d+)\.(\d+)/.exec(t||"");return m?m[1]*1e6+m[2]*1e3+ +m[3]:0},mine=nr(st.firstChild.nodeValue);let at=0,found=false;
+ const go=async()=>{st.textContent="Loading...";try{await fetch(location.pathname,{cache:"reload"})}catch(e){}location.reload()};
+ const look=async()=>{if(found||document.hidden||location.protocol!=="https:"||Date.now()-at<3e5)return;at=Date.now();try{const x=await fetch("sw.js?t="+at,{cache:"no-store"});if(!x.ok)return;const v=await x.text();if(nr(v)<=mine)return;found=true;st.textContent="Update";st.classList.add("new");st.setAttribute("role","button");st.tabIndex=0;st.setAttribute("aria-label","Get the new version. The amp must be connected again after it");st.onclick=go;st.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();go()}}}catch(e){}};
+ setTimeout(look,4e3);setInterval(look,6e4);document.addEventListener("visibilitychange",look)}
 if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js").catch(()=>{});
 /* ---------- music mode: the BandBox as a speaker ----------
    Commands named in the JBL One app and listed by Bandbox Stagehand: 0x2D40 stop, pause, play, previous, next. 0x2D42 volume. 0x2D43 song. 0x2D44 artist. 0x0BA1 source.
@@ -5539,7 +5546,7 @@ let muAsking=false;async function muHeard(){if(muAsking)return;muAsking=true;con
 function muPick(k){opt.mu.pre=k;muKeep();if($("mupk").open)$("mupk").close();muShow();if(MU.on)muSend(muWant());if(k==="auto"&&opt.mu.uses.live)muLive(true);else muLive(false)}
 
 /* room noise, from the microphone of this device. The one in the amp works only with headphones in, so it can not be used */
-async function muMic(){const s=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}}),c=new(window.AudioContext||window.webkitAudioContext)(),h=c.createBiquadFilter(),a=c.createAnalyser();h.type="highpass";h.frequency.value=180;a.fftSize=2048;c.createMediaStreamSource(s).connect(h);h.connect(a);try{await c.resume()}catch(e){}const b=new Float32Array(2048);
+async function muMic(){const s=await micAsk({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}}),c=new(window.AudioContext||window.webkitAudioContext)(),h=c.createBiquadFilter(),a=c.createAnalyser();h.type="highpass";h.frequency.value=180;a.fftSize=2048;c.createMediaStreamSource(s).connect(h);h.connect(a);try{await c.resume()}catch(e){}const b=new Float32Array(2048);
   return{db:()=>{a.getFloatTimeDomainData(b);let x=0;for(const y of b)x+=y*y;return 10*Math.log10(x/2048+1e-10)},stop:()=>{s.getTracks().forEach(t=>t.stop());c.close()}}}
 /* after the first Check the room, a pause made here is used to listen again. Nothing is started or stopped */
 /* when the room was checked, and what was heard. What was heard is used again for three hours, also after a new start */
@@ -5605,7 +5612,7 @@ async function spApi(m,u,again,body){
 /* what plays now */
 async function spNow(){if(!SP.a||SP.busy||Date.now()<SP.wait)return;SP.busy=1;const n=SP.seen;
   try{const t0=performance.now(),j=await spApi("GET","?additional_types=track,episode");if(n!==SP.seen||!SP.a)return;prSync(j,t0,performance.now());const i=j&&j.item,im=i&&(i.album||i).images,u=im&&im.length?(im.find(q=>q.width&&q.width<=320&&q.width>=200)||im[0]).url:"";
-    MU.play=!!(j&&j.is_playing);MU.song=i?i.name||"":"";MU.artist=i?(i.artists||[]).map(a=>a.name).join(", ")||i.show&&i.show.name||"":"";MU.art=/^https:\/\/[\w.-]+\.(scdn\.co|spotifycdn\.com)\//.test(u||"")?u:"";if(j&&j.device&&j.device.id&&SP.a.d!==j.device.id){SP.a.d=j.device.id;spKeep()}if(j&&j.is_playing)SP.last=Date.now();SP.msg="";muShow();if(prOpen()&&PR.id!==PR.seen){PR.seen=PR.id;prDraw()}}
+    MU.play=!!(j&&j.is_playing);MU.song=i?i.name||"":"";MU.artist=i?(i.artists||[]).map(a=>a.name).join(", ")||i.show&&i.show.name||"":"";MU.art=/^https:\/\/[\w.-]+\.(scdn\.co|spotifycdn\.com)\//.test(u||"")?u:"";if(j&&j.device&&j.device.id&&SP.a.d!==j.device.id){SP.a.d=j.device.id;spKeep()}if(j)SP.last=j.is_playing?Date.now():0;SP.msg="";muShow();if(prOpen()&&PR.id!==PR.seen){PR.seen=PR.id;prDraw()}}
   catch(e){if(SP.a&&e.message!==SP.msg&&e.s){SP.msg=e.message;toast(e.message,true)}}finally{SP.busy=0}}
 async function spOp(k){SP.seen++;try{await spApi(k==="play"||k==="pause"?"PUT":"POST",k==="prev"?"/previous":"/"+k);MU.play=k!=="pause";muShow();setTimeout(spNow,500);setTimeout(spNow,1800);return true}catch(e){toast(e.message,true);return false}}
 /* the knob and the button follow, but only when you have not chosen yourself */
@@ -5634,16 +5641,17 @@ const muSrc=()=>({1:["Bluetooth","bluetooth"],2:["Cable","cable"],3:["USB drive"
 /* small clicks. Each is [from Hz, to Hz, start, length] in seconds: next goes up, previous falls and hooks up again (once more), play opens, pause closes */
 const MUC={next:[[1250,1250,0,.022],[1870,1870,.05,.028]],prev:[[1650,980,0,.06],[1180,1420,.075,.03]],play:[[760,1140,0,.038]],pause:[[1000,620,0,.042]],one:[[1400,1400,0,.02]],ready:[[1047,1047,0,.07],[1319,1319,.085,.07],[1568,1568,.17,.16]]}; // ready: three notes up, when the room is checked
 if(![0,1,4].includes(opt.mu.clk))opt.mu.clk=4;if(![1,2,3].includes(opt.mu.clv))opt.mu.clv=1;let mucx=null;
-/* iPhone and iPad refuse the microphone when the sound of the page is set to play only ("ambient"), and a tap or a click sound set it so
-   while the microphone was on its way. So nothing but audioType() sets it, and it stays on auto from the question until the last track has stopped */
-var micUse;
-function audioType(k){if(!navigator.audioSession||micUse&&k!=="auto")return;try{navigator.audioSession.type=k}catch(e){}}
-{const m=navigator.mediaDevices;if(navigator.audioSession&&m&&m.getUserMedia){const g=m.getUserMedia.bind(m);m.getUserMedia=async c=>{micUse=(micUse||0)+1;let s;
-  try{audioType("auto");try{s=await g(c)}catch(e){if(e.name!=="InvalidStateError")throw e;audioType("auto");await new Promise(r=>setTimeout(r,400));try{s=await g(c)}catch(x){throw x.name==="InvalidStateError"?new Error("The iPad or iPhone is using the sound for something else. Wait a moment and try again"):x}}}
-  catch(e){micUse--;throw e}
-  const l=new Set(s.getTracks()),off=t=>{if(l.delete(t)&&!l.size)micUse--};for(const t of[...l]){const stop=t.stop.bind(t);t.stop=()=>{stop();off(t)};t.addEventListener("ended",()=>off(t))}return s}}}
-/* a browser lets a page make sound only after a touch. "ambient" lets the music go on under the click on iPhone and iPad */
-function mucUp(){if(!opt.mu.clk||MU.live||micUse||$("hear").open)return;audioType("ambient");try{mucx=mucx||new(window.AudioContext||window.webkitAudioContext)();if(mucx.state!=="running")mucx.resume()}catch(e){}}
+/* iPhone and iPad refuse the microphone when the page has asked for a sound type that only plays, such as "ambient" or "playback" (WebKit, MediaDevices.cpp).
+   Never ask for "ambient": sound from Web Audio alone is ambient already, so the music goes on under a click (MediaSessionManagerCocoa.mm).
+   Every use of the microphone goes through micAsk(). Do not put a function on navigator.mediaDevices instead: Safari can drop it */
+var micUse=0;
+function audioType(k){if(!navigator.audioSession||micUse&&k==="playback")return;try{navigator.audioSession.type=k}catch(e){}}
+async function micAsk(c){micUse++;let s=null,er=null;const end=()=>{micUse=Math.max(0,micUse-1);if(!micUse)audioType("auto")};
+  for(const k of["auto","play-and-record","play-and-record"]){audioType(k);try{s=await navigator.mediaDevices.getUserMedia(c);break}catch(e){er=e;if(e.name!=="InvalidStateError")break;await wait(400)}}
+  if(!s){end();throw er&&er.name==="InvalidStateError"?new Error("The iPad or iPhone did not give the microphone. Close other apps that use sound, then try again. ("+er.message+")"):er}
+  const l=new Set(s.getTracks()),off=t=>{if(l.delete(t)&&!l.size)end()};for(const t of[...l]){const stop=t.stop.bind(t);t.stop=()=>{stop();off(t)};t.addEventListener("ended",()=>off(t))}return s}
+/* a browser lets a page make sound only after a touch */
+function mucUp(){if(!opt.mu.clk||MU.live||micUse||$("hear").open)return;try{mucx=mucx||new(window.AudioContext||window.webkitAudioContext)();if(mucx.state!=="running")mucx.resume()}catch(e){}}
 addEventListener("pointerdown",()=>{if(MU.on||tab==="music")mucUp()},{capture:true,passive:true});
 function muClick(k){if(!opt.mu.clk)return;mucUp();MU.lastClick=k;if(!mucx||mucx.state!=="running")return;const t0=mucx.currentTime+.005,v=[0,.018,.05,.12][opt.mu.clv]*(k==="ready"?2.4:1);
   for(const [a,b,s,d] of MUC[opt.mu.clk===1&&k!=="ready"?"one":k]||MUC.one){const o=mucx.createOscillator(),g=mucx.createGain(),t=t0+s;o.type="sine";o.frequency.setValueAtTime(a,t);o.frequency.exponentialRampToValueAtTime(b,t+d);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.004);g.gain.exponentialRampToValueAtTime(v/200,t+d);o.connect(g);g.connect(mucx.destination);o.start(t);o.stop(t+d+.01)}}
