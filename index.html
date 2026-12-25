@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>BandBox Remote v0.8.4</title>
+<title>BandBox Remote v0.9.0</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -689,11 +689,13 @@ h1,.wm{font:400 24px/1.05 Badge,Georgia,serif!important}.who .wm{font-size:30px!
 #hfind{position:relative;display:block}#hfind::before{position:absolute;left:12px;top:13px;width:22px;height:22px;margin:0}#hq,#hn{width:100%;box-sizing:border-box;height:48px;border:2px solid var(--fill);border-radius:12px;font:600 16px/1 inherit;font-family:inherit;background:var(--card);color:var(--ink);margin:0;padding:0 12px}#hq{padding-left:42px}.hname{display:grid;gap:4px;font-size:13px;font-weight:600}
 .hlist{display:grid;gap:6px}.hlist button{display:flex;align-items:center;gap:10px;text-align:left;min-height:52px;padding:6px 12px;white-space:normal}.hlist small{font-size:13px;font-weight:500}.hsong{font-weight:600}
 .hchain{display:flex;gap:6px;overflow-x:auto;background:linear-gradient(var(--deep),#101418);border-radius:12px;padding:10px;color:#fff}.hchain>span{flex:1 0 84px;display:grid;gap:4px;justify-items:center;align-content:end;text-align:center}.hchain .pic{height:62px;display:flex;align-items:end;justify-content:center;background:none}.hchain svg{max-width:84px;height:62px}.hchain small{font-size:11.5px;line-height:1.2}
-.hrows{display:grid}.hrows>div{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.2fr) 128px;gap:8px;align-items:center;padding:7px 2px;border-bottom:1px solid var(--line);font-size:14px}.hrows i{justify-self:end;font-style:normal;font-size:12px;font-weight:600;padding:3px 8px;border-radius:9px;background:var(--track);white-space:nowrap}.hrows .f-heard,.hrows .f-both{background:var(--deep);color:#fff}
+.hrows{display:grid}.hrows>div{display:grid;grid-template-columns:78px minmax(0,1fr) auto;gap:8px;align-items:center;padding:7px 2px;border-bottom:1px solid var(--line);font-size:14px}.hrows i{justify-self:end;font-style:normal;font-size:12px;font-weight:600;padding:3px 8px;border-radius:9px;background:var(--track);white-space:nowrap}.hrows .f-heard,.hrows .f-both{background:var(--deep);color:#fff}
 #hbody[data-s=tuned] .hrows>div{grid-template-columns:1fr auto}.hact{display:grid;grid-template-columns:1fr 1fr;gap:8px;position:sticky;bottom:-16px;background:var(--card);padding:8px 0 10px}.hact .go{grid-column:1/-1}.hact button:nth-child(2):nth-last-child(3){grid-column:1/-1}#hear .go{color:#fff!important}
 #rgh{display:grid;grid-template-columns:1fr auto;gap:8px;margin-top:8px}#rgh[hidden]{display:none}
 @media(max-height:760px){.hact{position:static}}
 @media(max-height:500px) and (orientation:landscape){#hearb{min-height:38px;padding:4px 12px}#hearb small{display:none}.hring{width:120px;height:120px}}
+#hbody[data-s=done] .hact{display:contents}#hbody[data-s=done] .hact .go{position:sticky;bottom:-4px;z-index:2;box-shadow:0 12px 0 8px var(--card)}
+.hrows button{margin:10px 0 2px;min-height:46px}.hchain .pic svg{display:block}.hrows .f-tip{background:#0000;box-shadow:inset 0 0 0 1.500px var(--dim)}
 </style>
 </head>
 <body><div id="app">
@@ -701,7 +703,7 @@ h1,.wm{font:400 24px/1.05 Badge,Georgia,serif!important}.who .wm{font-size:30px!
 <header>
  <div class="logo"><img class="ai" alt="BandBox Remote" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImEiIHgxPSIwIiB5MT0iMCIgeDI9IjAiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiM0YTQ1NDEiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMxNjE0MTIiLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0ibSIgZ3JhZGllbnRVbml0cz0idXNlclNwYWNlT25Vc2UiIHgxPSIwIiB5MT0iNjYiIHgyPSIwIiB5Mj0iMTkwIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNmZjlhM2MiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNlMjU2MWEiLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0icyIgeDE9IjAiIHkxPSIwIiB4Mj0iMCIgeTI9IjEiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iI2Y0ZjFlYyIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2E5YTQ5ZCIvPjwvbGluZWFyR3JhZGllbnQ+PHJhZGlhbEdyYWRpZW50IGlkPSJvIiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSIgY3g9IjI1MCIgY3k9IjM3MiIgcj0iMTc4Ij48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNmZjlhM2MiLz48c3RvcCBvZmZzZXQ9Ii40NSIgc3RvcC1jb2xvcj0iI2UyNTYxYSIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzRhMjQxMyIvPjwvcmFkaWFsR3JhZGllbnQ+PC9kZWZzPjxyZWN0IHdpZHRoPSI1MTIiIGhlaWdodD0iNTEyIiByeD0iMTEyIiBmaWxsPSJ1cmwoI2EpIi8+CjxnIGZpbGw9Im5vbmUiIHN0cm9rZT0idXJsKCNtKSIgc3Ryb2tlLXdpZHRoPSIzMyI+PHBhdGggZD0iTTIwMyAxNzhhNzUgNzUgMCAwIDEgMTA2IDAiLz48cGF0aCBkPSJNMTU1IDEzMGExNDMgMTQzIDAgMCAxIDIwMiAwIi8+PC9nPgo8cGF0aCBkPSJNOTYgMjAySDQxNkw0NTIgMjM4VjQwNEw0MTYgNDQwSDk2TDYwIDQwNFYyMzhaIiBmaWxsPSIjMGIwYTA5IiBzdHJva2U9InVybCgjcykiIHN0cm9rZS13aWR0aD0iMTciIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KPGcgZmlsbD0idXJsKCNzKSI+PGNpcmNsZSBjeD0iMTI2IiBjeT0iMjU4IiByPSIyMiIvPjxjaXJjbGUgY3g9IjE5NCIgY3k9IjI1OCIgcj0iMjIiLz48Y2lyY2xlIGN4PSIyNjIiIGN5PSIyNTgiIHI9IjIyIi8+PC9nPjxnIHN0cm9rZT0iIzBiMGEwOSIgc3Ryb2tlLXdpZHRoPSI5Ij48cGF0aCBkPSJNMTI2IDI1OGwtMTAtMTlNMTk0IDI1OHYtMjJNMjYyIDI1OGwxMS0xOCIvPjwvZz48Y2lyY2xlIGN4PSIzODQiIGN5PSIyNTgiIHI9IjE3IiBmaWxsPSIjMjVkMzY2Ii8+CjxwYXRoIGQ9Ik04OCAyOTZINDI0IiBzdHJva2U9InVybCgjcykiIHN0cm9rZS13aWR0aD0iOSIvPgo8ZyBzdHJva2U9InVybCgjbykiIHN0cm9rZS13aWR0aD0iMjEiPjxwYXRoIGQ9Ik0xMDYgMzE4djk4TTE0MiAzMTh2OThNMTc4IDMxOHY5OE0yMTQgMzE4djk4TTI1MCAzMTh2OThNMjg2IDMxOHY5OE0zMjIgMzE4djk4TTM1OCAzMTh2OThNMzk0IDMxOHY5OCIvPjwvZz48L3N2Zz4K"></div>
  <div><h1>BandBox Remote</h1><div id="status" role="status">Not connected</div></div>
- <div id="bat" role="img" hidden><i><u></u></i><b></b></div><div class="stamp">v0.8.4<br>2026-12-25 00:38</div><button id="cview" hidden><span id="cvt">Auto</span></button><button id="infob" aria-label="Info mode" aria-pressed="false">Info</button><button id="menu" aria-label="Settings">Settings</button>
+ <div id="bat" role="img" hidden><i><u></u></i><b></b></div><div class="stamp">v0.9.0<br>2026-12-25 01:22</div><button id="cview" hidden><span id="cvt">Auto</span></button><button id="infob" aria-label="Info mode" aria-pressed="false">Info</button><button id="menu" aria-label="Settings">Settings</button>
 </header>
 <button id="mon1" aria-live="polite" title="Tap to ping the amp" hidden><i id="led"></i><span id="mtext">Tap to ping the amp</span><b id="mms"></b></button>
 <div class="pre" id="pre" hidden><button id="inb" aria-label="Choose instrument"></button><button id="prev" aria-label="Previous preset">‹</button><select id="preset" aria-label="Preset"></select><button id="next" aria-label="Next preset">›</button><button id="save">Save</button></div>
@@ -836,6 +838,7 @@ h1,.wm{font:400 24px/1.05 Badge,Georgia,serif!important}.who .wm{font-size:30px!
 <p>Presets are saved in the amp, so you can start on one device and continue on another.</p>
 <p>The name shows the gear a sound resembles. Brand names belong to their owners, who have no part in this app.</p>
 <p>Based on the open source project BandBox Studio. Stem AI commands come from Bandbox Stagehand. Both use the MIT license. Title font: DM Serif Display (SIL Open Font License). Icons: Lucide (ISC License).</p>
+<h3>v0.9.0, 25 Dec 2026</h3><ul><li>Listen to a song is automatic: the app hears if the guitar is electric or acoustic. You can still choose, and correct it afterwards</li><li>The result suggests the guitar, the model, the pickup and the tuning. Each line shows if it was heard, is from our notes on the song or the artist, or is a suggestion</li><li>One tap sets the tuner in the amp to the tuning of the song</li><li>Songs in the library show the same facts</li></ul>
 <h3>v0.8.4, 25 Dec 2026</h3><ul><li>Listen to a song on iPhone and iPad: Song from this phone also takes a screen recording. The sound is clean, but the whole band is in it</li><li>Listen to a song on a PC: new choice, Song on this PC. The browser records 20 seconds straight from a tab, without a microphone</li><li>The app lets go of every recording when the sound is measured</li></ul>
 <h3>v0.8.3, 25 Dec 2026</h3><ul><li>Start page: when you use your own photo, a button on the picture brings back the original one. Tap again within 10 seconds to undo</li></ul>
 <h3>v0.8.2, 25 Dec 2026</h3><ul><li>Listen to a song: new choice on iPhone and iPad, Song from this phone. The music keeps playing while the Camera records it, and Stem AI still plays only the guitar</li><li>If your music stops when the microphone opens, the app says so and shows the way that works</li><li>Videos from the iPhone are measured in mono, which gives a safer answer</li></ul>
@@ -1146,7 +1149,7 @@ function bar(name,o,on){
 }
 const pusher=fn=>{let n=null,b=false;return async v=>{n=v;if(b)return;b=true;while(n!==null&&link){const x=n;n=null;await guard(()=>fn(x))}n=null;b=false}};
 const ordered=()=>[...presets.filter(x=>x.id>=51),...presets.filter(x=>x.id<51)];
-function setDirty(d){dirty=d;if(!d)setBase();const own=info&&info.id>=51,b=$("save");b.disabled=!ready||!info||!d;b.textContent=!d?"Saved":own?"Save":"Save as";document.title=(d?"* ":"")+"BandBox Remote v0.8.3";if(!d)savedSlots=info?slotsOf(info):null;remember()}
+function setDirty(d){dirty=d;if(!d)setBase();const own=info&&info.id>=51,b=$("save");b.disabled=!ready||!info||!d;b.textContent=!d?"Saved":own?"Save":"Save as";document.title=(d?"* ":"")+"BandBox Remote v0.9.0";if(!d)savedSlots=info?slotsOf(info):null;remember()}
 let tab="sound",tabWas=tab;
 function showTab(){document.body.dataset.tab=tab;for(const b of $("nav").children){if(!b.dataset.t)continue;const on=b.dataset.t===tab;b.setAttribute("aria-selected",on);$("t-"+b.dataset.t).hidden=!on||!link||!info||homeHold}showInfo();if(tab==="sounds"&&!$("list").children.length&&!$("q").value)showLib();
   showChain();
@@ -2329,7 +2332,7 @@ $("nowb").onclick=()=>now&&openRig(now);
 const valText=(m,v)=>m.params.filter(d=>v[d.id]!==undefined).map(d=>d.name+" "+(d.name==="Shape"?SHAPES[v[d.id]]:uiVal(d,+v[d.id])+(d.max===1000&&d.mul===1?" ms":"")));
 function openRig(r){
   $("rgt").textContent=r.name;$("rga").textContent=r.song?r.artist+(r.year?", "+r.year:""):r.preset?r.artist:(STYLES[r.g]||[""])[0];
-  $("rgw").textContent=r.why;$("rgg").textContent=r.guitar||"Any guitar";{$("rgh").hidden=!r.heard;$("rgmatch").disabled=!(ready&&now===r);H.open=r;const o=$("rgd").nextElementSibling;if(o.classList.contains("hrows"))o.remove();if(r.heard&&r.rows.length)$("rgd").after(hearRows(r))}
+  $("rgw").textContent=r.why;$("rgg").textContent=r.guitar||"Any guitar";{$("rgh").hidden=!r.heard;$("rgmatch").disabled=!(ready&&now===r);H.open=r;const o=$("rgd").nextElementSibling;if(o.classList.contains("hrows"))o.remove();const gr=r.heard?r:r.song&&r.g!=="bass"?gearRows({artist:r.artist},r.est?null:r,null):null;if(gr&&gr.rows.length)$("rgd").after(hearRows(gr))}
   $("rge").textContent=r.heard?"Made by listening. Turn the knobs until your ears agree."+(now===r?"":" To match your guitar, use the sound first."):r.preset?"Amp preset with the effects that belong to it.":r.est?"This is an estimate, not research on this song.":r.song?"The gear is from what is publicly known. The knob values are our own starting points for this amp, not measured from the record.":"Our own starting point for this type of sound.";
   const t=r.chain?quietFit(structuredClone(r.chain)):fitTone(r),c=$("rgc"),d=$("rgd");c.textContent="";
   {const i=instNow(),raw=r.chain||parseTone(r.tone),df=[];if(i){if(t[3]&&raw[3])["Drive","Bass","Mid","Treble"].forEach((q,x)=>{const d=t[3].v[x]-raw[3].v[x];if(d)df.push(q+" "+(d>0?"+":"\u2212")+Math.abs(d))});if(t[0]&&t[0].on&&t[0]!==raw[0]&&(!raw[0]||raw[0].v[0]!==t[0].v[0]))df.push("quiet gate "+t[0].v[0])}$("rgfit").textContent=df.length?"Adjusted for your "+i.n+": "+df.join(", "):""}
@@ -2398,6 +2401,214 @@ async function online(){
 $("qon").onclick=online;
 for(const [d,x] of [["rg","rgx"],["ps","psx"]]){$(x).onclick=()=>$(d).close();$(d).addEventListener("click",e=>{if(e.target===$(d))$(d).close()})}
 
+/* ---------- the guitar behind a song: make, model, pickup and tuning ----------
+   A recording does not tell make, model or pickup, so these are notes from what is publicly known. A song wins over an artist. Only facts we trust are here.
+   Tuning: E standard, Eb half step down, D full step down, dD drop D, dDb drop C#, dC drop C, oG open G, oA open A. "+" adds a remark */
+const GEAR={};for(const l of `Wicked Game|Fender Stratocaster||E
+Sultans of Swing|Fender Stratocaster, 1961|Bridge and middle single coils|E
+Money for Nothing|Gibson Les Paul Junior|Bridge P-90|E
+Brothers in Arms|Gibson Les Paul Standard|Neck humbucker|E
+Romeo and Juliet|National Style O resonator|None, it is acoustic|oG
+Misirlou|Fender Stratocaster|Bridge single coil|E
+Apache|Fender Stratocaster, 1959||E
+Sleep Walk|Steel guitar, played with a bar||C6, on the steel guitar
+Pride and Joy|Fender Stratocaster "Number One"|Neck single coil|Eb
+Texas Flood|Fender Stratocaster "Number One"|Neck single coil|Eb
+Riviera Paradise|Fender Stratocaster|Neck single coil|Eb
+The Thrill Is Gone|Gibson ES-355 "Lucille"|Both humbuckers|E
+Purple Haze|Fender Stratocaster||E
+Little Wing|Fender Stratocaster|Neck single coil|Eb
+All Along the Watchtower|Fender Stratocaster||Eb
+Voodoo Child (Slight Return)|Fender Stratocaster|Neck single coil|Eb
+Sunshine of Your Love|Gibson SG "The Fool", 1964|Neck humbucker, tone rolled off|E
+Layla|Fender Stratocaster "Brownie"||E
+Wonderful Tonight|Fender Stratocaster "Blackie"||E
+Tears in Heaven|Classical guitar with nylon strings|None, it is acoustic|E
+Comfortably Numb (solo)|Fender Stratocaster "The Black Strat"|Bridge single coil|E
+Shine On You Crazy Diamond|Fender Stratocaster "The Black Strat"|Neck single coil|E
+Another Brick in the Wall, Part 2|Gibson Les Paul Goldtop, 1955|P-90|E
+Money|Fender Stratocaster||E
+Breathe|Fender Stratocaster||E
+Hotel California|Gibson Les Paul and Fender Telecaster|Humbucker and single coil|E
+Sweet Home Alabama|Fender Stratocaster||E
+Folsom Prison Blues|Fender Esquire|Bridge single coil|
+Every Breath You Take|Fender Stratocaster, 1961||E
+Message in a Bottle|Fender Telecaster Custom, 1961|Neck humbucker, bridge single coil|E
+Walking on the Moon|Fender Telecaster Custom, 1961|Neck humbucker, bridge single coil|E
+Boys Don't Cry|Fender Jazzmaster||E
+A Forest|Fender Jazzmaster||E
+Creep|Fender Telecaster Plus|Lace Sensor single coils|E
+Wonderwall|Acoustic guitar|None, it is acoustic|E+capo 2
+Yellow|||E A D G B D#
+Mr. Brightside|Ibanez Destroyer|Bridge humbucker|Eb
+Seven Nation Army|Kay hollow body, 1950s||oA
+Back in Black|Gibson SG and Gretsch Jet Firebird|Bridge humbucker|E
+Highway to Hell|Gibson SG and Gretsch Jet Firebird|Bridge humbucker|E
+Thunderstruck|Gibson SG and Gretsch Jet Firebird|Bridge humbucker|E
+Whole Lotta Love|Gibson Les Paul Standard, 1959|Bridge humbucker|E
+Stairway to Heaven (solo)|Fender Telecaster, 1959||E
+Black Dog|Gibson Les Paul Standard|Bridge humbucker|E
+Smoke on the Water|Fender Stratocaster||E
+Paranoid|Gibson SG "Monkey", 1965|P-90 style single coils|E
+Iron Man|Gibson SG "Monkey", 1965|P-90 style single coils|E
+Bohemian Rhapsody (solo)|Red Special, built by Brian May|Burns Tri-Sonic single coils|E
+We Will Rock You (solo)|Red Special, built by Brian May|Burns Tri-Sonic single coils|E
+Crazy Little Thing Called Love|Fender Telecaster||
+Eruption|Frankenstrat, built by Eddie Van Halen|Bridge humbucker|Eb
+Ain't Talkin' 'bout Love|Frankenstrat, built by Eddie Van Halen|Bridge humbucker|Eb
+Sweet Child O' Mine|Gibson Les Paul 1959 copy by Kris Derrig|Neck humbucker, Seymour Duncan Alnico II|Eb
+Welcome to the Jungle|Gibson Les Paul 1959 copy by Kris Derrig|Bridge humbucker, Seymour Duncan Alnico II|Eb
+Beat It|||Eb
+Purple Rain|Hohner Madcat, Telecaster style||E
+Enter Sandman|ESP Explorer style|Bridge humbucker, EMG 81|E
+Master of Puppets||Bridge humbucker|E
+Nothing Else Matters|||E
+Ace of Spades|||Eb
+The Trooper|||E
+Crazy Train|Gibson Les Paul Custom|Bridge humbucker|E
+Walk|Dean ML|Bridge humbucker, Bill Lawrence|About one step down
+Raining Blood||Bridge humbucker|Eb
+Killing in the Name|Fender Telecaster||dD
+Smells Like Teen Spirit||Bridge humbucker|E
+Come as You Are|||D
+Heart-Shaped Box|||dDb
+Black Hole Sun|||dD
+Everlong||Bridge humbucker|dD
+Boulevard of Broken Dreams|||E+capo 1
+Basket Case|Fernandes Stratocaster "Blue"|Bridge humbucker, Seymour Duncan JB|Eb
+Blitzkrieg Bop|Mosrite Ventures II|Bridge single coil|E
+Anarchy in the U.K.|Gibson Les Paul Custom|Humbucker|E
+London Calling|Fender Telecaster, 1966||E
+All the Small Things|||E
+Chop Suey!|Ibanez Iceman|Bridge humbucker|dC
+Schism|Gibson Les Paul Custom|Bridge humbucker|dD
+Du Hast||Bridge humbucker|dD
+Under the Bridge|||E
+Californication|||E
+Can't Stop|Fender Stratocaster, 1962||E
+Le Freak|Fender Stratocaster "The Hitmaker"|Neck single coil|E
+Get Lucky|Fender Stratocaster "The Hitmaker"|Neck single coil|E
+Three Little Birds|Gibson Les Paul Special|P-90|E
+Is This Love|Gibson Les Paul Special|P-90|E
+Johnny B. Goode|Gibson ES-350T||E
+Rock Around the Clock|Gibson ES-300||E
+That's All Right|Gibson ES-295|P-90|
+A Hard Day's Night|Rickenbacker 360/12, 12 strings|Single coils|E
+While My Guitar Gently Weeps|Gibson Les Paul "Lucy", 1957|Humbucker|E
+Here Comes the Sun|Gibson J-200|None, it is acoustic|E+capo 7
+Blackbird|Martin D-28|None, it is acoustic|E
+Start Me Up|Fender Telecaster "Micawber"||oG
+Brown Sugar|||oG
+Fortunate Son|Gibson Les Paul Custom|Humbucker|D
+Proud Mary|Gibson ES-175|Humbucker|D
+Jolene|Acoustic guitar|None, it is acoustic|E+capo 4
+Fast Car|Acoustic guitar|None, it is acoustic|E+capo 2
+Hallelujah|Fender Telecaster, 1983||E+capo 5
+Gravity|Fender Stratocaster|Neck single coil|E
+Slow Dancing in a Burning Room|Fender Stratocaster|Single coils|E`.split("\n")){const[n,g,p,t]=l.split("|");GEAR[n]={g,p,t}}
+/* what an artist is known for. Used when we have no notes on the song itself */
+const GEARA=`Alice in Chains|G&L Rampage|Bridge humbucker, Seymour Duncan JB
+Stevie Ray Vaughan|Fender Stratocaster "Number One"|Single coils|Eb
+Stevie Ray Vaughan and Double Trouble|Fender Stratocaster "Number One"|Single coils|Eb
+Jimi Hendrix|Fender Stratocaster|Single coils
+The Jimi Hendrix Experience|Fender Stratocaster|Single coils
+Eric Clapton|Fender Stratocaster|Single coils
+Dire Straits|Fender Stratocaster|Single coils
+Mark Knopfler|Fender Stratocaster|Single coils
+Pink Floyd|Fender Stratocaster "The Black Strat"|Single coils
+David Gilmour|Fender Stratocaster "The Black Strat"|Single coils
+AC/DC|Gibson SG and Gretsch Jet Firebird|Bridge humbucker
+Led Zeppelin|Gibson Les Paul Standard, 1959|Humbuckers
+Black Sabbath|Gibson SG|P-90 style single coils and humbuckers
+Queen|Red Special, built by Brian May|Burns Tri-Sonic single coils
+Van Halen|Frankenstrat, built by Eddie Van Halen|Bridge humbucker|Eb
+Guns N' Roses|Gibson Les Paul Standard|Humbuckers, Seymour Duncan Alnico II|Eb
+Slash|Gibson Les Paul Standard|Humbuckers, Seymour Duncan Alnico II
+Metallica|ESP Explorer style|Bridge humbucker, EMG 81
+Iron Maiden|Fender Stratocaster with humbuckers|Humbucker
+Pantera|Dean ML|Bridge humbucker, Bill Lawrence
+Slayer||Bridge humbucker|Eb
+Nirvana|Fender Jaguar and Fender Mustang|Bridge humbucker
+Green Day|Fernandes Stratocaster "Blue"|Bridge humbucker, Seymour Duncan JB
+Ramones|Mosrite Ventures II|Single coil
+Sex Pistols|Gibson Les Paul Custom|Humbucker
+The Clash|Fender Telecaster|Single coil
+System of a Down|Ibanez Iceman|Bridge humbucker
+Tool|Gibson Les Paul Custom|Bridge humbucker
+Red Hot Chili Peppers|Fender Stratocaster, 1962|Single coils
+Chic|Fender Stratocaster "The Hitmaker"|Neck single coil
+B.B. King|Gibson ES-355 "Lucille"|Humbuckers
+Chuck Berry|Gibson ES-350T and ES-355|
+Creedence Clearwater Revival|Gibson Les Paul Custom and ES-175|Humbuckers
+John Mayer|Fender Stratocaster|Single coils
+Radiohead|Fender Telecaster Plus|Lace Sensor single coils
+The Police|Fender Telecaster Custom, 1961|Neck humbucker, bridge single coil
+The Cure|Fender Jazzmaster|Single coils
+The Smiths|Rickenbacker 330|Single coils
+ZZ Top|Gibson Les Paul Standard "Pearly Gates", 1959|Humbuckers
+Gary Moore|Gibson Les Paul Standard|Humbuckers
+Joe Bonamassa|Gibson Les Paul Standard|Humbuckers
+Albert King|Gibson Flying V|Humbuckers
+Freddie King|Gibson ES-345|Humbuckers
+Muddy Waters|Fender Telecaster|Single coils
+Muse|Manson, built for Matt Bellamy|Bridge humbucker
+The Shadows|Fender Stratocaster, 1959|Single coils
+Deep Purple|Fender Stratocaster|Single coils
+Rainbow|Fender Stratocaster|Single coils
+Yngwie Malmsteen|Fender Stratocaster|Stacked single coils|Eb
+Rush|Gibson ES-355|Humbuckers
+Bruce Springsteen|Fender Telecaster with Esquire body|Single coils
+The Byrds|Rickenbacker 360/12, 12 strings|Single coils
+R.E.M.|Rickenbacker 360|Single coils
+The Smashing Pumpkins|Fender Stratocaster|Lace Sensor single coils
+Sonic Youth|Fender Jazzmaster|Single coils
+Dinosaur Jr.|Fender Jazzmaster|Single coils
+My Bloody Valentine|Fender Jazzmaster and Jaguar|Single coils
+Eric Johnson|Fender Stratocaster|Single coils
+Joe Satriani|Ibanez JS|Humbuckers
+Steve Vai|Ibanez JEM|Humbuckers
+Johnny Winter|Gibson Firebird|Mini humbuckers
+Neil Young and Crazy Horse|Gibson Les Paul "Old Black"|Mini humbucker and P-90
+Thin Lizzy|Gibson Les Paul|Humbuckers
+Weezer|Stratocaster style|Humbuckers|Eb
+Korn|Ibanez, 7 strings|Humbuckers
+The White Stripes|Airline, 1964|
+Rage Against the Machine|"Arm the Homeless" and Fender Telecaster|
+Chris Isaak|Fender Stratocaster|Single coils`.split("\n").map(l=>l.split("|")).reduce((o,[a,g,p,t])=>(o[plain(a)]={g,p,t:t||""},o),{});
+const TUNS={E:[0,"Standard"],Eb:[17,"Half step down"],D:[2,"Full step down"],dD:[1,"Drop D"],dDb:[10,"Drop C#"],dC:[13,"Drop C"],oG:[8,"Open G"],oA:[9,"Open A"]};
+const tunOf=s=>{if(!s)return null;const[c,x]=s.split("+"),k=TUNS[c];return k?{code:k[0],name:k[1]+(x?", "+x:"")}:{code:null,name:s}};
+const TWORDS=[[/,?\s*half step down/i,"Eb"],[/,?\s*(whole|one|full) step down/i,"D"],[/,?\s*drop d\b/i,"dD"],[/,?\s*drop c\b/i,"dC"],[/,?\s*open g\b/i,"oG"],[/,?\s*open a\b/i,"oA"]];
+/* rows for the guitar, each with what it rests on. x: {name, artist}, lib: our sound for the song, m: what was heard */
+function gearRows(x,lib,m){
+  const s=lib&&GEAR[lib.name],a=x&&GEARA[plain(x.artistName||x.artist||"")],ac=m&&m.kind==="a",rows=[];let g=s&&s.g,p=s&&s.p,t=s&&s.t,gs="known",ps="known",ts="known";
+  const words=lib?TWORDS.find(w=>w[0].test(lib.guitar||"")):null;if(!t&&words)t=words[1];
+  const libac=lib&&kindOf(lib)==="A",mix=lib&&m&&libac!==ac;if(mix){g=p="";}
+  if(!g&&!p&&lib&&!mix&&lib.guitar){p=words?lib.guitar.replace(words[0],""):lib.guitar}
+  if(!g&&a&&!ac&&(!lib||!libac)){g=a.g;gs="artist";if(!p){p=a.p;ps="artist"}if(!t&&!lib){t=a.t;ts="artist"}}
+  let real_=!!(g||p);
+  if(!g&&!p&&m){const d=m.d;[g,p]=ac?["Martin D-28","None, it is acoustic"]:d<38?["Fender Stratocaster","Single coils"]:d<60?["Fender Telecaster","Bridge single coil"]:["Gibson Les Paul","Bridge humbucker"];gs=ps="tip"}
+  let tun=tunOf(t);
+  if(!tun&&m){tun=m.tun||null;ts="rough";if(!tun){tun={code:0,name:"Standard, the most common"};ts="tip"}}
+  if(g)rows.push(["Guitar",g,gs]);if(p&&!/^None/.test(p))rows.push([g?"Pickup":"Guitar, pickup",p,ps]);if(tun)rows.push(["Tuning",tun.name,ts]);
+  return{rows,tun:tun&&tun.code!==null?tun:null,text:real_?[g,p].filter(Boolean).join(", ").replace(", None, it is acoustic",", acoustic"):""}}
+/* the drawing we have that comes nearest */
+const drawOf=s=>{s=(s||"").toLowerCase();const f=[[/strat/,"strat"],[/tele|esquire|madcat/,"tele"],[/les paul(?! junior| special)/,"paul"],[/\bsg\b/,"sg"],[/es-\d|hollow|semi/,"es"],[/jazzm|jaguar|mustang/,"jazz"],[/d-28|d-35/,"d28"],[/j-200/,"sj"],[/acoustic|classical/,"d18"]].find(q=>q[0].test(s));return f?INST.find(i=>i.id===f[1]):null};
+/* what the ear says about the type. Fitted on 396 clips from 21 guitars, heard through a small speaker, a room and a phone */
+const HA={"m":[-5.66,-1.11,2.32,1.11,-0.21,-3.23,-5.16,-7.87,-16.9,-11.61,9.9,4.68,-0.77,-44.47,-42.06,-34.71],"s":[7.701,6.625,4.627,2.248,2.769,3.598,6.382,8.625,8.88,4.262,0.86,2.109,0.565,9.371,10.569,13.004],"w":[-0.075,0.356,0.042,-0.128,-0.443,0.367,-0.769,-0.508,0.338,-1.516,-0.13,0.13,-0.485,-0.225,0.024,1.974,-1.532]};
+function hearAc(h){const b=h.all.band,c=(b[2]+b[3]+b[4]+b[5])/4,f=[...b.map(v=>v-c),h.all.flat,h.all.crest,h.all.dyn,h.all.fall,...(h.air||[-40,-40,-40]).map(v=>Math.max(-50,v))];let s=HA.w[HA.w.length-1];f.forEach((v,i)=>s+=HA.w[i]*Math.max(-3,Math.min(3,(v-HA.m[i])/HA.s[i])));return 1/(1+Math.exp(-s))}
+/* electric or acoustic: your choice first, then a clear answer from the ear, then our notes, then the best guess */
+function hearType(h,x){
+  if(H.pick!=="auto")return[H.pick,"you"];const p=hearAc(h),est=x?estimate(x):null,known=est&&!est.est?est:null,d=hearGuess(h.all,H.iso).d;
+  if(H.iso&&(p>=.75||p<=.25))return[p>.5?"a":"e","heard"];if(!H.iso&&d>55&&p<.5)return["e","heard"];if(known)return[kindOf(known)==="A"?"a":"e","known"];
+  if(H.iso)return[p>.5?"a":"e","rough"];return[est&&est.g==="acoustic"?"a":"e","rough"]}
+/* the tuning from the lowest note. Drive makes false low notes, so only a clean or acoustic guitar without the band gives an answer */
+function hearTun(h,d,ac){
+  if(!H.iso||!h.low||!ac&&d>=35)return null;const c=Object.entries(h.low.cnt).map(([k,v])=>[+k,v]),n=c.reduce((p,q)=>p+q[1],0),k=c.filter(q=>q[1]>=5&&q[1]>=n*.1).map(q=>q[0]).sort((a,b)=>a-b)[0];
+  return{40:{code:0,name:"Standard, low E heard"},39:{code:17,name:"Half step down, low Eb heard"},38:{code:null,name:"Low D heard: drop D or full step down"}}[k]||null}
+/* ask the amp's own tuner for this tuning, and open it */
+const tunBtn=(t,cls)=>{const b=setIcon(el("button",cls||"","Tune to "+t.name.split(",")[0]),"gauge");b.type="button";b.onclick=()=>guard(async()=>{
+  for(const d of document.querySelectorAll("dialog[open]"))d.close();if(T(0x3102)>1){await link.set(0x3102,[0]);SETF[0x3102].val=0;SETF[0x3102].fill()}tunings();await link.set(0x3104,[t.code]);const s=SETF[0x3104];s.val=t.code;s.fill();tab="tuner";showTab();openTuner();toast("The tuner is set to "+t.name.split(",")[0])});return b};
+
 /* ---------- listen to a song: the microphone or a file, what is heard, and a preset made from it ----------
    How it works: Stem AI in the amp plays only the guitar, the microphone records it, hearDSP measures it in a worker, and hearTone turns the
    numbers into gear and knobs. HW holds the weights: fitted on 420 made-up clips of a real guitar through a model amp in rooms, and checked on
@@ -2410,8 +2621,8 @@ function hearDSP(x,sr,iso){
       for(let i=0;i<n;i+=L)for(let k=0;k<h;k++){const p=i+k,q=p+h,r=re[q]*cs[k]-im[q]*sn[k],s=re[q]*sn[k]+im[q]*cs[k];re[q]=re[p]-r;im[q]=im[p]-s;re[p]+=r;im[p]+=s}}}
   if(F<60)return{err:"short"};
   const win=new Float64Array(N);for(let i=0;i<N;i++)win[i]=.5-.5*Math.cos(2*Math.PI*i/N);
-  const S=[],lev=new Float64Array(F);
-  for(let f=0;f<F;f++){const re=new Float64Array(N),im=new Float64Array(N);for(let i=0;i<N;i++)re[i]=x[f*HOP+i]*win[i];fft(re,im);const m=new Float32Array(B);let e=0;for(let k=1;k<B;k++){m[k]=Math.hypot(re[k],im[k]);e+=m[k]*m[k]}S.push(m);lev[f]=Math.sqrt(e)}
+  const S=[],lev=new Float64Array(F),hiE=new Float64Array(F),miE=new Float64Array(F),hb=h=>Math.min(N/2,Math.round(h/hz));
+  for(let f=0;f<F;f++){const re=new Float64Array(N),im=new Float64Array(N);for(let i=0;i<N;i++)re[i]=x[f*HOP+i]*win[i];fft(re,im);const m=new Float32Array(B);let e=0;for(let k=1;k<B;k++){m[k]=Math.hypot(re[k],im[k]);e+=m[k]*m[k]}S.push(m);lev[f]=Math.sqrt(e);for(let k=hb(7000);k<hb(12000);k++)hiE[f]+=re[k]**2+im[k]**2;for(let k=hb(1000);k<hb(3000);k++)miE[f]+=re[k]**2+im[k]**2}
   const sorted=a=>Float64Array.from(a).sort(),pct=(a,q)=>{const s=sorted(a);return s[Math.min(s.length-1,Math.floor(q*s.length))]},mean=a=>a.reduce((p,c)=>p+c,0)/a.length;
   const top=pct(lev,.95),floor=pct(lev,.03);if(!(top>1e-3))return{err:"silent"};
   /* drums are short in time and wide in pitch, a guitar note is the other way round: keep what lasts */
@@ -2444,9 +2655,21 @@ function hearDSP(x,sr,iso){
     echo={ms:Math.round((bi+from)/r4*1000),z:c[bi]/sd,over:c[bi]/(second+1e-12),amt:c[bi]/(nrm+1e-12)}}
   /* how long the sound hangs after it stops */
   let tail=0;{const d=[];const lb=hl.map(v=>20*Math.log10(v+1e-9));for(let f=4;f<F-14;f++){if(lb[f]<20*Math.log10(gate)+12)continue;let ok=true;for(let i=1;i<=8;i++)if(lb[f+i]>lb[f+i-1]+.4)ok=false;if(ok&&lb[f]-lb[f+8]>5)d.push(60/((lb[f]-lb[f+8])/(8*HOP/sr)))}if(d.length>2)tail=pct(d,.5)}
+  /* air above 7 kHz: a guitar speaker takes it away, the body of an acoustic guitar does not. The quietest moments show what is only noise */
+  const air=(()=>{const fl=pct(hiE,.05),fm=pct(miE,.05),a=[];for(const f of live)if(lev[f]>top*.35)a.push(10*Math.log10(Math.max(hiE[f]-fl*1.3,miE[f]*1e-7+1e-15)/(Math.max(miE[f]-fm,miE[f]*.1)+1e-15)));return a.length>8?[pct(a,.3),pct(a,.5),pct(a,.85)]:null})();
+  /* the lowest note, and how far the song is from A = 440 Hz. A note counts only when its own base tone is there with its 2nd, 3rd and 5th overtone */
+  const low=(()=>{const D=8,r=sr/D,n=Math.floor(x.length/D),y=new Float64Array(n);let z=[0,0,0,0];const c=1-Math.exp(-2*Math.PI*1500/sr);for(let i=0;i<n*D;i++){let v=x[i];for(let j=0;j<4;j++){z[j]+=c*(v-z[j]);v=z[j]}if(i%D===0)y[i/D]=v}
+    const M=8192,Z=16384,hp=Math.round(r*.3),q=r/Z,fr=[],dev=[0,0];
+    for(let o=0;o+M<=n;o+=hp){const re=new Float64Array(Z),im=new Float64Array(Z);for(let i=0;i<M;i++)re[i]=y[o+i]*(.42-.5*Math.cos(2*Math.PI*i/M)+.08*Math.cos(4*Math.PI*i/M));fft(re,im);const K=Math.floor(1450/q),a=new Float64Array(K);let mx=0;for(let k=1;k<K;k++){a[k]=Math.hypot(re[k],im[k]);if(a[k]>mx)mx=a[k]}
+      const p=[];for(let k=Math.floor(48/q);k<K-3;k++)if(a[k]>mx*.01&&a[k]>a[k-1]&&a[k]>=a[k+1]){const l=Math.log(a[k-1]),m=Math.log(a[k]),h=Math.log(a[k+1]);p.push([(k+.5*(l-h)/(l-2*m+h))*q,a[k]/mx])}
+      for(const[f,v]of p)if(f>150&&f<1000&&v>.05){const s=12*Math.log2(f/440);dev[0]+=v*Math.cos(2*Math.PI*s);dev[1]+=v*Math.sin(2*Math.PI*s)}fr.push(p)}
+    const off=Math.atan2(dev[1],dev[0])/(2*Math.PI),cnt={};
+    for(const p of fr){const near=f=>{let b=0;for(const[g,v]of p)if(Math.abs(12*Math.log2(g/f))<.32&&v>b)b=v;return b};
+      for(let m=33;m<=52;m++){const f=440*2**((m+off-69)/12),a1=near(f),a2=near(2*f),a3=near(3*f),a5=near(5*f);if(a1>.03&&a2>.03&&a3>.02&&(a5>.01||a1>.3)){cnt[m]=(cnt[m]||0)+1;break}}}
+    return{off:Math.round(off*100),cnt,n:fr.length}})();
   /* two sounds in one clip? Sort the seconds by how rough they are */
   const all=shape(live),segs=[],SG=Math.round(1.5*sr/HOP);for(let a=0;a+SG<=F;a+=SG){const fr=live.filter(f=>f>=a&&f<a+SG);if(fr.length>SG*.5)segs.push({a,fr,s:shape(fr)})}
-  return{all,segs:segs.map(s=>({t:s.a*HOP/sr,...s.s,fr:null})),echo,tail,sn:20*Math.log10(top/(floor+1e-9)),secs:x.length/sr}
+  return{all,segs:segs.map(s=>({t:s.a*HOP/sr,...s.s,fr:null})),echo,tail,air,low,sn:20*Math.log10(top/(floor+1e-9)),secs:x.length/sr}
 }
 const HW={"i":{"m":[-3.92,2.54,3.65,1.15,-1.53,-3.26,-5.52,-9.04,-17.69,-7.11,10.37,7.38,-1.39],"s":[8.413,6.431,3.507,2.051,2.197,2.907,5.271,7.067,8.271,2.571,1.104,3.802,1.222],"w":[[2.582,-3.987,-3.344,2.706,4.646,-1.388,2.978,-7.497,14.663,15.248,-0.545,-0.486,10.983,1.277,-0.568,50.834],[2.077,-0.542,-0.382,0.356,0.541,-0.2,0.478,0.444,0.013,0.02,-1.614,-0.093,-0.56,-0.059,-0.039,0.307],[-0.004,-0.678,-0.82,0.381,0.831,0.092,-0.61,-2.215,-0.127,0.623,0.57,0.071,0.642,-0.315,-0.035,0.059],[-0.104,0.48,0.657,0.135,-0.165,-0.763,1.124,3.972,-3.28,-0.766,1.383,0.006,0.204,-0.157,-0.006,0.01]]},"m":{"m":[-0.85,3.86,3.71,1.68,-1.21,-4.18,-6.67,-10.27,-16.67,-11.65,10.91,9.49,-1.25],"s":[6.982,6.018,3.636,2.251,2.591,3.1,4.911,6.272,6.424,3.859,0.882,4.22,0.676],"w":[[-3.046,-1.702,-3.698,0.216,3.716,1.074,4.209,3.026,3.352,20.418,-4.866,0.997,9.301,1.253,-0.51,45.414],[0.041,0.471,0.265,-0.402,0.267,-0.242,-0.797,2.017,-0.823,0.189,-1.349,0.403,-0.106,-0.173,-0.235,0.026],[-0.632,0.063,-1.087,0.398,0.14,0.869,-0.823,-1.919,-0.32,0.929,0.394,-0.149,-0.059,-0.12,0.026,0.305],[0.641,-0.194,0.685,0.209,-0.519,-0.522,0.115,2.009,-1.551,-1.242,2.043,-0.606,0.159,-0.298,0.203,0.051]]}};
 const ACREF=[2.5,7.5,6.5,.5,-2.6,-4.4,-10.7,-13.3];
@@ -2471,7 +2694,7 @@ function hearTitle(p,x,echo){
   const t=new Date(),n=(p.eq[2]>1.2?"Bright ":p.eq[2]<-1.2?"Dark ":"Warm ")+w;return n+" "+t.getDate()+" "+["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][t.getMonth()]}
 /* from what is heard, and what is known about the song, to a complete rig. rows: what each value rests on */
 function hearTone(p,h,x){
-  const est=x?estimate(x):null,known=est&&!est.est?est:null,by=est&&est.by,bt=est?est.tone.split(";"):[],rows=[],ac=H.kind==="a",part=[];
+  const est=x?estimate(x):null,known=est&&!est.est?est:null,by=est&&est.by,bt=est?est.tone.split(";"):[],ac=H.kind==="a",part=[],gear=gearRows(x,known,{kind:H.kind,d:p.d,tun:hearTun(h,p.d,ac)}),rows=[["Type",ac?"Acoustic":"Electric",H.kindBy||"you"],...gear.rows];if(H.iso&&h.low&&Math.abs(h.low.off)>=15&&Math.abs(h.low.off)<=40)rows.push(["Pitch","A = "+Math.round(440*2**(h.low.off/1200))+" Hz","heard"]);
   const ampS=bt.find(s=>/^(TW|JC|BM|PL|J8|VD|MK|RC)\b/.test(s)),base=ampS?ampS.match(/^(\w+) ([\d,]+)(?:@(\w+))?/):null,bv=base?base[2].split(",").map(Number):null;
   let code,drive=0,cab="",eq;const mid=(a,b)=>Math.round((a+b)/2);
   if(ac){code="AC";eq=[44,50,56].map((c,i)=>lim(c+Math.max(-14,Math.min(14,p.ac[i]*1.2)),20,80))}
@@ -2485,8 +2708,8 @@ function hearTone(p,h,x){
   if(ac)rows.push(["Amp",real(MODEL[CODE.AC]),"match"]);
   rows.push(["Bass, Mid, Treble",eq.join(", "),!ac&&known&&code===(base&&base[1])?"both":"heard"]);
   part.push(code+" "+[drive,...eq].join(",")+cab);
-  const e=h.echo,echo=!!(e&&e.ms>=95&&(e.z>17||e.z>14&&e.over>1.7||e.z>11&&e.over>2.6)),D=/^(pe|ae|e9|sw|se) /,R=/^rv /;
-  if(known)for(const s of bt)if(s!==ampS&&!/^(gt|ng) /.test(s)&&!D.test(s)&&!R.test(s)){part.push(s);const m=MODEL[CODE[s.slice(0,2)]];if(m.slot!==3&&m.slot!==4)rows.push([SHORT[m.slot],real(m),"known"])}
+  const e=h.echo,echo=!!(e&&e.ms>=95&&e.ms<=735&&(e.z>17||e.z>14&&e.over>1.7||e.z>11&&e.over>2.6)),D=/^(pe|ae|e9|sw|se) /,R=/^rv /;
+  const same=known&&(kindOf(known)==="A")===ac;if(same)for(const s of bt)if(s!==ampS&&!/^AC /.test(s)&&!/^(gt|ng) /.test(s)&&!D.test(s)&&!R.test(s)){part.push(s);const m=MODEL[CODE[s.slice(0,2)]];if(m.slot!==3&&m.slot!==4)rows.push([m.slot===2?"Pedal":SHORT[m.slot],real(m),"known"])}
   const kd=known&&bt.find(s=>D.test(s)),mix=echo?lim(e.amt/.6*62,10,42):0;
   if(echo){part.push("ae "+e.ms+","+(mix>28?34:24)+","+mix);rows.push(["Echo",e.ms+" ms","heard"])}
   else if(kd){part.push(kd);rows.push(["Echo",kd.split(" ")[1].split(",")[0]+" ms","known"])}
@@ -2494,13 +2717,13 @@ function hearTone(p,h,x){
   if(kr){part.push(kr);rows.push(["Reverb","Mix "+kr.split(",").pop(),"known"])}else{part.push("rv "+(rm>20?6:0)+","+lim(18+rm)+","+rm);rows.push(["Reverb","Mix "+rm,"rough"])}
   const g=ac?"acoustic":known?known.g:p.d>74?"metal":p.d>40?"rock":est?est.g:"fender";
   const src=x&&x.name?songShort(x.name):"",band=x?x.artistName||x.artist||"":"";
-  const why="The app heard a "+(ac?"":wordOf(p.d)==="edge"?"nearly clean, slightly rough ":wordOf(p.d)==="lead"?"strongly driven ":wordOf(p.d)==="heavy"?"heavily distorted ":wordOf(p.d)+" ")+(ac?"acoustic guitar":"guitar")+(echo?" with an echo of "+e.ms+" ms":"")+". "+(known&&!ac&&code!==(base&&base[1])?"That is not the sound in our notes on this song, so the amp is the closest match in the BandBox. Other parts of the song may differ. ":known?"The gear is from our notes on this song. ":by==="artist"&&rows[0][2]==="artist"?"The amp is the one we use for this artist. ":"The amp is the closest match in the BandBox. ")+(known&&(ac||code===(base&&base[1]))?known.why:"");
-  return{name:hearTitle(p,x,echo),artist:src?src+(band?", "+band:""):"No song chosen",track:src,band,year:est&&est.year||"",g:STYLES[g]?g:"rock",tone:part.join(";"),guitar:known?known.guitar:"",why,song:true,heard:true,rows,m:{d:p.d,eq:p.eq,ac:p.ac,kind:H.kind},via:H.src}}
-const FROM={both:["Heard, notes","ear"],heard:["Heard","ear"],known:["Our notes","library-big"],artist:["Same artist","music"],style:["From the style","music"],match:["Best match","check"],rough:["Rough guess","ear"]};
+  const why="The app heard a "+(ac?"":wordOf(p.d)==="edge"?"nearly clean, slightly rough ":wordOf(p.d)==="lead"?"strongly driven ":wordOf(p.d)==="heavy"?"heavily distorted ":wordOf(p.d)+" ")+(ac?"acoustic guitar":"guitar")+(echo?" with an echo of "+e.ms+" ms":"")+". "+(known&&!ac&&code!==(base&&base[1])?"That is not the sound in our notes on this song, so the amp is the closest match in the BandBox. Other parts of the song may differ. ":known?"The gear is from our notes on this song. ":by==="artist"&&rows.some(q=>q[0]==="Amp"&&q[2]==="artist")?"The amp is the one we use for this artist. ":"The amp is the closest match in the BandBox. ")+(known&&(ac||code===(base&&base[1]))?known.why:"");
+  return{name:hearTitle(p,x,echo),artist:src?src+(band?", "+band:""):"No song chosen",track:src,band,year:est&&est.year||"",g:STYLES[g]?g:"rock",tone:part.join(";"),guitar:gear.text||(known&&(kindOf(known)==="A")===ac?known.guitar:""),why,song:true,heard:true,rows,tun:gear.tun,m:{d:p.d,eq:p.eq,ac:p.ac,kind:H.kind},via:H.src}}
+const FROM={tip:["Suggestion","lightbulb"],you:["Your choice","check"],both:["Heard, notes","ear"],heard:["Heard","ear"],known:["Our notes","library-big"],artist:["Same artist","music"],style:["From the style","music"],match:["Best match","check"],rough:["Rough guess","ear"]};
 
 /* kept on this device, and it goes along in "Continue on another device" */
 let heard=[];const goodHeard=r=>{try{if(!r||!r.name||typeof r.tone!=="string"||!parseTone(r.tone)[3])return null;const s=(v,n)=>String(v||"").slice(0,n),q=r.m||{},n3=a=>Array.isArray(a)&&a.length===3&&a.every(Number.isFinite)?a:[0,0,0];
-  return{name:s(r.name,24),artist:s(r.artist,120),track:s(r.track,80),band:s(r.band,80),year:s(r.year,4),g:STYLES[r.g]?r.g:"rock",tone:r.tone,guitar:s(r.guitar,120),why:s(r.why,900),song:true,heard:true,rows:(Array.isArray(r.rows)?r.rows:[]).filter(x=>Array.isArray(x)&&FROM[x[2]]).slice(0,12).map(x=>[s(x[0],30),s(x[1],60),x[2]]),m:{d:+q.d||0,eq:n3(q.eq),ac:n3(q.ac),kind:q.kind==="a"?"a":"e"},via:s(r.via,8)}}catch(e){return null}};
+  return{name:s(r.name,24),artist:s(r.artist,120),track:s(r.track,80),band:s(r.band,80),year:s(r.year,4),g:STYLES[r.g]?r.g:"rock",tone:r.tone,guitar:s(r.guitar,120),why:s(r.why,900),song:true,heard:true,rows:(Array.isArray(r.rows)?r.rows:[]).filter(x=>Array.isArray(x)&&FROM[x[2]]).slice(0,20).map(x=>[s(x[0],30),s(x[1],60),x[2]]),m:{d:+q.d||0,eq:n3(q.eq),ac:n3(q.ac),kind:q.kind==="a"?"a":"e"},tun:r.tun&&Number.isInteger(r.tun.code)&&TUNINGS.guitar.some(o=>o[0]===r.tun.code)?{code:r.tun.code,name:s(r.tun.name,40)}:null,via:s(r.via,8)}}catch(e){return null}};
 try{heard=(JSON.parse(localStorage.getItem("bbr-heard"))||[]).map(goodHeard).filter(Boolean)}catch(e){}
 function keepHeard(){for(let i=idx.length;i--;)if(idx[i][0].heard)idx.splice(i,1);for(const r of heard)idx.unshift([r,plain(r.name+" "+r.artist)]);try{localStorage.setItem("bbr-heard",JSON.stringify(heard))}catch(e){toast("This browser could not store it",true)}}
 function addHeard(r){heard=[r,...heard.filter(x=>x!==r&&x.name!==r.name)].slice(0,100);keepHeard();showLib()}
@@ -2511,11 +2734,11 @@ const H={step:"start",kind:"e",src:"amp",run:0,tune:null};
 const pic=s=>'<svg viewBox="0 0 120 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+s+'</svg>',PHONE='<rect x="88" y="10" width="24" height="44" rx="5"/><path d="M96 47h8"/>',WAVE='<path d="M62 24q5 8 0 16M70 18q9 14 0 28"/>',
  HPIC={amp:pic('<rect x="6" y="12" width="46" height="42" rx="7"/><circle cx="29" cy="36" r="11"/><path d="M16 19h10"/><path d="M25 41v-9l8-2v9" stroke-width="2.400"/>'+WAVE+PHONE),room:pic('<rect x="10" y="6" width="34" height="52" rx="5"/><circle cx="27" cy="40" r="10"/><circle cx="27" cy="18" r="5"/>'+WAVE+PHONE),cam:pic('<rect x="6" y="12" width="42" height="42" rx="7"/><circle cx="27" cy="36" r="11"/><path d="M15 19h10"/>'+WAVE.replace(/62 24/,'58 24').replace(/70 18/,'66 18')+'<rect x="82" y="6" width="32" height="52" rx="6"/><rect x="88" y="24" width="13" height="14" rx="2.500"/><path d="M101 29l7-4v12l-7-4"/>'),pc:pic('<rect x="14" y="8" width="62" height="38" rx="4"/><path d="M6 56h78M38 20v14l12-7z"/><path d="M92 24q5 8 0 16M100 18q9 14 0 28"/>'),file:pic('<path d="M36 6h32l16 16v36H36zM68 6v16h16"/><path d="M50 34v8M58 28v20M66 33v10M74 36v4"/>')};
 const hb=(text,icon,cls,fn)=>{const b=setIcon(el("button",cls||"",text),icon);b.type="button";b.onclick=fn;return b};
-function hearOpen(tune){stopMic();H.tune=tune||null;H.err="";H.step=tune?"tune":"start";H.kind=tune?tune.m.kind:instNow()&&instNow().t==="a"?"a":"e";H.song=null;H.res=null;H.src=link&&info?"amp":"room";drawHear();if(!$("hear").open)$("hear").showModal()}
+function hearOpen(tune){stopMic();H.tune=tune||null;H.err="";H.step=tune?"tune":"start";H.pick="auto";H.kind=tune?tune.m.kind:"e";H.song=null;H.res=null;H.src=link&&info?"amp":"room";drawHear();if(!$("hear").open)$("hear").showModal()}
 function drawHear(){
   const b=$("hbody"),s=H.step;b.textContent="";b.dataset.s=s;$("hear").scrollTop=0;$("htt").textContent={start:"Listen to a song",tune:"Match my guitar",wait:H.tune?"Play the same riff":"Play the song now",file:"Choose the part",work:"Finding the sound",name:"Which song was it?",done:"Your new sound",tuned:"Match my guitar",cam:H.cam&&H.cam.scr?"Record the screen":"Record with the Camera"}[s];
   if(s==="start"){
-    const seg=el("div","seg2");for(const[k,t]of[["e","Electric guitar"],["a","Acoustic guitar"]]){const x=el("button","",t);x.type="button";x.setAttribute("aria-pressed",H.kind===k);x.onclick=()=>{H.kind=k;drawHear()};seg.append(x)}b.append(seg);
+    const seg=el("div","seg2 three");for(const[k,t]of[["auto","Auto"],["e","Electric"],["a","Acoustic"]]){const x=el("button","",t);x.type="button";x.setAttribute("aria-pressed",H.pick===k);x.onclick=()=>{H.pick=k;if(k!=="auto")H.kind=k;drawHear()};seg.append(x)}b.append(seg,el("p","hnote",H.pick==="auto"?"The app finds the type of guitar, and suggests make, model, pickup and tuning.":"You chose the type. The app suggests make, model, pickup and tuning."));
     const g=el("div","hopt"),opt_=(k,t,d,fn,off)=>{const x=el("button"),p=el("span","hpic"),w=el("span","tx");x.type="button";p.innerHTML=HPIC[k];w.append(el("b","",t),el("small","",d));x.append(p,w);x.disabled=!!off;x.dataset.h=k;x.onclick=fn;g.append(x)},on=!!(link&&info);
     if(IOS)opt_("cam","Song from this phone","Spotify and other apps on this "+(PAD?"iPad":"iPhone")+". Use the Camera or a screen recording, so the music does not stop.",()=>link&&info?camStart():scrStart());
     if(PCREC)opt_("pc","Song on this PC","YouTube, Spotify or other music in a browser tab. Clean sound without a microphone, but the whole band is in it.",()=>{H.src="pc";hearListen()});
@@ -2554,10 +2777,11 @@ function drawName(b){
   b.append(hb("I do not know the song","arrow-right","",()=>pickSong(null)))}
 function pickSong(x){H.song=x?{...x,name:x.trackName}:null;H.part=null;H.name="";H.step=H.res?"done":"work";drawHear()}
 function drawDone(b){
-  const h=H.res,P=H.parts;if(!H.part)H.part=P[P.length-1];const r=hearTone(H.part,h,H.song);if(H.name)r.name=H.name;H.rig=r;
+  const h=H.res,ty=hearType(h,H.song);H.kindBy=ty[1];if(ty[0]!==H.kind||!H.parts){H.kind=ty[0];H.part=null;H.parts=H.kind==="a"?[{...hearGuess(h.all,H.iso),secs:h.secs}]:hearParts(h,H.iso)}const P=H.parts;if(!H.part)H.part=P[P.length-1];const r=hearTone(H.part,h,H.song);if(H.name)r.name=H.name;H.rig=r;
   const f=el("label","hname","Title"),i=el("input");i.id="hn";i.maxLength=24;i.value=r.name;i.oninput=()=>{r.name=H.name=i.value.trim()||hearTitle(H.part,H.song)};f.append(i);b.append(f,el("p","hsong",r.track?r.track+(r.band?", "+r.band:"")+(r.year?", "+r.year:""):"No song chosen"));
   if(P.length>1){const s=el("div","seg2");P.forEach((p,n)=>{const x=el("button","",(n?"Rough part":"Quiet part"));x.type="button";x.setAttribute("aria-pressed",p===H.part);x.onclick=()=>{H.part=p;H.name="";drawHear()};s.append(x)});b.append(el("p","hnote","The guitar has two sounds in this clip. Save each one if you want both."),s)}
-  const c=el("div","hchain"),t=parseTone(r.tone);for(const n of[0,1,2,3,4,5,6,7])if(t[n]&&t[n].on&&MODEL[t[n].key]){const m=MODEL[t[n].key],e=el("span"),p=el("span","pic");p.innerHTML=art(m,true,true);e.append(p,el("small","",real(m)));c.append(e)}b.append(c,hearRows(r));
+  {const s=el("div","seg2");for(const[k,t]of[["e","Electric"],["a","Acoustic"]]){const x=el("button","",t);x.type="button";x.setAttribute("aria-pressed",H.kind===k);x.onclick=()=>{if(H.kind===k)return;H.pick=k;H.name="";drawHear()};s.append(x)}b.append(s)}
+  const c=el("div","hchain"),t=parseTone(r.tone);{const q=(r.rows.find(q=>q[0]==="Guitar")||[])[1],i=drawOf(q);if(i){const e=el("span");e.append(symb(i,"pic"),el("small","",q.split(/,| "/)[0]));c.append(e)}}for(const n of[0,1,2,3,4,5,6,7])if(t[n]&&t[n].on&&MODEL[t[n].key]){const m=MODEL[t[n].key],e=el("span"),p=el("span","pic");p.innerHTML=art(m,true,true);e.append(p,el("small","",real(m)));c.append(e)}b.append(c,hearRows(r));
   if(H.clip)b.append(el("p","herr","The recording was too loud, and that sounds like more Drive than the song has. Turn the music down and listen again."));
   else if(H.weak)b.append(el("p","herr","The guitar was weak in this recording. Listen again closer to the speaker for a safer answer."));
   if(H.cam)b.append(el("p","hnote","The app has let go of the recording. The video is still in Photos, so delete it there."));
@@ -2565,7 +2789,7 @@ function drawDone(b){
   const on=!!(link&&info),a=el("div","hact"),go=async save=>{addHeard(r);$("hear").close();await opened_();await loadRig(r);if(now!==r||!ready)return;if(save)await guard(()=>saveAs(r.name,CATS.indexOf({metal:"Metal",blues:"Blues",acoustic:"Acoustic",pop:"Pop",funk:"Funk"}[r.g]||"Rock")),true)};
   if(on)a.append(hb("Save as preset","save","go",()=>go(true)),hb("Only try it","play","",()=>go(false)));else a.append(hb("Keep it in Sounds","save","go",()=>{addHeard(r);$("hear").close();toast(r.name+" is in Sounds, Songs")}));
   a.append(hb("Listen again","mic","",()=>{H.step="start";H.err="";drawHear()}),hb("Change the song","pencil","",()=>{H.step="name";drawHear()}));b.append(a)}
-function hearRows(r){const l=el("div","hrows");for(const[n,v,k]of r.rows){const e=el("div");e.append(el("span","",n),el("b","",String(v)),setIcon(el("i","f-"+k,FROM[k][0]),FROM[k][1]));l.append(e)}return l}
+function hearRows(r){const l=el("div","hrows");for(const[n,v,k]of r.rows){const e=el("div");e.append(el("span","",n),el("b","",String(v)),setIcon(el("i","f-"+k,FROM[k][0]),FROM[k][1]));l.append(e)}if(r.tun&&link&&info&&r.tun.code!==(T(0x3104)||0))l.append(tunBtn(r.tun));return l}
 
 /* ---------- a song from this iPhone or iPad ----------
    WebKit opens the microphone with an audio session that does not mix with other apps, so iOS stops Spotify, and a web page cannot change that
@@ -2641,7 +2865,7 @@ async function hearWork(ch,sr){
   if(me!==H.run||!$("hear").open)return;
   if(!h.err&&h.all.flat>-3.2)h={err:"noise"};
   if(h.err)return fail({noise:"The app heard mostly noise, not a guitar. Move closer to the speaker or turn the music up.",short:"That was too short. The app needs at least 6 seconds.",silent:H.cam&&H.cam.scr?"The recording has no sound. The music app does not let its sound be recorded. Use the Camera instead.":"The app heard no sound. Turn the music up and try again.",quiet:"The app could not hear a guitar for long enough. Choose a part with more guitar."}[h.err]||"The app could not measure that recording. Try again.");
-  H.res=h;H.parts=H.kind==="a"?[{...hearGuess(h.all,H.iso),secs:h.secs}]:hearParts(h,H.iso);H.weak=h.all.n<150;
+  H.res=h;H.parts=null;H.weak=h.all.n<150;
   if(H.tune){H.fix=hearFix();H.step="tuned";drawHear()}else if(H.step==="work"){H.step="done";drawHear()}}
 /* your guitar against the song: half the way each time, so it does not overshoot */
 function hearFix(){
