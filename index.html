@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>BandBox Remote v0.9.1</title>
+<title>BandBox Remote v0.9.2</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -700,6 +700,7 @@ h1,.wm{font:400 24px/1.05 Badge,Georgia,serif!important}.who .wm{font-size:30px!
 #pg{width:min(520px,95vw)}#pg h2{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:0 0 6px}#pgx{flex:none;width:44px;font-size:0;padding:0}#pgx::before{margin:0;width:22px;height:22px}#pgbody{display:grid;gap:10px}#pgbody p{margin:0}
 #pgbody input,#pgbody textarea{width:100%;box-sizing:border-box;border:2px solid var(--line);border-radius:10px;font:600 16px/1.3 inherit;font-family:inherit;background:var(--card);color:var(--ink);margin:0;padding:9px 10px}#pgbody input:focus,#pgbody textarea:focus{border-color:var(--fill)}.pgg{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}.pgn{display:grid;gap:3px;font-size:12.5px;font-weight:600;min-width:0}.pgn input{padding:9px 4px!important;text-align:center}#pgbody .go{color:#fff!important;min-height:50px}
 .pgl{display:flex;align-items:center;gap:8px;color:var(--ink);font-weight:600;padding:8px 0}
+.sc .est{font-style:normal;font-size:11.5px;font-weight:600;margin-left:7px;padding:1px 7px;border-radius:8px;box-shadow:inset 0 0 0 1.5px var(--dim)}.hrows .f-guess{background:#0000;box-shadow:inset 0 0 0 1.500px var(--dim)}
 </style>
 </head>
 <body><div id="app">
@@ -707,7 +708,7 @@ h1,.wm{font:400 24px/1.05 Badge,Georgia,serif!important}.who .wm{font-size:30px!
 <header>
  <div class="logo"><img class="ai" alt="BandBox Remote" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImEiIHgxPSIwIiB5MT0iMCIgeDI9IjAiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiM0YTQ1NDEiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMxNjE0MTIiLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0ibSIgZ3JhZGllbnRVbml0cz0idXNlclNwYWNlT25Vc2UiIHgxPSIwIiB5MT0iNjYiIHgyPSIwIiB5Mj0iMTkwIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNmZjlhM2MiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNlMjU2MWEiLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0icyIgeDE9IjAiIHkxPSIwIiB4Mj0iMCIgeTI9IjEiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iI2Y0ZjFlYyIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2E5YTQ5ZCIvPjwvbGluZWFyR3JhZGllbnQ+PHJhZGlhbEdyYWRpZW50IGlkPSJvIiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSIgY3g9IjI1MCIgY3k9IjM3MiIgcj0iMTc4Ij48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNmZjlhM2MiLz48c3RvcCBvZmZzZXQ9Ii40NSIgc3RvcC1jb2xvcj0iI2UyNTYxYSIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzRhMjQxMyIvPjwvcmFkaWFsR3JhZGllbnQ+PC9kZWZzPjxyZWN0IHdpZHRoPSI1MTIiIGhlaWdodD0iNTEyIiByeD0iMTEyIiBmaWxsPSJ1cmwoI2EpIi8+CjxnIGZpbGw9Im5vbmUiIHN0cm9rZT0idXJsKCNtKSIgc3Ryb2tlLXdpZHRoPSIzMyI+PHBhdGggZD0iTTIwMyAxNzhhNzUgNzUgMCAwIDEgMTA2IDAiLz48cGF0aCBkPSJNMTU1IDEzMGExNDMgMTQzIDAgMCAxIDIwMiAwIi8+PC9nPgo8cGF0aCBkPSJNOTYgMjAySDQxNkw0NTIgMjM4VjQwNEw0MTYgNDQwSDk2TDYwIDQwNFYyMzhaIiBmaWxsPSIjMGIwYTA5IiBzdHJva2U9InVybCgjcykiIHN0cm9rZS13aWR0aD0iMTciIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KPGcgZmlsbD0idXJsKCNzKSI+PGNpcmNsZSBjeD0iMTI2IiBjeT0iMjU4IiByPSIyMiIvPjxjaXJjbGUgY3g9IjE5NCIgY3k9IjI1OCIgcj0iMjIiLz48Y2lyY2xlIGN4PSIyNjIiIGN5PSIyNTgiIHI9IjIyIi8+PC9nPjxnIHN0cm9rZT0iIzBiMGEwOSIgc3Ryb2tlLXdpZHRoPSI5Ij48cGF0aCBkPSJNMTI2IDI1OGwtMTAtMTlNMTk0IDI1OHYtMjJNMjYyIDI1OGwxMS0xOCIvPjwvZz48Y2lyY2xlIGN4PSIzODQiIGN5PSIyNTgiIHI9IjE3IiBmaWxsPSIjMjVkMzY2Ii8+CjxwYXRoIGQ9Ik04OCAyOTZINDI0IiBzdHJva2U9InVybCgjcykiIHN0cm9rZS13aWR0aD0iOSIvPgo8ZyBzdHJva2U9InVybCgjbykiIHN0cm9rZS13aWR0aD0iMjEiPjxwYXRoIGQ9Ik0xMDYgMzE4djk4TTE0MiAzMTh2OThNMTc4IDMxOHY5OE0yMTQgMzE4djk4TTI1MCAzMTh2OThNMjg2IDMxOHY5OE0zMjIgMzE4djk4TTM1OCAzMTh2OThNMzk0IDMxOHY5OCIvPjwvZz48L3N2Zz4K"></div>
  <div><h1>BandBox Remote</h1><div id="status" role="status">Not connected</div></div>
- <div id="bat" role="img" hidden><i><u></u></i><b></b></div><div class="stamp">v0.9.1<br>2026-12-25 01:41</div><button id="cview" hidden><span id="cvt">Auto</span></button><button id="infob" aria-label="Info mode" aria-pressed="false">Info</button><button id="menu" aria-label="Settings">Settings</button>
+ <div id="bat" role="img" hidden><i><u></u></i><b></b></div><div class="stamp">v0.9.2<br>2026-12-25 02:03</div><button id="cview" hidden><span id="cvt">Auto</span></button><button id="infob" aria-label="Info mode" aria-pressed="false">Info</button><button id="menu" aria-label="Settings">Settings</button>
 </header>
 <button id="mon1" aria-live="polite" title="Tap to ping the amp" hidden><i id="led"></i><span id="mtext">Tap to ping the amp</span><b id="mms"></b></button>
 <div class="pre" id="pre" hidden><button id="inb" aria-label="Choose instrument"></button><button id="prev" aria-label="Previous preset">‹</button><select id="preset" aria-label="Preset"></select><button id="next" aria-label="Next preset">›</button><button id="save">Save</button></div>
@@ -843,7 +844,8 @@ h1,.wm{font:400 24px/1.05 Badge,Georgia,serif!important}.who .wm{font-size:30px!
 <p>Presets are saved in the amp, so you can start on one device and continue on another.</p>
 <p>The name shows the gear a sound resembles. Brand names belong to their owners, who have no part in this app.</p>
 <p>Based on the open source project BandBox Studio. Stem AI commands come from Bandbox Stagehand. Both use the MIT license. Title font: DM Serif Display (SIL Open Font License). Icons: Lucide (ISC License).</p>
-<p>Part of the song search is the <a href="https://guitartoneadapt.com/guitar-tone-dataset/" target="_blank" rel="noopener noreferrer">Guitar Tone Dataset</a> by GuitarToneAdapt, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>. Changes: only entries with sources are used, texts are shortened, and the settings are converted to the models in the BandBox. GuitarToneAdapt has not approved this app.</p>
+<p>Part of the song search is the <a href="https://guitartoneadapt.com/guitar-tone-dataset/" target="_blank" rel="noopener noreferrer">Guitar Tone Dataset</a> by GuitarToneAdapt, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>. Changes: entries without sources are marked Estimate, texts are shortened, and the settings are converted to the models in the BandBox. GuitarToneAdapt has not approved this app.</p>
+<h3>v0.9.2, 25 Dec 2026</h3><ul><li>429 more songs in the search. Their settings have no sources, so they are marked Estimate and come last</li></ul>
 <h3>v0.9.1, 25 Dec 2026</h3><ul><li>669 more songs in the search, from the open Guitar Tone Dataset by GuitarToneAdapt. Each one shows how many sources it has</li><li>Settings from a web page: paste the text or type the knobs, and the app turns them into a sound for the BandBox</li><li>Electric by Madrugada is in the library</li></ul>
 <h3>v0.9.0, 25 Dec 2026</h3><ul><li>Listen to a song is automatic: the app hears if the guitar is electric or acoustic. You can still choose, and correct it afterwards</li><li>The result suggests the guitar, the model, the pickup and the tuning. Each line shows if it was heard, is from our notes on the song or the artist, or is a suggestion</li><li>One tap sets the tuner in the amp to the tuning of the song</li><li>Songs in the library show the same facts</li></ul>
 <h3>v0.8.4, 25 Dec 2026</h3><ul><li>Listen to a song on iPhone and iPad: Song from this phone also takes a screen recording. The sound is clean, but the whole band is in it</li><li>Listen to a song on a PC: new choice, Song on this PC. The browser records 20 seconds straight from a tab, without a microphone</li><li>The app lets go of every recording when the sound is measured</li></ul>
@@ -1156,7 +1158,7 @@ function bar(name,o,on){
 }
 const pusher=fn=>{let n=null,b=false;return async v=>{n=v;if(b)return;b=true;while(n!==null&&link){const x=n;n=null;await guard(()=>fn(x))}n=null;b=false}};
 const ordered=()=>[...presets.filter(x=>x.id>=51),...presets.filter(x=>x.id<51)];
-function setDirty(d){dirty=d;if(!d)setBase();const own=info&&info.id>=51,b=$("save");b.disabled=!ready||!info||!d;b.textContent=!d?"Saved":own?"Save":"Save as";document.title=(d?"* ":"")+"BandBox Remote v0.9.1";if(!d)savedSlots=info?slotsOf(info):null;remember()}
+function setDirty(d){dirty=d;if(!d)setBase();const own=info&&info.id>=51,b=$("save");b.disabled=!ready||!info||!d;b.textContent=!d?"Saved":own?"Save":"Save as";document.title=(d?"* ":"")+"BandBox Remote v0.9.2";if(!d)savedSlots=info?slotsOf(info):null;remember()}
 let tab="sound",tabWas=tab;
 function showTab(){document.body.dataset.tab=tab;for(const b of $("nav").children){if(!b.dataset.t)continue;const on=b.dataset.t===tab;b.setAttribute("aria-selected",on);$("t-"+b.dataset.t).hidden=!on||!link||!info||homeHold}showInfo();if(tab==="sounds"&&!$("list").children.length&&!$("q").value)showLib();
   showChain();
@@ -2038,7 +2040,7 @@ Come Together (bass)|The Beatles|1969|bass|BA 36,66,58,30|Bass, fingers or soft 
 Seven Nation Army (bass line)|The White Stripes|2003|bass|BA 62,64,56,48;pd 40,40,78|Bass|For a bass player. The record used guitar with an octave pedal.
 Billie Jean (bass)|Michael Jackson|1982|bass|SB 0,58,58,46;cp 74,6,34,26|Bass, both pickups|Even and tight, never stopping.`).map(r=>({name:r[0],artist:r[1],year:r[2],g:r[3],tone:r[4],guitar:r[5],why:r[6],song:true}));
 /* ---------- open data: Guitar Tone Dataset by GuitarToneAdapt (https://guitartoneadapt.com/guitar-tone-dataset/), CC BY 4.0 ----------
-   Changed: entries without sources and songs we already have are left out, texts are shortened, and amp, knobs and effects are converted to this amp.
+   Changed: songs we already have are left out, entries without sources (last number 0) are marked Estimate, texts are shortened, and amp, knobs and effects are converted to this amp.
    name | artist | decade | style | our tone | guitar | pickup | amp on the record | effects | how well sourced in % | number of sources */
 const OPEN=rows(`Down|311|1990s|rock|RC 70,60,60,70;rv 0,30,8|PRS CE24 (early 90s, alder body, maple neck, rosewood board)|Bridge pickup|Mesa/Boogie Dual Rectifier (early 90s, rackmount version)||80|2
 Off the Heezay|A Trust Unclean|2010s|metal|RC 90,60,45,70;gt 56,74;rv 0,27,5||Bridge pickup||noise gate|56|2
@@ -2708,8 +2710,437 @@ Projection|Yoshimasa Terui|2010s|rock|PL 60,60,65,65;pd 16,50,86;rv 0,37,15||Bri
 להיות אדם|Zohar Argov|1980s|rock|TW 30,60,60,70;rv 0,42,20||Neck pickup||reverb|56|1
 Gimme All Your Lovin'|ZZ Top|1980s|blues|PL 60,60,70,55;pd 84,44,74;pe 360,24,20;rv 0,30,8||bridge humbucker (high-output)|Marshall 1968 Super Lead (Plexi), power-amp driven|distortion, fuzz, delay|79|3
 La Grange|ZZ Top|1980s|blues|PL 60,60,70,55;pd 84,44,74;pe 360,24,20;rv 0,30,8||bridge humbucker (high-output)|Marshall 1968 Super Lead (Plexi), power-amp driven|distortion, fuzz, delay|79|3
-Sharp Dressed Man|ZZ Top|1980s|blues|PL 60,60,70,55;pd 84,44,74;pe 360,24,20;rv 0,30,8||bridge humbucker (high-output)|Marshall 1968 Super Lead (Plexi), power-amp driven|distortion, fuzz, delay|79|3`).map(r=>({name:r[0],artist:r[1],year:r[2],g:r[3],tone:r[4],og:r[5],op:r[6],guitar:[r[5],r[6]].filter(Boolean).join(", "),conf:+r[9],srcs:+r[10],song:true,open:true,
-  why:(r[7]?"On the record: "+r[7]+". ":"")+(r[8]?"Effects: "+r[8]+". ":"")+"The sound here is converted to the closest gear in the BandBox."}));
+Sharp Dressed Man|ZZ Top|1980s|blues|PL 60,60,70,55;pd 84,44,74;pe 360,24,20;rv 0,30,8||bridge humbucker (high-output)|Marshall 1968 Super Lead (Plexi), power-amp driven|distortion, fuzz, delay|79|3
+Back in Black (solo)|AC/DC|1980s|rock|PL 50,50,70,60;rv 0,32,10|Gibson SG|bridge humbucker|Marshall||0|0
+Thunderstruck (solo)|AC/DC|1990s|rock|PL 50,50,60,70;rv 0,32,10|Gibson SG|bridge humbucker|Marshall||0|0
+Whole Lotta Rosie|AC/DC|1970s|rock|PL 50,50,70,60;rv 0,32,10|Gibson SG|bridge humbucker|Marshall||0|0
+You Shook Me All Night Long (solo)|AC/DC|1980s|rock|PL 50,50,70,60;rv 0,32,10|Gibson SG|bridge humbucker|Marshall||0|0
+Balls to the Wall|Accept|1980s|metal|PL 70,50,60,70;rv 0,27,5|Flying V|bridge humbucker|Marshall||0|0
+Dream On (solo)|Aerosmith|1970s|rock|PL 50,50,60,60;rv 0,37,15|Gibson Les Paul|bridge humbucker|Fender / Marshall||0|0
+Walk This Way (solo)|Aerosmith|1970s|rock|PL 50,50,70,60;rv 0,32,10|Gibson Les Paul|bridge humbucker|Marshall||0|0
+Mediterranean Sundance (solo)|Al Di Meola|1970s|jazz|AC 0,50,60,60;rv 0,32,10|Ovation / Conde Hermanos (nylon)|piezo / neck|clean / acoustic||0|0
+Born Under a Bad Sign (solo)|Albert King|1960s|blues|AC 0,60,70,50;rv 0,37,15|Gibson Flying V ("Lucy")|neck pickup|Acoustic 360 / Fender||0|0
+The Sky Is Crying (solo)|Albert King|1960s|blues|AC 0,50,70,60;rv 0,37,15|Gibson Flying V|neck pickup|Fender / Acoustic||0|0
+Kodama|Alcest|2010s|rock|RC 70,50,60,70;rv 2,52,30|Fender / Gibson|bridge pickup|high-gain||0|0
+No Excuses|Alice in Chains|1990s|rock|RC 40,50,60,60;rv 0,37,15|Gibson / G&L|neck/bridge|Bogner / Mesa||0|0
+Them Bones|Alice in Chains|1990s|rock|RC 70,60,50,60;rv 0,32,10|various (drop tuning)|bridge humbucker|Bogner / Mesa||0|0
+Would|Alice in Chains|1990s|rock|RC 60,60,60,50;rv 0,37,15|various (drop tuning)|bridge humbucker|Bogner / Mesa||0|0
+Power Down|Alter Bridge|2020s|metal|RC 80,60,60,70;rv 0,32,10|PRS (Mark Tremonti)|bridge humbucker|high-gain profiler||0|0
+Silent Divide|Alter Bridge|2020s|rock|RC 70,50,60,60;rv 0,32,10|PRS (Mark Tremonti)|bridge humbucker|high-gain profiler||0|0
+A Horse with No Name|America|1970s|acoustic|AC 0,50,60,60;rv 0,32,10|acoustic guitar|acoustic|acoustic / clean||0|0
+Twilight of the Thunder God|Amon Amarth|2000s|metal|RC 80,60,60,70;rv 0,27,5||bridge humbucker|high-gain amp||0|0
+Drifting|Andy McKee|2000s|rock|AC 0,50,60,70;rv 0,32,10||acoustic|acoustic / clean||0|0
+The Girl from Ipanema|Antonio Carlos Jobim|1960s|rock|AC 0,50,60,60;rv 0,32,10||acoustic|acoustic / clean||0|0
+Nemesis|Arch Enemy|2000s|metal|RC 80,60,60,70;rv 0,27,5||bridge humbucker|high-gain amp||0|0
+Fluorescent Adolescent|Arctic Monkeys|2000s|pop|VD 30,50,60,70;rv 0,32,10|Fender|bridge pickup|Vox / Fender||0|0
+R U Mine|Arctic Monkeys|2010s|pop|J8 70,60,60,60;rv 0,32,10|Fender / Gibson|bridge|Fuzz into a loud amp||0|0
+Why d You Only Call Me When You re High|Arctic Monkeys|2010s|pop|VD 40,50,60,60;pd 62,48,78;rv 0,37,15|Fender|neck pickup|Fender / Vox|reverb, light overdrive|0|0
+Nothing Left|As I Lay Dying|2000s|metal|RC 90,60,50,70;rv 0,27,5||bridge humbucker|high-gain amp||0|0
+Blinded by Fear|At the Gates|1990s|metal|RC 80,60,60,70;rv 0,27,5||bridge humbucker|high-gain amp||0|0
+Ben Böyleyim|Athena|2000s|punk|PL 60,50,60,70;rv 0,32,10|humbucker/superstrat|bridge pickup|Marshall||0|0
+Holigan|Athena|2000s|punk|MK 70,50,60,70;rv 0,27,5|Fender / Gibson|bridge|Marshall / Mesa||0|0
+Composure|August Burns Red|2000s|metal|RC 90,60,50,70;rv 0,27,5||bridge humbucker|high-gain amp||0|0
+Bat Country|Avenged Sevenfold|2000s|metal|RC 80,60,50,70;rv 0,32,10|Schecter (Synyster Gates)|bridge humbucker|Bogner / high-gain||0|0
+Mesías (Live) (solo)|Averly Morillo|2010s|blues|PL 60,55,55,60;pe 360,24,20;rv 0,42,20||Neck pickup||delay, reverb|0|0
+Sailin On|Bad Brains|1980s|metal|PL 80,50,60,70;rv 0,27,5|Gibson SG|bridge|Marshall||0|0
+American Jesus|Bad Religion|1990s|punk|PL 70,50,60,70;rv 0,27,5|Gibson Les Paul|bridge|Marshall||0|0
+Noypi|Bamboo|2000s|rock|PL 70,60,60,70;rv 0,32,10|Fender / Gibson|bridge pickup|Marshall / Fender||0|0
+Take My Bones Away|Baroness|2010s|metal|RC 70,60,60,60;rv 0,32,10||bridge humbucker|Orange / high-gain||0|0
+Dağlar Dağlar|Barış Manço|1970s|rock|TW 30,50,60,60;rv 0,42,20|single-coil|neck single-coil|vintage tube (edge of breakup)||0|0
+In Between|Beartooth|2010s|metal|RC 90,60,50,70;rv 0,27,5||bridge humbucker|high-gain amp||0|0
+Loser|Beck|1990s|rock|MK 30,50,60,60;rv 0,32,10|slide + acoustic|bridge humbucker|Marshall / Mesa||0|0
+Kathang Isip|Ben&Ben|2000s|acoustic|PL 20,50,60,60;rv 0,37,15|Fender / Gibson|bridge pickup|Marshall / Fender||0|0
+Rebel Yell|Billy Idol|1980s|rock|RC 70,50,60,70;rv 0,32,10|Hamer / with effects|bridge humbucker|Marshall (high-gain)||0|0
+Children of the Grave|Black Sabbath|1970s|metal|J8 60,60,60,60;rv 0,32,10|Gibson SG|bridge humbucker|Laney (cranked)||0|0
+Fairies Wear Boots|Black Sabbath|1970s|metal|J8 60,60,60,60;rv 0,32,10|Gibson SG|bridge humbucker|Laney (cranked)||0|0
+N.I.B.|Black Sabbath|1970s|metal|J8 50,60,60,60;rv 0,32,10|Gibson SG|bridge humbucker|Laney||0|0
+Sweet Leaf|Black Sabbath|1970s|metal|J8 60,60,60,50;rv 0,32,10|Gibson SG|bridge humbucker|Laney (cranked)||0|0
+Blame It on the Boom Boom|Black Stone Cherry|2010s|rock|PL 60,60,60,60;rv 0,32,10|Gibson Les Paul|bridge humbucker|Marshall||0|0
+In the End|Black Veil Brides|2010s|metal|RC 80,50,60,70;rv 0,27,5|Gibson Les Paul|bridge humbucker|high-gain amp||0|0
+Nightfall|Blind Guardian|1990s|metal|RC 70,50,60,70;rv 0,27,5|ESP|bridge humbucker|high-gain amp||0|0
+I Miss You|blink-182|2000s|punk|PL 40,50,60,60;rv 0,37,15|Fender|neck pickup|Fender / Marshall||0|0
+The Rock Show|Blink-182|2000s|punk|MK 70,50,50,70;rv 0,27,5|Fender Stratocaster|bridge|Mesa / Marshall||0|0
+Whats My Age Again|blink-182|1990s|punk|MK 60,50,50,70;rv 0,32,10|Fender Stratocaster|bridge single-coil|Marshall / Mesa||0|0
+Bo Diddley|Bo Diddley|1950s|rock|PL 40,60,60,50;rv 0,42,20|Gretsch (rectangular)|neck|tremolo amp||0|0
+Could You Be Loved|Bob Marley|1980s|reggae|TW 20,50,60,70;rv 0,32,10|Fender Stratocaster|bridge single-coil|Fender (clean)||0|0
+No Woman No Cry|Bob Marley|1970s|reggae|TW 20,50,60,70;rv 0,32,10|Fender Stratocaster|bridge single-coil|Fender (clean)||0|0
+One Love|Bob Marley|1970s|reggae|TW 20,50,60,70;rv 0,32,10|Fender Stratocaster|bridge single-coil|Fender (clean)||0|0
+Redemption Song|Bob Marley|1980s|reggae|AC 0,50,60,60;rv 0,32,10|acoustic guitar|acoustic|acoustic / DI||0|0
+Skinny Love|Bon Iver|2000s|acoustic|AC 0,50,60,60;rv 0,32,10|acoustic (open/alt tuning)|acoustic|acoustic / clean||0|0
+Livin on a Prayer (solo)|Bon Jovi|1980s|rock|PL 60,50,60,60;rv 0,32,10|Jackson|bridge humbucker|Marshall||0|0
+Wanted Dead or Alive (solo)|Bon Jovi|1980s|rock|PL 50,50,60,60;rv 0,37,15||bridge humbucker|Marshall||0|0
+More Than a Feeling (solo)|Boston|1970s|rock|PL 60,50,60,60;rv 0,37,15|Gibson Les Paul|bridge humbucker|Marshall (+ Scholz processing)||0|0
+Mud on the Tires|Brad Paisley|2000s|country|TW 40,50,60,70;rv 0,32,10|Fender Telecaster|bridge single-coil|Fender / Dr. Z||0|0
+So Cold|Breaking Benjamin|2000s|rock|RC 70,50,60,70;rv 0,32,10||bridge humbucker|high-gain amp||0|0
+The Diary of Jane|Breaking Benjamin|2000s|rock|RC 80,50,60,70;rv 0,27,5||bridge humbucker|high-gain amp||0|0
+Jordan (solo)|Buckethead|2000s|rock|RC 80,50,60,70;rv 0,32,10|Gibson Les Paul|neck/bridge|high-gain amp||0|0
+Damn Right Ive Got the Blues|Buddy Guy|1990s|blues|BM 50,50,60,60;rv 0,32,10|Fender Stratocaster|bridge/neck|Fender Bassman||0|0
+Glycerine|Bush|1990s|rock|PL 40,50,60,60;rv 0,37,15|Fender|neck pickup|Fender / Marshall (edge of breakup)||0|0
+Machinehead|Bush|1990s|rock|MK 70,60,50,60;rv 0,32,10||bridge pickup|Marshall / Mesa||0|0
+Hammer Smashed Face|Cannibal Corpse|1990s|metal|RC 90,60,50,70;rv 0,27,5||bridge humbucker|high-gain amp||0|0
+Namus Belası|Cem Karaca|1970s|rock|VD 50,50,70,60;rv 0,37,15|single-coil / semi-hollow|bridge pickup|vintage tube (Fender/Vox-style)||0|0
+Solo Flight (solo)|Charlie Christian|1940s|jazz|TW 20,60,70,40;rv 0,27,5|Gibson ES-150|neck pickup (Charlie Christian bar)|small tube (clean)||0|0
+The Devil Went Down to Georgia|Charlie Daniels Band|1970s|country|PL 50,50,60,70;rv 0,32,10|Fender Telecaster|bridge pickup|Marshall / Fender||0|0
+Autumn Leaves|Chet Atkins|1960s|jazz|TW 12,60,60,50;rv 0,37,15|Gretsch / archtop|neck|Fender / jazz amp (clean)||0|0
+The Red|Chevelle|2000s|metal|RC 80,60,50,70;rv 0,27,5||bridge humbucker|high-gain amp||0|0
+Tennessee Whiskey|Chris Stapleton|2010s|country|TW 40,60,60,50;rv 0,37,15|Fender / Gibson|neck|Fender (edge of breakup)||0|0
+Johnny B. Goode (solo)|Chuck Berry|1950s|rock|BM 40,50,60,70;rv 0,37,15|Gibson ES-350T|bridge pickup|Fender Bassman||0|0
+Welcome Home|Coheed and Cambria|2000s|rock|PL 70,50,60,70;rv 0,32,10|Gibson Les Paul|bridge humbucker|Marshall||0|0
+The Scientist|Coldplay|2000s|rock|AC 0,50,60,60;rv 0,37,15|acoustic guitar|acoustic|acoustic / clean||0|0
+Brick House|Commodores|1970s|funk|TW 20,50,70,60;rv 0,32,10|Fender / semi-hollow|single-coil|Fender (clean)||0|0
+Crossroads (solo)|Cream|1960s|blues|PL 60,50,70,40;rv 0,32,10|Gibson ES-335 / SG|neck humbucker (tone rolled)|Marshall||0|0
+Born on the Bayou|Creedence Clearwater Revival|1960s|rock|TW 50,50,70,60;rv 0,37,15|Rickenbacker (John Fogerty)|bridge humbucker|Kustom / Fender||0|0
+Open Your Heart|Crush 40|1990s|rock|RC 70,50,60,70;rv 0,32,10|humbucker-loaded|bridge humbucker|high-gain profiler||0|0
+Senhor e Rei|Davi Sacer & Trazendo a Arca|2000s|rock|JC 12,60,60,65;rv 2,44,22||Position 4 (neck + middle)||reverb|0|0
+Rebel Rebel|David Bowie|1970s|rock|PL 50,50,60,60;rv 0,32,10|Fender / Hagstrom|bridge|Marshall (edge of breakup)||0|0
+Dream House|Deafheaven|2010s|rock|RC 80,60,50,70;rv 2,52,30|Fender / Jaguar|bridge pickup|high-gain||0|0
+Kahit Di Mo Alam|December Avenue|2000s|rock|PL 50,50,60,60;rv 0,37,15|Fender / Gibson|bridge pickup|Marshall / Fender||0|0
+Sa Ngalan ng Pag-ibig|December Avenue|2000s|rock|PL 50,50,60,60;rv 0,37,15|Fender / Gibson|bridge pickup|Marshall / Fender||0|0
+Highway Star (solo)|Deep Purple|1970s|rock|PL 60,50,60,70;rv 0,32,10||Strat single-coil|Marshall Major||0|0
+Photograph (solo)|Def Leppard|1980s|rock|PL 60,50,60,70;rv 0,37,15|Gibson / superstrat|bridge humbucker|Marshall (+ studio layering)||0|0
+Layla (solo)|Derek and the Dominos|1970s|blues|BM 50,50,70,60;rv 0,37,15||bridge humbucker (Les Paul)|Fender Champ / Marshall||0|0
+Suffer|Descendents|1980s|punk|PL 70,50,60,70;rv 0,27,5|Fender|bridge|Marshall||0|0
+Whip It|Devo|1980s|rock|VD 40,50,70,70;rv 0,27,5|Fender|bridge|solid-state / Vox||0|0
+Kangen|Dewa 19|1990s|rock|PL 50,50,60,60;rv 0,32,10|Fender / Gibson|bridge pickup|Marshall / Fender||0|0
+Pupus|Dewa 19|2000s|rock|PL 50,50,60,60;rv 0,37,15|Fender / Gibson|bridge pickup|Marshall / Fender||0|0
+Roman Picisan|Dewa 19|2000s|rock|PL 50,50,60,60;rv 0,32,10|Fender / Gibson|bridge pickup|Marshall / Fender||0|0
+Money for Nothing (solo)|Dire Straits|1980s|rock|J8 60,60,50,60;rv 0,32,10|Gibson Les Paul|neck humbucker|Laney / Marshall||0|0
+All Will Be (N)One|Distant|2020s|metal|RC 90,60,40,70;rv 0,27,5||bridge humbucker|high-gain profiler||0|0
+Stricken|Disturbed|2000s|metal|RC 80,60,50,70;rv 0,27,5||bridge humbucker|high-gain amp||0|0
+Minor Swing (solo)|Django Reinhardt|1930s|jazz|AC 0,50,70,60;rv 0,27,5|Selmer-Maccaferri|acoustic|acoustic (Selmer)||0|0
+Nuages (solo)|Django Reinhardt|1940s|jazz|AC 0,50,70,60;rv 0,27,5|Selmer-Maccaferri|acoustic|acoustic (Selmer)||0|0
+At Dooms Gate|DOOM (Mick Gordon)|2010s|metal|RC 90,60,50,70;rv 0,27,5||bridge humbucker|high-gain profiler||0|0
+BFG Division|DOOM (Mick Gordon)|2010s|metal|RC 90,60,50,70;rv 0,27,5||bridge humbucker|high-gain profiler||0|0
+Rip and Tear|DOOM (Mick Gordon)|2010s|metal|RC 90,60,50,70;rv 0,27,5||bridge humbucker|high-gain profiler||0|0
+Through the Fire and Flames|DragonForce|2000s|metal|RC 80,50,60,80;rv 0,27,5|Ibanez|bridge humbucker|high-gain amp||0|0
+Metropolis Pt 1|Dream Theater|1990s|metal|MK 80,60,60,70;rv 0,32,10|Ibanez (John Petrucci)|bridge pickup|Mesa Boogie||0|0
+Bodies|Drowning Pool|2000s|metal|RC 80,60,50,70;rv 0,27,5||bridge humbucker|high-gain amp||0|0
+Bu Akşam|Duman|2000s|rock|PL 60,60,60,60;rv 0,32,10|Fender / Gibson|bridge pickup|Marshall / Fender||0|0
+Köprüaltı|Duman|2000s|rock|PL 60,60,60,60;rv 0,32,10|Fender / Gibson|bridge pickup|Marshall / Fender||0|0
+Guitars, Cadillacs|Dwight Yoakam|1980s|country|TW 30,50,60,70;rv 0,32,10|Fender Telecaster|bridge single-coil|Fender||0|0
+Perfect|Ed Sheeran|2010s|pop|AC 0,50,60,60;rv 0,32,10|acoustic guitar|acoustic|acoustic / clean||0|0
+Shape of You|Ed Sheeran|2010s|pop|AC 0,50,60,60;rv 0,32,10|acoustic (loop pedal)|acoustic|acoustic / clean||0|0
+Thinking Out Loud|Ed Sheeran|2010s|pop|AC 0,50,60,60;rv 0,32,10|acoustic guitar|acoustic|acoustic / clean||0|0
+Afili Yalnızlık|Emre Aydın|2000s|rock|PL 50,50,60,60;rv 0,37,15|Fender / Gibson|bridge pickup|Marshall / Fender||0|0
+Spirit Helper|Enslaved|2020s|metal|RC 80,60,60,70;rv 0,37,15||bridge humbucker|high-gain profiler||0|0
+Alapaap|Eraserheads|2000s|rock|PL 50,50,60,70;rv 0,32,10|Fender / Gibson|bridge pickup|Marshall / Fender||0|0
+Ang Huling El Bimbo|Eraserheads|2000s|rock|PL 50,50,60,60;rv 0,32,10|Fender / Gibson|bridge pickup|Marshall / Fender||0|0
+Pare Ko|Eraserheads|2000s|rock|PL 50,50,60,60;rv 0,32,10|Fender / Gibson|bridge pickup|Marshall / Fender||0|0
+With a Smile|Eraserheads|2000s|rock|PL 20,50,60,60;rv 0,37,15|Fender / Gibson|bridge pickup|Marshall / Fender||0|0
+Cocaine (solo)|Eric Clapton|1970s|blues|TW 50,50,60,60;rv 0,32,10|Fender Stratocaster ("Blackie")|middle single-coil|Fender / Music Man||0|0
+Cliffs of Dover (solo)|Eric Johnson|1990s|rock|PL 60,50,60,60;rv 0,37,15||neck single-coil (Strat)|Marshall (100W) / Fender||0|0
+Cemalim|Erkin Koray|1970s|rock|PL 60,60,70,60;rv 0,32,10|elektro saz / Strat|bridge|cranked amp (fuzz)||0|0
+Şaşkın|Erkin Koray|1970s|rock|PL 40,60,70,60;rv 0,32,10|elektro saz / Strat|bridge|cranked amp||0|0
+Echo Sonata|ERRA|2020s|metal|RC 80,60,60,70;pe 360,24,20;rv 0,37,15||bridge humbucker|high-gain profiler|delay, reverb|0|0
+Beautiful Lie|Evanescence|2020s|metal|RC 70,60,50,70;rv 0,32,10||bridge humbucker|high-gain profiler / Marshall||0|0
+Bring Me to Life|Evanescence|2000s|metal|MK 70,60,50,70;rv 0,32,10||bridge humbucker|Marshall / Mesa||0|0
+My Immortal|Evanescence|2000s|rock|MK 40,50,60,60;rv 0,37,15|clean-to-driven|bridge humbucker|Marshall / Mesa||0|0
+Your Hand in Mine|Explosions in the Sky|2000s|rock|TW 40,50,60,60;rv 2,52,30|Telecaster|neck pickup|Fender (clean-to-edge)||0|0
+Get the Funk Out (solo)|Extreme|1990s|metal|PL 60,50,60,70;rv 0,27,5|Washburn N4 (Nuno)|neck/bridge|Marshall||0|0
+More Than Words|Extreme|1990s|rock|AC 0,50,60,60;rv 0,32,10|acoustic guitar|acoustic|acoustic||0|0
+Centuries|Fall Out Boy|2010s|pop|MK 60,60,50,70;rv 0,32,10|Gibson / Fender|bridge humbucker|Marshall / Mesa||0|0
+Sugar Were Goin Down|Fall Out Boy|2000s|punk|MK 60,50,60,70;rv 0,32,10|Gibson / superstrat|bridge humbucker|Marshall / Mesa||0|0
+This Aint a Scene Its an Arms Race|Fall Out Boy|2000s|pop|MK 70,50,50,70;rv 0,27,5|Gibson / Fender|bridge humbucker|Mesa / Marshall||0|0
+Thnks fr th Mmrs|Fall Out Boy|2000s|punk|MK 60,50,60,70;rv 0,32,10|Gibson / Fender|bridge humbucker|Marshall / Mesa||0|0
+One Winged Angel|Final Fantasy VII|1990s|metal|RC 80,60,60,70;rv 0,32,10||bridge humbucker|high-gain profiler||0|0
+De Oppresso Liber|Five Finger Death Punch|2020s|metal|RC 90,60,50,70;gt 56,74;rv 0,27,5||bridge humbucker|high-gain amp / profiler|noise gate|0|0
+Landslide|Fleetwood Mac|1970s|acoustic|AC 0,50,60,60;rv 0,32,10|acoustic guitar|acoustic|acoustic / clean||0|0
+Best of You|Foo Fighters|2000s|rock|MK 60,50,60,70;rv 0,32,10|Gibson / Fender|bridge humbucker|Marshall / Mesa||0|0
+Learn to Fly|Foo Fighters|1990s|rock|MK 60,50,60,60;rv 0,32,10|Gibson (Dave Grohl)|bridge humbucker|Marshall / Mesa||0|0
+My Hero|Foo Fighters|1990s|rock|MK 60,50,60,70;rv 0,32,10|Gibson / Fender|bridge humbucker|Marshall / Mesa||0|0
+Hide Away (solo)|Freddie King|1960s|blues|TW 50,50,60,70;rv 0,32,10|Gibson ES-345|bridge pickup|Fender||0|0
+Friends in Low Places|Garth Brooks|1990s|country|TW 30,50,60,70;rv 0,32,10|Fender Telecaster|bridge pickup|Fender||0|0
+Bright Lights|Gary Clark Jr|2010s|blues|PL 60,60,60,60;rv 0,32,10|Epiphone Casino|bridge humbucker|cranked amp / fuzz||0|0
+Firth of Fifth (solo)|Genesis|1970s|rock|PL 60,50,70,60;rv 0,37,15|Les Paul (Steve Hackett)|bridge pickup|Hiwatt / Marshall||0|0
+Breezin (solo)|George Benson|1970s|jazz|TW 20,50,60,50;rv 0,32,10|Ibanez GB (signature archtop)|neck humbucker|Polytone / Fender (clean)||0|0
+Satanized|Ghost|2020s|rock|RC 60,50,60,60;rv 0,32,10|Gibson / Fender|bridge humbucker|high-gain profiler / Marshall||0|0
+11 Januari|Gigi|2000s|rock|PL 60,50,60,60;rv 0,32,10|Fender / Gibson|bridge pickup|Marshall / Fender||0|0
+Bamboleo|Gipsy Kings|1980s|rock|AC 0,50,60,70;rv 0,32,10||acoustic|acoustic / clean||0|0
+Fragile|God Is an Astronaut|2000s|rock|PL 40,50,60,60;rv 2,52,30|Fender / Gibson|neck pickup|clean-to-driven||0|0
+Awake|Godsmack|2000s|metal|RC 80,60,50,70;rv 0,27,5||bridge humbucker|high-gain amp||0|0
+I Stand Alone|Godsmack|2000s|metal|RC 80,60,50,70;rv 0,27,5||bridge humbucker|high-gain amp||0|0
+Feel Good Inc|Gorillaz|2000s|rock|TW 20,60,60,60;rv 0,32,10|Fender|neck pickup|clean amp / DI||0|0
+Idle Moments (solo)|Grant Green|1960s|jazz|TW 20,60,60,40;rv 0,32,10|Gibson ES-330 / L-7|neck pickup|Fender (clean)||0|0
+Truckin|Grateful Dead|1970s|rock|TW 30,50,60,60;rv 0,32,10|Fender Stratocaster|neck/middle|Fender (clean/edge)||0|0
+Once Bitten Twice Shy|Great White|1980s|rock|PL 60,50,60,70;rv 0,32,10|Gibson Les Paul|bridge humbucker|Marshall (cranked)||0|0
+American Idiot|Green Day|2000s|punk|PL 60,50,60,70;rv 0,32,10|Gibson Les Paul Junior ("Blue")|bridge P-90|Marshall||0|0
+Good Riddance (Time of Your Life)|Green Day|1990s|punk|AC 0,50,60,60;rv 0,37,15|acoustic guitar|acoustic|acoustic / DI||0|0
+Beş|Gripin|2000s|rock|PL 60,50,60,60;rv 0,32,10|Fender / Gibson|bridge pickup|Marshall / Fender||0|0
+Dont Cry (solo)|Guns N Roses|1990s|rock|PL 60,50,60,60;rv 0,37,15|Gibson Les Paul|bridge humbucker|Marshall||0|0
+Paradise City (solo)|Guns N Roses|1980s|rock|PL 70,50,60,60;rv 0,32,10|Gibson Les Paul|bridge humbucker|Marshall||0|0
+Patience|Guns N Roses|1980s|rock|AC 0,50,60,60;rv 0,32,10|acoustic guitar|acoustic|acoustic||0|0
+Delirium|Haken|2020s|metal|RC 70,60,60,70;rv 0,32,10||bridge humbucker|high-gain profiler||0|0
+The Day You Said Goodnight|Hale|2000s|rock|PL 50,50,60,60;rv 0,37,15|Fender / Gibson|bridge pickup|Marshall / Fender||0|0
+I Miss the Misery|Halestorm|2010s|rock|RC 80,50,60,70;rv 0,27,5|Gibson Les Paul|bridge humbucker|high-gain amp||0|0
+Love Bites (So Do I)|Halestorm|2010s|rock|RC 80,50,60,70;rv 0,27,5|Gibson Les Paul|bridge humbucker|high-gain amp||0|0
+Barracuda (solo)|Heart|1970s|rock|PL 60,50,60,70;rv 0,32,10|Gibson Les Paul|bridge humbucker|Marshall||0|0
+I Want Out|Helloween|1980s|metal|RC 70,50,60,70;rv 0,27,5|Gibson / ESP|bridge humbucker|high-gain amp||0|0
+Only for the Weak|In Flames|2000s|metal|RC 80,60,60,70;rv 0,27,5||bridge humbucker|high-gain amp||0|0
+A Voice Within|Intervals|2010s|rock|RC 70,50,60,70;pe 360,24,20;rv 0,32,10||bridge humbucker|modern profiler|delay|0|0
+Hallowed Be Thy Name (solo)|Iron Maiden|1980s|metal|PL 70,50,60,70;rv 0,32,10|various (Murray/Smith)|bridge humbucker|Marshall||0|0
+Asturias (Leyenda)|Isaac Albeniz|1890s|rock|AC 0,50,60,60;rv 0,32,10||acoustic|acoustic / clean||0|0
+Banana Pancakes|Jack Johnson|2000s|acoustic|AC 0,50,60,60;rv 0,32,10|acoustic guitar|acoustic|acoustic / clean||0|0
+Selamat Ulang Tahun|Jamrud|2000s|rock|PL 70,60,60,70;rv 0,32,10|Fender / Gibson|bridge pickup|Marshall / Fender||0|0
+I m Yours|Jason Mraz|2000s|pop|AC 0,50,60,60;rv 0,32,10|acoustic guitar|acoustic|acoustic / clean||0|0
+Cause Weve Ended as Lovers (solo)|Jeff Beck|1970s|jazz|PL 40,50,60,60;rv 0,37,15|Fender Stratocaster|neck/bridge|Marshall / Fender||0|0
+Are You Gonna Be My Girl|Jet|2000s|rock|PL 60,50,60,70;rv 0,32,10|Gibson|bridge humbucker|Marshall||0|0
+Aqualung (solo)|Jethro Tull|1970s|rock|PL 60,50,70,60;rv 0,32,10|Gibson Les Paul|bridge humbucker|Hiwatt / Marshall||0|0
+All Along the Watchtower (solo)|Jimi Hendrix|1960s|rock|PL 50,50,60,60;rv 0,37,15||Strat single-coil|Marshall Super Lead||0|0
+Little Wing (solo)|Jimi Hendrix|1960s|rock|PL 40,50,60,50;rv 0,42,20||Strat neck single-coil|Fender / Marshall (edge of breakup)||0|0
+Machine Gun (solo)|Jimi Hendrix|1970s|rock|PL 60,50,60,60;rv 0,37,15|Fender Stratocaster|Strat single-coil|Marshall / Fender||0|0
+Purple Haze (solo)|Jimi Hendrix|1960s|rock|PL 60,50,60,60;rv 0,32,10|Fender Stratocaster|Strat single-coil|Marshall||0|0
+Red House (solo)|Jimi Hendrix|1960s|blues|PL 50,50,60,60;rv 0,37,15|Fender Stratocaster|neck single-coil|Marshall / Fender||0|0
+Voodoo Child (Slight Return) (solo)|Jimi Hendrix|1960s|rock|PL 60,50,60,60;rv 0,32,10|Fender Stratocaster|Strat single-coil|Marshall Super Lead||0|0
+The Middle|Jimmy Eat World|2000s|punk|MK 60,50,60,70;rv 0,27,5|Gibson / Fender|bridge|Marshall / Mesa||0|0
+Just Got Paid|Joe Bonamassa|2010s|blues|MK 50,50,60,60;rv 0,32,10|Gibson Les Paul|bridge humbucker|Marshall / Dumble-style||0|0
+Autumn Leaves (solo)|Joe Pass|1980s|jazz|TW 12,60,60,40;rv 0,27,5|Gibson ES-175|neck humbucker|Polytone (clean)||0|0
+Surfing with the Alien (solo)|Joe Satriani|1980s|rock|J8 70,50,60,60;ch 24,30,30;pe 360,24,20;rv 0,37,15||bridge humbucker|Marshall (JCM800-era) / later JSX|stereo delay, light chorus|0|0
+Boom Boom|John Lee Hooker|1960s|blues|TW 50,60,70,60;rv 0,32,10|hollowbody|neck pickup|Fender / valve combo||0|0
+Neon|John Mayer|2000s|pop|AC 0,50,60,70;rv 0,32,10|acoustic / electric|neck pickup|acoustic / clean||0|0
+So What (solo)|John McLaughlin|1980s|jazz|TW 40,50,60,60;rv 0,32,10|Gibson / signature|neck humbucker|clean / low-gain|light overdrive|0|0
+Hurt|Johnny Cash|2000s|country|AC 0,50,60,60;rv 0,37,15|acoustic guitar|acoustic|acoustic / DI||0|0
+Ring of Fire|Johnny Cash|1960s|country|TW 30,50,60,70;rv 0,37,15|acoustic / Telecaster|bridge pickup|Fender||0|0
+Separate Ways (solo)|Journey|1980s|rock|MK 60,50,60,70;rv 0,37,15|custom (Neal Schon)|bridge humbucker|Marshall / Mesa||0|0
+Narda|Kamikazee|2000s|rock|PL 70,60,50,70;rv 0,32,10|Fender / Gibson|bridge pickup|Marshall / Fender||0|0
+Carry On Wayward Son (solo)|Kansas|1970s|rock|PL 60,50,60,60;rv 0,37,15|Gibson Les Paul|bridge humbucker|Marshall||0|0
+Dust in the Wind|Kansas|1970s|acoustic|AC 0,50,60,60;rv 0,32,10|acoustic guitar|acoustic|acoustic / clean||0|0
+Somebody Like You|Keith Urban|2000s|country|VD 40,50,60,70;rv 0,32,10|Fender Telecaster|bridge|Fender / Vox||0|0
+Midnight Blue (solo)|Kenny Burrell|1960s|blues|TW 20,60,60,50;rv 0,32,10|Gibson Super 400 / ES-175|neck humbucker|Fender (clean)||0|0
+21st Century Schizoid Man|King Crimson|1960s|rock|VD 70,60,60,60;rv 0,27,5|Les Paul (Robert Fripp)|bridge pickup|Hiwatt / Vox||0|0
+Sex on Fire|Kings of Leon|2000s|pop|PL 50,50,60,70;pe 360,24,20;rv 0,37,15|Fender / Gibson|bridge pickup|Fender / Marshall|delay|0|0
+Use Somebody|Kings of Leon|2000s|pop|PL 50,50,60,60;pe 360,24,20;rv 0,37,15|Fender / Gibson|bridge pickup|Fender / Marshall|delay|0|0
+Freak on a Leash|Korn|1990s|metal|RC 70,70,40,60;rv 0,32,10||bridge humbucker|Mesa Dual Rectifier||0|0
+Beraksi|Kotak|2000s|rock|PL 70,60,60,70;rv 0,32,10|Fender / Gibson|bridge pickup|Marshall / Fender||0|0
+Krushers of the World|Kreator|2020s|metal|RC 80,60,60,70;rv 0,27,5||bridge humbucker|high-gain (Engl/Marshall)||0|0
+Yağmurun Elleri|Kurban|2000s|rock|PL 60,50,60,60;rv 0,37,15|Fender / Gibson|bridge pickup|Marshall / Fender||0|0
+Sepsis|Lamb of God|2020s|metal|RC 80,60,60,70;rv 0,27,5||bridge humbucker|high-gain profiler||0|0
+Shes a Self Made Man|Larkin Poe|2010s|blues|PL 60,60,60,60;rv 0,32,10|Gibson / lap steel|bridge humbucker|cranked amp||0|0
+Heartbreaker (solo)|Led Zeppelin|1960s|rock|PL 60,50,70,60;rv 0,32,10|Gibson Les Paul|bridge humbucker|Marshall||0|0
+Rock and Roll|Led Zeppelin|1970s|rock|BM 60,50,60,70;rv 0,32,10|Gibson Les Paul|bridge humbucker|Marshall / Supro (cranked)||0|0
+Since Ive Been Loving You (solo)|Led Zeppelin|1970s|blues|BM 50,50,70,60;rv 0,37,15||neck humbucker (Les Paul)|Marshall / Supro||0|0
+Whole Lotta Love (solo)|Led Zeppelin|1960s|rock|BM 60,50,60,60;rv 0,37,15|Gibson Les Paul|bridge humbucker|Marshall / Supro||0|0
+Guren no Yumiya|Linked Horizon|2010s|rock|RC 70,60,60,70;rv 0,32,10|humbucker-loaded|bridge humbucker|high-gain profiler||0|0
+Crawling|Linkin Park|2000s|metal|RC 70,60,50,70;rv 0,32,10||bridge humbucker|Mesa / high-gain||0|0
+Heavy Is the Crown|Linkin Park|2020s|metal|RC 70,60,50,70;rv 0,32,10||bridge humbucker|high-gain profiler||0|0
+My Own Worst Enemy|Lit|1990s|punk|MK 60,50,60,70;rv 0,32,10|Gibson / Fender|bridge humbucker|Marshall / Mesa||0|0
+Cult of Personality|Living Colour|1980s|rock|PL 60,50,60,70;rv 0,32,10|various (Vernon Reid)|bridge humbucker|Marshall||0|0
+Sweet Home Alabama (solo)|Lynyrd Skynyrd|1970s|rock|PL 40,50,60,60;rv 0,37,15|Fender Stratocaster|Strat single-coil|Fender / Marshall (edge of breakup)||0|0
+Bir Kadın Çizeceksin|maNga|2000s|metal|PL 80,60,50,70;rv 0,32,10|Fender / Gibson|bridge pickup|Marshall / Fender||0|0
+Cevapsız Sorular|maNga|2000s|metal|MK 80,60,50,70;rv 0,32,10|humbucker-loaded (Ibanez/ESP)|bridge humbucker|Mesa/Boogie or Marshall (high-gain)||0|0
+Classical Gas|Mason Williams|1960s|rock|AC 0,50,60,70;rv 0,32,10||acoustic|acoustic / clean||0|0
+Holy Wars... The Punishment Due|Megadeth|1990s|metal|RC 80,50,60,70;rv 0,27,5|Jackson / Dean (bridge humbucker)|bridge humbucker|Marshall (high-gain)||0|0
+Tornado of Souls (solo)|Megadeth|1990s|metal|PL 80,50,60,70;pe 360,24,20;rv 0,32,10||bridge humbucker|Marshall / ADA MP-1 preamp|long analog delay (subtle)|0|0
+Mama Tried|Merle Haggard|1960s|country|TW 30,50,60,70;rv 0,32,10|Fender Telecaster|bridge single-coil|Fender (clean/edge)||0|0
+The Only Thing I Know for Real|Metal Gear Rising|2010s|metal|RC 80,60,50,70;rv 0,27,5||bridge humbucker|high-gain profiler||0|0
+Enter Sandman (solo)|Metallica|1990s|metal|MK 80,60,50,70;rv 0,32,10|ESP|bridge humbucker|Mesa/Boogie Mark IIC+||0|0
+Master of Puppets (solo)|Metallica|1980s|metal|MK 80,60,50,70;rv 0,32,10||bridge humbucker|Marshall JCM800 / Mesa Boogie||0|0
+One (solo)|Metallica|1980s|metal|MK 80,60,50,70;rv 0,32,10||bridge humbucker|Marshall JCM800 / Mesa Boogie||0|0
+Sad but True|Metallica|1990s|metal|MK 70,60,50,60;rv 0,27,5||bridge humbucker|Mesa Boogie / Marshall||0|0
+Last Caress|Misfits|1980s|punk|PL 60,50,60,70;rv 0,27,5|Gibson Les Paul|bridge|Marshall||0|0
+Mogwai Fear Satan|Mogwai|1990s|rock|PL 60,60,50,60;rv 2,47,25|Fender|bridge pickup|Marshall / Fender||0|0
+Ashes in the Snow|Mono|2000s|rock|TW 50,50,60,60;rv 2,52,30|Fender|neck pickup|Fender / orchestral||0|0
+The Great Wolf In The Sky|Moonspell|2020s|metal|RC 70,60,60,60;rv 0,37,15||bridge humbucker|high-gain profiler||0|0
+Bir Derdim Var|mor ve ötesi|2000s|rock|PL 60,50,60,60;rv 0,32,10|Fender / Gibson|bridge pickup|Marshall / Fender||0|0
+R.I.P.|Motionless In White|2020s|metal|RC 80,60,50,70;rv 0,32,10||bridge humbucker|high-gain profiler / Marshall||0|0
+Hoochie Coochie Man|Muddy Waters|1950s|blues|BM 50,50,70,60;rv 0,32,10|Fender Telecaster|bridge pickup|Fender tweed / Chicago blues amp||0|0
+Supermassive Black Hole|Muse|2000s|rock|MK 60,50,50,70;rv 0,32,10|Manson (Matt Bellamy)|bridge humbucker|Marshall / Mesa||0|0
+Time Is Running Out|Muse|2000s|rock|MK 60,60,50,60;rv 0,32,10|Manson (Matt Bellamy)|bridge humbucker|Marshall / Mesa||0|0
+Helena|My Chemical Romance|2000s|rock|MK 70,50,60,70;rv 0,32,10|Gibson / Fender|bridge humbucker|Marshall / Mesa||0|0
+Teenagers|My Chemical Romance|2000s|punk|MK 60,50,60,70;rv 0,32,10|Gibson / Fender|bridge humbucker|Marshall / Mesa||0|0
+Welcome to the Black Parade|My Chemical Romance|2000s|rock|MK 70,50,60,70;rv 0,32,10|Gibson / Fender|bridge humbucker|Marshall / Mesa||0|0
+Cruel Angels Thesis|Neon Genesis Evangelion|1990s|rock|RC 60,50,60,70;rv 0,32,10|humbucker/superstrat|bridge humbucker|high-gain profiler||0|0
+My Friends Over You|New Found Glory|2000s|punk|MK 70,50,50,70;rv 0,27,5|Gibson Les Paul|bridge|Mesa||0|0
+Burn It to the Ground|Nickelback|2000s|rock|RC 80,60,50,70;rv 0,27,5||bridge humbucker|high-gain amp||0|0
+How You Remind Me|Nickelback|2000s|rock|PL 60,50,60,70;rv 0,32,10||bridge humbucker|Marshall||0|0
+Laskar Pelangi|Nidji|2000s|pop|PL 50,50,60,70;rv 0,32,10|Fender / Gibson|bridge pickup|Marshall / Fender||0|0
+Nemo|Nightwish|2000s|metal|RC 70,60,50,70;rv 0,32,10||bridge humbucker|high-gain amp||0|0
+Just a Girl|No Doubt|1990s|punk|MK 60,50,60,70;rv 0,27,5|Fender / Gibson|bridge|Marshall / Mesa||0|0
+Separuh Aku|Noah|2010s|pop|PL 60,50,60,60;rv 0,32,10|Fender / Gibson|bridge pickup|Marshall / Fender||0|0
+Linoleum|NOFX|1990s|punk|PL 70,50,60,70;rv 0,27,5|Fender|bridge|Marshall||0|0
+Wagon Wheel|Old Crow Medicine Show|2000s|country|AC 0,50,60,60;rv 0,32,10|acoustic guitar|acoustic|acoustic / DI||0|0
+The Drapery Falls|Opeth|2000s|metal|RC 80,60,50,70;rv 0,32,10||bridge humbucker|high-gain amp||0|0
+Sittin on the Dock of the Bay|Otis Redding|1960s|funk|TW 20,50,60,60;rv 0,32,10|Fender Telecaster|neck pickup|Fender (clean)||0|0
+I Cant Quit You Baby (solo)|Otis Rush|1950s|blues|TW 50,50,70,60;rv 0,32,10|Fender Stratocaster|neck pickup|Fender||0|0
+Crazy Train (solo)|Ozzy Osbourne|1980s|metal|PL 60,50,60,70;rv 0,32,10||bridge humbucker|Marshall 1959 Super Lead||0|0
+Mr. Crowley (solo)|Ozzy Osbourne|1980s|metal|PL 60,50,60,70;rv 0,37,15|Gibson Les Paul Custom|bridge humbucker|Marshall 1959 Super Lead||0|0
+Semua Tak Sama|Padi|2000s|rock|PL 60,50,60,60;rv 0,32,10|Fender / Gibson|bridge pickup|Marshall / Fender||0|0
+Sobat|Padi|2000s|rock|PL 60,50,60,60;rv 0,32,10|Fender / Gibson|bridge pickup|Marshall / Fender||0|0
+High Hopes|Panic at the Disco|2010s|pop|MK 50,50,60,60;rv 0,32,10|Gibson / Fender|bridge humbucker|Marshall / Mesa||0|0
+I Write Sins Not Tragedies|Panic at the Disco|2000s|pop|MK 60,50,60,70;rv 0,32,10|Gibson / Fender|bridge humbucker|Marshall / Mesa||0|0
+Cemetery Gates (solo)|Pantera|1990s|metal|RC 80,60,50,70;rv 0,37,15||bridge humbucker (Dean)|Randall (solid-state)||0|0
+Last Resort|Papa Roach|2000s|metal|RC 80,60,50,70;rv 0,27,5||bridge humbucker|high-gain amp||0|0
+The Only Exception|Paramore|2000s|rock|MK 20,50,60,60;rv 0,37,15|clean electric|neck pickup|Marshall / Mesa||0|0
+Give Up the Funk|Parliament|1970s|funk|TW 30,60,60,60;rv 0,27,5|clean funk guitar|bridge pickup|clean amp||0|0
+Harana|Parokya ni Edgar|2000s|pop|PL 20,50,60,60;rv 0,32,10|Fender / Gibson|bridge pickup|Marshall / Fender||0|0
+Your Song|Parokya ni Edgar|2000s|pop|PL 20,50,60,60;rv 0,32,10|Fender / Gibson|bridge pickup|Marshall / Fender||0|0
+Bright Size Life (solo)|Pat Metheny|1970s|jazz|AC 0,50,60,50;rv 0,37,15|Gibson ES-175|neck humbucker|Acoustic / clean|light reverb|0|0
+Black|Pearl Jam|1990s|rock|PL 40,50,60,60;rv 0,37,15|Fender / Gibson|neck pickup|Fender / Marshall (edge of breakup)||0|0
+Even Flow (solo)|Pearl Jam|1990s|rock|PL 60,50,60,60;rv 0,32,10|Fender Stratocaster|bridge single-coil|Marshall||0|0
+Jeremy|Pearl Jam|1990s|rock|PL 50,50,60,60;rv 0,32,10||bridge pickup|Marshall / Fender||0|0
+Bro Hymn|Pennywise|1990s|punk|PL 70,50,60,70;rv 0,27,5|Gibson|bridge|Marshall||0|0
+Anatolia|Pentagram|1990s|metal|MK 80,60,60,70;rv 0,32,10|humbucker-loaded|bridge humbucker|Marshall / Mesa||0|0
+Bir|Pentagram|1990s|metal|PL 80,60,60,70;rv 0,32,10|Fender / Gibson|bridge pickup|Marshall / Fender||0|0
+Scarlet|Periphery|2010s|metal|RC 80,60,50,70;rv 0,32,10||bridge humbucker|high-gain profiler||0|0
+Legalize It|Peter Tosh|1970s|reggae|TW 20,60,60,50;rv 0,32,10|Fender Stratocaster|neck|Fender (clean)||0|0
+Ada Apa Denganmu|Peterpan|2000s|pop|PL 60,50,60,60;rv 0,32,10|Fender / Gibson|bridge pickup|Marshall / Fender||0|0
+Mungkin Nanti|Peterpan|2000s|pop|PL 50,50,60,60;rv 0,32,10|Fender / Gibson|bridge pickup|Marshall / Fender||0|0
+Money (solo)|Pink Floyd|1970s|rock|PL 60,50,60,60;rv 0,37,15||Strat bridge single-coil|Hiwatt / Fender||0|0
+Wish You Were Here (solo)|Pink Floyd|1970s|rock|PL 50,50,60,60;rv 0,37,15||Strat bridge single-coil|Hiwatt / Fender||0|0
+Hey There Delilah|Plain White Ts|2000s|pop|AC 0,50,60,60;rv 0,32,10|acoustic guitar|acoustic|acoustic / clean||0|0
+Handmade Cities|Plini|2010s|rock|RC 60,50,60,60;pe 360,24,20;rv 0,37,15||bridge humbucker|modern profiler|delay, reverb|0|0
+Every Rose Has Its Thorn|Poison|1980s|rock|AC 0,50,60,60;rv 0,37,15|acoustic + Fender|neck|Fender (clean) / acoustic||0|0
+Trenches|Pop Evil|2010s|rock|RC 80,60,50,70;rv 0,27,5||bridge humbucker|high-gain amp||0|0
+Lets Go Crazy (solo)|Prince|1980s|funk|J8 70,50,60,70;rv 0,32,10|Hohner Tele-style (Prince)|bridge pickup|||0|0
+When Doves Cry|Prince|1980s|funk|PL 50,50,60,70;rv 0,32,10|Hohner Tele-style (Prince)|bridge pickup|||0|0
+Cum on Feel the Noize|Quiet Riot|1980s|metal|PL 60,50,60,70;rv 0,32,10|humbucker-loaded|bridge humbucker|Marshall||0|0
+Scarified (solo)|Racer X|1980s|metal|RC 80,50,60,70;pe 360,24,20;rv 0,32,10||bridge humbucker|Marshall (high-gain)|light delay|0|0
+Technical Difficulties (solo)|Racer X|1980s|rock|RC 80,50,60,70;rv 0,32,10|Ibanez|neck/bridge|high-gain amp||0|0
+Round and Round|Ratt|1980s|metal|PL 60,50,60,70;rv 0,32,10|superstrat (Warren DeMartini)|bridge humbucker|Marshall||0|0
+By the Way|Red Hot Chili Peppers|2000s|funk|PL 60,50,60,60;rv 0,32,10|Fender Stratocaster|bridge single-coil|Marshall||0|0
+Scar Tissue (solo)|Red Hot Chili Peppers|1990s|funk|PL 40,50,60,60;rv 0,37,15|Fender Stratocaster|neck single-coil|Marshall / Fender||0|0
+Snow (Hey Oh)|Red Hot Chili Peppers|2000s|funk|PL 20,50,60,60;rv 0,37,15|Fender Stratocaster|neck single-coil|Fender / Marshall (clean)||0|0
+Sell Out|Reel Big Fish|1990s|punk|PL 60,50,60,70;rv 0,27,5|Fender|bridge|Marshall||0|0
+Super Freak|Rick James|1980s|funk|TW 20,50,70,60;rv 0,32,10|Fender Stratocaster|single-coil|Fender (clean)||0|0
+Vapour Trail|Ride|1990s|ambient|PL 50,50,60,70;rv 2,52,30|Fender|bridge pickup|Fender / Marshall||0|0
+Savior|Rise Against|2000s|punk|MK 70,50,60,70;rv 0,27,5|Gibson / Fender|bridge humbucker|Marshall / Mesa||0|0
+La Bamba|Ritchie Valens|1950s|rock|TW 20,50,60,70;rv 0,32,10|Fender / acoustic|bridge pickup|Fender||0|0
+Electric Man|Rival Sons|2010s|rock|PL 50,50,60,60;rv 0,32,10|Gibson Les Paul|bridge humbucker|Marshall (cranked)||0|0
+214|Rivermaya|2000s|rock|PL 50,50,60,60;rv 0,32,10|Fender / Gibson|bridge pickup|Marshall / Fender||0|0
+Awit Ng Kabataan|Rivermaya|2000s|rock|PL 60,50,60,60;rv 0,32,10|Fender / Gibson|bridge pickup|Marshall / Fender||0|0
+Kisapmata|Rivermaya|2000s|rock|PL 60,50,60,60;rv 0,32,10|Fender / Gibson|bridge pickup|Marshall / Fender||0|0
+Heathen Days|Rob Zombie|2020s|metal|RC 80,60,50,70;rv 0,32,10||bridge humbucker|high-gain profiler||0|0
+Cross Road Blues|Robert Johnson|1930s|blues|AC 0,50,60,60;rv 0,27,5|acoustic / resonator|—|acoustic / resonator||0|0
+Sweet Home Chicago|Robert Johnson|1930s|blues|BM 40,50,70,60;rv 0,37,15|hollow / Telecaster|neck pickup|Fender tweed (edge of breakup)||0|0
+Diablo Rojo|Rodrigo y Gabriela|2000s|rock|AC 0,50,60,70;rv 0,32,10||acoustic|acoustic / clean||0|0
+Tamacun|Rodrigo y Gabriela|2000s|rock|AC 0,50,60,70;rv 0,32,10||acoustic|acoustic / clean||0|0
+Figure It Out|Royal Blood|2010s|rock|MK 70,70,50,60;rv 0,27,5|bass + octave/fuzz (Mike Kerr)|bridge humbucker|Marshall / Mesa||0|0
+Little Monster|Royal Blood|2010s|rock|MK 70,70,50,60;rv 0,27,5|bass + octave/fuzz (Mike Kerr)|bridge humbucker|Marshall / Mesa||0|0
+Freewill (solo)|Rush|1980s|rock|PL 60,50,60,70;rv 0,32,10|Gibson / Fender (Alex Lifeson)|bridge humbucker|Marshall / Hughes & Kettner||0|0
+La Villa Strangiato (solo)|Rush|1970s|rock|PL 50,50,60,60;ch 24,30,30;pe 360,24,20;rv 0,37,15|Gibson ES-355 (Alex Lifeson)|bridge humbucker|Hiwatt / Marshall|chorus, delay|0|0
+Limelight (solo)|Rush|1980s|rock|PL 60,50,60,60;rv 0,42,20|Gibson / Fender|bridge humbucker|Marshall / Hughes & Kettner||0|0
+Harper Lewis|Russian Circles|2000s|metal|RC 70,60,60,60;rv 0,42,20|Gibson Les Paul|bridge humbucker|high-gain / Orange||0|0
+Primo Victoria|Sabaton|2000s|metal|RC 80,60,60,70;rv 0,27,5|ESP|bridge humbucker|high-gain amp||0|0
+Europa (solo)|Santana|1970s|rock|MK 70,50,70,60;rv 0,42,20|Gibson / PRS|neck humbucker|Mesa/Boogie Mark||0|0
+Oye Como Va|Santana|1970s|rock|MK 50,50,70,60;rv 0,37,15|Gibson SG / PRS|neck humbucker|Mesa/Boogie||0|0
+Samba Pa Ti|Santana|1970s|rock|MK 50,50,70,60;rv 0,37,15|Gibson / PRS|neck humbucker|Mesa/Boogie||0|0
+Smooth|Santana|1990s|rock|MK 50,50,70,60;rv 0,37,15|PRS Santana|neck humbucker|Mesa/Boogie||0|0
+Wheels of Steel|Saxon|1980s|metal|PL 70,50,60,70;rv 0,27,5|Gibson Les Paul|bridge humbucker|Marshall||0|0
+Rock You Like a Hurricane (solo)|Scorpions|1980s|rock|PL 70,50,60,70;rv 0,32,10|Gibson Explorer / Dommenget|bridge humbucker|Marshall||0|0
+Fake It|Seether|2000s|rock|RC 80,60,50,70;rv 0,27,5||bridge humbucker|high-gain amp||0|0
+Remedy|Seether|2000s|rock|RC 80,60,50,70;rv 0,27,5||bridge humbucker|high-gain amp||0|0
+Dan|Sheila on 7|2000s|pop|PL 50,50,60,60;rv 0,32,10|Fender / Gibson|bridge pickup|Marshall / Fender||0|0
+Melompat Lebih Tinggi|Sheila on 7|2000s|pop|PL 50,50,60,60;rv 0,32,10|Fender / Gibson|bridge pickup|Marshall / Fender||0|0
+Sephia|Sheila on 7|2000s|pop|PL 50,50,60,60;rv 0,32,10|Fender / Gibson|bridge pickup|Marshall / Fender||0|0
+Second Chance|Shinedown|2000s|rock|PL 50,50,60,60;rv 0,37,15|Gibson Les Paul|bridge humbucker|Marshall||0|0
+Sound of Madness|Shinedown|2000s|rock|RC 80,60,50,70;rv 0,27,5||bridge humbucker|high-gain amp||0|0
+Svefn-g-englar|Sigur Ros|1990s|rock|TW 20,50,60,50;rv 2,57,35|Fender Jazzmaster (bowed)|neck pickup|clean||0|0
+Pasensya Ka Na|Silent Sanctuary|2000s|rock|PL 50,50,60,60;rv 0,37,15|Fender / Gibson|bridge pickup|Marshall / Fender||0|0
+My Heroine|Silverstein|2000s|metal|RC 80,50,60,70;rv 0,27,5||bridge humbucker|high-gain amp||0|0
+The Sound of Silence|Simon and Garfunkel|1960s|acoustic|AC 0,50,60,60;rv 0,32,10|acoustic guitar|acoustic|acoustic / clean||0|0
+18 and Life|Skid Row|1980s|rock|RC 60,50,60,60;rv 0,37,15|Gibson Les Paul|bridge humbucker|Marshall (high-gain)||0|0
+Youth Gone Wild|Skid Row|1980s|metal|RC 80,50,60,70;rv 0,27,5|Gibson / Jackson|bridge humbucker|Marshall (high-gain)||0|0
+Monster|Skillet|2000s|rock|RC 80,60,50,70;rv 0,27,5||bridge humbucker|high-gain amp||0|0
+Terlalu Manis|Slank|1990s|rock|PL 50,50,70,60;rv 0,32,10|Fender / Gibson|bridge pickup|Marshall / Fender||0|0
+Angel of Death (solo)|Slayer|1980s|metal|J8 90,60,40,80;rv 0,27,5||bridge humbucker|Marshall JCM800||0|0
+Caramel|Sleep Token|2020s|metal|RC 80,60,50,70;rv 0,32,10||bridge humbucker|high-gain profiler||0|0
+Emergence|Sleep Token|2020s|metal|RC 80,60,50,70;rv 0,32,10||bridge humbucker|high-gain profiler||0|0
+Unsainted|Slipknot|2010s|metal|RC 90,60,50,70;rv 0,27,5||bridge humbucker|high-gain / Mesa||0|0
+Alison|Slowdive|1990s|ambient|VD 50,50,50,60;rv 2,57,35|Fender Jazzmaster|neck pickup|Fender / Vox||0|0
+Fullmoon|Sonata Arctica|2000s|metal|RC 70,50,60,70;rv 0,27,5|ESP|bridge humbucker|high-gain amp||0|0
+Rusty Cage|Soundgarden|1990s|rock|MK 70,60,60,60;rv 0,32,10|various (drop/alt tuning)|bridge humbucker|Mesa/Boogie / Marshall||0|0
+Perfect Soul|Spiritbox|2020s|metal|RC 90,60,40,70;rv 0,27,5||bridge humbucker|high-gain profiler||0|0
+Soft Spine|Spiritbox|2020s|metal|RC 90,60,40,70;rv 0,27,5||bridge humbucker|high-gain profiler||0|0
+Jeepney|Sponge Cola|2000s|rock|PL 60,50,60,60;rv 0,32,10|Fender / Gibson|bridge pickup|Marshall / Fender||0|0
+Kid Charlemagne (solo)|Steely Dan|1970s|jazz|MK 50,50,70,60;rv 0,32,10||bridge humbucker|Fender / Dumble-style||0|0
+Copperhead Road|Steve Earle|1980s|country|PL 50,60,60,60;rv 0,32,10|electric + mandolin|bridge pickup|Marshall / Fender||0|0
+For the Love of God (solo)|Steve Vai|1990s|rock|PL 70,50,60,60;pe 360,24,20;rv 0,42,20||bridge humbucker (Ibanez JEM)|Carvin Legacy / Marshall|long delay, reverb|0|0
+Cold Shot|Stevie Ray Vaughan|1980s|blues|TW 50,50,70,60;rv 0,32,10|Fender Stratocaster|middle/neck single-coil|Fender||0|0
+Couldnt Stand the Weather|Stevie Ray Vaughan|1980s|blues|PL 60,60,70,60;rv 0,32,10|Fender Stratocaster|bridge single-coil|Fender / Marshall||0|0
+Pride and Joy (solo)|Stevie Ray Vaughan|1980s|blues|TW 50,60,70,60;rv 0,37,15|Fender Stratocaster|Strat single-coil|Fender Vibroverb / Marshall||0|0
+I Wish|Stevie Wonder|1970s|funk|TW 20,60,60,60;rv 0,27,5|clean funk guitar|bridge pickup|clean amp||0|0
+Sir Duke|Stevie Wonder|1970s|funk|TW 20,50,60,70;rv 0,27,5|clean funk guitar|bridge pickup|clean amp||0|0
+Rock This Town|Stray Cats|1980s|rock|BM 40,50,60,70;rv 0,42,20|Gretsch 6120|bridge|Fender / tweed||0|0
+Guiles Theme|Street Fighter II|1990s|rock|RC 60,50,60,70;rv 0,32,10|humbucker-loaded|bridge humbucker|high-gain profiler||0|0
+Fat Lip|Sum 41|2000s|punk|MK 70,50,50,70;rv 0,32,10|superstrat|bridge humbucker|Marshall / Mesa||0|0
+Kuat Kita Bersinar|Superman Is Dead|2000s|punk|PL 60,50,50,70;rv 0,32,10|Fender / Gibson|bridge pickup|Marshall / Fender||0|0
+Stormy Monday|T-Bone Walker|1940s|blues|TW 30,60,60,50;rv 0,32,10|hollowbody / archtop|neck|tube amp (edge)||0|0
+MakeDamnSure|Taking Back Sunday|2000s|rock|MK 70,50,60,70;rv 0,27,5|Gibson / Fender|bridge|Marshall / Mesa||0|0
+Elephant|Tame Impala|2010s|rock|J8 70,60,50,60;rv 0,37,15|Fender|bridge pickup|fuzz-driven amp||0|0
+Love Story|Taylor Swift|2000s|country|AC 0,50,60,60;rv 0,32,10|acoustic guitar|acoustic|acoustic / clean||0|0
+Paramparça|Teoman|1990s|rock|PL 60,50,60,60;rv 0,37,15|Fender / Gibson|bridge pickup|Marshall / Fender||0|0
+Concealing Fate Part 1|TesseracT|2010s|metal|RC 80,60,50,70;rv 0,32,10||bridge humbucker|high-gain profiler||0|0
+Chocolate|The 1975|2010s|pop|TW 20,50,60,70;ch 24,30,30;pe 360,24,20;rv 0,37,15|Fender|neck pickup|clean amp|chorus, delay|0|0
+Stormy Monday (solo)|The Allman Brothers Band|1970s|blues|PL 40,50,70,50;rv 0,37,15|Gibson Les Paul|neck humbucker|Marshall / Fender||0|0
+Whipping Post (solo)|The Allman Brothers Band|1970s|rock|PL 50,50,70,60;rv 0,32,10|Gibson Les Paul / SG|neck/bridge humbucker|Marshall / Fender||0|0
+Something|The Beatles|1960s|rock|TW 20,50,60,60;rv 0,37,15|Gibson Les Paul|neck|Fender / Leslie (clean)||0|0
+Just What I Needed|The Cars|1970s|rock|VD 40,50,60,70;rv 0,32,10|Fender / Gibson|bridge|Marshall / Vox||0|0
+Lovesong|The Cure|1980s|rock|MK 30,50,60,70;rv 0,37,15|Fender (chorused clean)|neck pickup|Marshall / Mesa||0|0
+I Believe in a Thing Called Love|The Darkness|2000s|rock|PL 60,50,60,70;rv 0,32,10|Gibson Les Paul|bridge humbucker|Marshall||0|0
+Somebody Told Me|The Killers|2000s|pop|VD 60,50,60,70;rv 0,32,10|Fender|bridge pickup|Fender / Vox||0|0
+When You Were Young|The Killers|2000s|pop|PL 60,50,60,60;pe 360,24,20;rv 0,37,15|Fender|bridge pickup|Fender / Marshall|delay|0|0
+All Day and All of the Night|The Kinks|1960s|rock|PL 60,50,70,60;rv 0,27,5|Harmony / Fender (Dave Davies)|bridge pickup|small cranked amp (slashed cone)||0|0
+Ho Hey|The Lumineers|2010s|acoustic|AC 0,50,60,60;rv 0,32,10|acoustic guitar|acoustic|acoustic / clean||0|0
+Cissy Strut|The Meters|1960s|funk|TW 20,50,70,60;rv 0,32,10|Fender Telecaster|bridge|Fender (clean)||0|0
+Come Out and Play|The Offspring|1990s|punk|MK 60,50,60,70;rv 0,32,10|Ibanez / superstrat|bridge humbucker|Marshall / Mesa|Middle-Eastern lead motif|0|0
+Self Esteem|The Offspring|1990s|punk|MK 60,50,60,70;rv 0,32,10|Ibanez / superstrat|bridge humbucker|Marshall / Mesa||0|0
+Green Grass and High Tides (solo)|The Outlaws|1970s|rock|PL 50,50,70,60;rv 0,32,10|Gibson Les Paul|bridge humbucker|Marshall / Fender||0|0
+Roxanne|The Police|1970s|reggae|PL 30,50,50,70;ch 24,30,30;rv 0,37,15|Fender Telecaster|bridge pickup|Fender / Marshall (clean)|chorus, reverb|0|0
+So Lonely|The Police|1970s|reggae|PL 40,50,50,70;ch 24,30,30;rv 0,32,10|Fender Telecaster|bridge pickup|Fender / Marshall|chorus|0|0
+Brass in Pocket|The Pretenders|1970s|rock|VD 20,50,60,60;rv 0,37,15|Fender Telecaster|neck|Fender / Vox||0|0
+Dear God|The Pretty Reckless|2020s|rock|RC 70,50,60,60;rv 0,32,10|Gibson Les Paul|bridge humbucker|Marshall / high-gain||0|0
+Heaven Knows|The Pretty Reckless|2010s|rock|RC 70,50,60,70;rv 0,32,10|Gibson Les Paul|bridge humbucker|Marshall / high-gain||0|0
+1979|The Smashing Pumpkins|1990s|rock|TW 40,50,60,60;jf 14,40,50,28;pe 360,24,20;rv 0,37,15|Fender|neck pickup|clean amp + effects|chorus, delay, flanger|0|0
+Bullet with Butterfly Wings|The Smashing Pumpkins|1990s|rock|MK 80,60,50,60;rv 0,32,10||bridge pickup|Marshall / Mesa||0|0
+Cherub Rock|The Smashing Pumpkins|1990s|rock|MK 80,60,50,60;rv 0,32,10|Fender Stratocaster|bridge single-coil|Marshall / Mesa||0|0
+Last Nite|The Strokes|2000s|rock|VD 50,50,60,70;rv 0,32,10|Fender Stratocaster|bridge single-coil|Fender / Vox||0|0
+Someday|The Strokes|2000s|rock|VD 40,50,60,70;rv 0,32,10|Fender Stratocaster|bridge single-coil|Fender / Vox||0|0
+Could Have Been Me|The Struts|2010s|rock|PL 60,50,60,70;rv 0,32,10|Gibson Les Paul|bridge humbucker|Marshall||0|0
+My Girl|The Temptations|1960s|funk|TW 20,50,60,60;rv 0,32,10|Fender|neck pickup|Fender (clean)||0|0
+The Taste of Ink|The Used|2000s|metal|RC 80,50,60,70;rv 0,27,5||bridge humbucker|high-gain amp||0|0
+Icky Thump|The White Stripes|2000s|rock|MK 60,60,60,60;rv 0,32,10|various (Jack White)|bridge humbucker|Marshall / Mesa||0|0
+Baba O Riley|The Who|1970s|rock|PL 60,50,60,60;rv 0,32,10|Gibson SG / Les Paul|bridge humbucker|Hiwatt (cranked)||0|0
+Wont Get Fooled Again|The Who|1970s|rock|PL 60,50,60,60;rv 0,32,10|Gibson Les Paul|bridge humbucker|Hiwatt (cranked)||0|0
+The Mighty Rio Grande|This Will Destroy You|2000s|rock|PL 40,50,60,60;rv 2,52,30|Fender|neck pickup|clean-to-driven||0|0
+The Artist in the Ambulance|Thrice|2000s|metal|RC 80,50,60,70;rv 0,27,5||bridge humbucker|high-gain amp||0|0
+Unravel|TK from Ling tosite sigure|2010s|rock|RC 60,50,60,70;pe 360,24,20;rv 0,37,15|Fender / superstrat|bridge humbucker|high-gain profiler|delay, reverb|0|0
+Goodbye|Toe|2000s|rock|TW 20,50,60,70;rv 0,42,20|Fender|neck pickup|clean||0|0
+Free Fallin|Tom Petty|1980s|rock|AC 0,50,60,70;rv 0,32,10||acoustic|acoustic / clean||0|0
+Runnin Down a Dream|Tom Petty|1980s|rock|VD 60,50,60,70;rv 0,32,10|Fender / Rickenbacker|bridge|Marshall / Vox||0|0
+Angelina|Tommy Emmanuel|2000s|rock|AC 0,50,60,70;rv 0,32,10||acoustic|acoustic / clean||0|0
+Sober|Tool|1990s|metal|RC 60,60,60,60;rv 0,32,10||bridge humbucker|Diezel / Mesa||0|0
+Africa (solo)|Toto|1980s|pop|RC 50,50,60,60;rv 0,37,15|custom (Steve Lukather)|bridge humbucker|Marshall / Bogner-style||0|0
+Hold the Line (solo)|Toto|1970s|pop|PL 60,50,60,70;rv 0,32,10|custom (Steve Lukather)|bridge humbucker|Marshall||0|0
+Rosanna (solo)|Toto|1980s|pop|RC 50,50,60,60;rv 0,37,15|custom (Steve Lukather)|bridge humbucker|Marshall / Bogner-style||0|0
+Were Not Gonna Take It|Twisted Sister|1980s|metal|PL 70,50,60,70;rv 0,27,5|Gibson SG|bridge humbucker|Marshall||0|0
+Red Red Wine|UB40|1980s|reggae|TW 20,50,60,70;rv 0,32,10|Fender|bridge single-coil|Fender (clean)||0|0
+Writing on the Walls|Underoath|2000s|metal|RC 80,60,50,70;rv 0,27,5||bridge humbucker|high-gain amp||0|0
+Megalovania|Undertale (Toby Fox)|2010s|metal|RC 80,60,60,70;rv 0,32,10||bridge humbucker|high-gain profiler||0|0
+Demi Waktu|Ungu|2000s|pop|PL 50,50,60,60;rv 0,32,10|Fender / Gibson|bridge pickup|Marshall / Fender||0|0
+Jump (solo)|Van Halen|1980s|rock|PL 60,50,60,60;rv 0,32,10|Frankenstrat|bridge humbucker|cranked "brown sound"||0|0
+Runnin with the Devil|Van Halen|1970s|rock|PL 60,50,60,60;rv 0,32,10|Frankenstrat|bridge humbucker|cranked "brown sound"||0|0
+Riptide|Vance Joy|2010s|acoustic|AC 0,50,60,70;rv 0,32,10|acoustic / ukulele|acoustic|acoustic / clean||0|0
+Still Counting|Volbeat|2000s|metal|PL 70,50,60,70;rv 0,32,10|Gibson Les Paul|bridge humbucker|Marshall||0|0
+Stitch|Wage War|2010s|metal|RC 90,60,50,70;rv 0,27,5||bridge humbucker|high-gain amp||0|0
+Four on Six (solo)|Wes Montgomery|1960s|jazz|TW 20,60,60,40;rv 0,32,10|Gibson L-5 CES|neck humbucker|Fender (clean)||0|0
+West Coast Blues (solo)|Wes Montgomery|1960s|jazz|TW 20,60,60,40;rv 0,32,10|Gibson L-5 CES|neck humbucker|Fender (clean)||0|0
+This Is Exile|Whitechapel|2000s|metal|RC 90,60,50,70;rv 0,27,5||bridge humbucker|high-gain amp||0|0
+Here I Go Again|Whitesnake|1980s|rock|RC 60,50,60,70;rv 0,37,15|Fender / Jackson|bridge humbucker|Marshall (high-gain)||0|0
+Play That Funky Music|Wild Cherry|1970s|funk|TW 30,50,60,70;rv 0,27,5|funk guitar|bridge pickup|clean-to-edge amp||0|0
+On the Road Again|Willie Nelson|1980s|country|TW 20,50,70,60;rv 0,32,10|Martin nylon ("Trigger")|neck pickup|Baldwin / clean||0|0
+Ice Queen|Within Temptation|2000s|metal|RC 70,60,50,60;rv 0,32,10||bridge humbucker|high-gain amp||0|0
+Joker and the Thief|Wolfmother|2000s|rock|MK 70,60,60,60;rv 0,32,10|Gibson / Fender|bridge humbucker|Marshall / Mesa||0|0
+Woman|Wolfmother|2000s|rock|MK 70,60,60,70;rv 0,32,10|Gibson / Fender|bridge humbucker|Marshall / Mesa||0|0
+Yağmur|Yavuz Çetin|1990s|blues|MK 40,50,60,60;rv 0,37,15|Fender Stratocaster|bridge|Fender / Dumble-vari||0|0
+Ocean Avenue|Yellowcard|2000s|punk|MK 70,50,50,70;rv 0,27,5|Fender / Gibson|bridge|Mesa / Marshall||0|0
+Owner of a Lonely Heart|Yes|1980s|rock|PL 60,50,60,70;rv 0,32,10|Fender / custom (Trevor Rabin)|bridge pickup|Marshall||0|0
+Black Star (solo)|Yngwie Malmsteen|1980s|metal|MK 70,40,70,70;rv 0,37,15||neck single-coil (scalloped Strat)|Marshall Mark II / 1959|light reverb|0|0
+Chicken Fried|Zac Brown Band|2000s|country|TW 20,50,60,70;rv 0,32,10|acoustic + Telecaster|bridge pickup|Fender||0|0
+La Grange (solo)|ZZ Top|1970s|blues|BM 60,50,60,70;rv 0,32,10|Gibson Les Paul (Pearly Gates)|bridge humbucker|Marshall / tweed Fender||0|0
+Sharp Dressed Man (solo)|ZZ Top|1980s|blues|PL 60,50,60,70;rv 0,32,10|Gibson Les Paul (Pearly Gates)|bridge humbucker|Marshall||0|0
+Can Kırıkları|Şebnem Ferah|1990s|rock|PL 70,60,60,70;rv 0,32,10|Fender / Gibson|bridge pickup|Marshall / Fender||0|0
+Sil Baştan|Şebnem Ferah|2000s|rock|PL 70,60,60,70;rv 0,32,10|Gibson / superstrat|bridge humbucker|Marshall||0|0
+Yağmurlar|Şebnem Ferah|2000s|rock|PL 60,50,60,60;rv 0,37,15|Gibson|bridge|Marshall||0|0`).map(r=>({name:r[0],artist:r[1],year:r[2],g:r[3],tone:r[4],og:r[5],op:r[6],guitar:[r[5],r[6]].filter(Boolean).join(", "),conf:+r[9],srcs:+r[10],rough:r[10]==="0",song:true,open:true,
+  why:(r[7]?(r[10]==="0"?"Suggested amp: ":"On the record: ")+r[7]+". ":"")+(r[8]?"Effects: "+r[8]+". ":"")+"The sound here is converted to the closest gear in the BandBox."}));
 const STYLES={fender:["Fender and spring","waves"],blues:["Blues","flame"],rock:["Rock","guitar"],metal:["Metal","zap"],pop:["Pop","sparkles"],funk:["Funk","disc"],country:["Country","star"],punk:["Punk","radio"],reggae:["Reggae","sun"],jazz:["Jazz","moon"],acoustic:["Acoustic","music"],bass:["Bass","audio-lines"],ambient:["Ambient","waves"]};
 /* why each piece sits where it does. The order is fixed in the amp. */
 const ORDER=["Gate comes first. It listens to the guitar and closes when you stop, before anything can make the noise louder.",
@@ -3014,7 +3445,7 @@ const valText=(m,v)=>m.params.filter(d=>v[d.id]!==undefined).map(d=>d.name+" "+(
 function openRig(r){
   $("rgt").textContent=r.name;$("rga").textContent=r.song?r.artist+(r.year?", "+r.year:""):r.preset?r.artist:(STYLES[r.g]||[""])[0];
   $("rgw").textContent=r.why;$("rgg").textContent=r.guitar||"Any guitar";{$("rgh").hidden=!r.heard;$("rgmatch").hidden=r.via==="page";$("rgmatch").disabled=!(ready&&now===r);H.open=r;const o=$("rgd").nextElementSibling;if(o.classList.contains("hrows"))o.remove();const gr=r.heard?r:r.song&&r.g!=="bass"?gearRows({artist:r.artist},r.est?null:r,null):null;if(gr&&gr.rows.length)$("rgd").after(hearRows(gr))}
-  $("rge").textContent=r.open?"From the Guitar Tone Dataset by GuitarToneAdapt (CC BY 4.0), converted to this amp. "+r.srcs+(r.srcs===1?" source":" sources")+", rated "+r.conf+"% well documented.":r.via==="page"?"The numbers are from the page you used. Turn the knobs until your ears agree.":r.heard?"Made by listening. Turn the knobs until your ears agree."+(now===r?"":" To match your guitar, use the sound first."):r.preset?"Amp preset with the effects that belong to it.":r.est?"This is an estimate, not research on this song.":r.song?"The gear is from what is publicly known. The knob values are our own starting points for this amp, not measured from the record.":"Our own starting point for this type of sound.";
+  $("rge").textContent=r.rough?"Estimate. From the Guitar Tone Dataset by GuitarToneAdapt (CC BY 4.0), converted to this amp. It names no sources for this song.":r.open?"From the Guitar Tone Dataset by GuitarToneAdapt (CC BY 4.0), converted to this amp. "+r.srcs+(r.srcs===1?" source":" sources")+", rated "+r.conf+"% well documented.":r.via==="page"?"The numbers are from the page you used. Turn the knobs until your ears agree.":r.heard?"Made by listening. Turn the knobs until your ears agree."+(now===r?"":" To match your guitar, use the sound first."):r.preset?"Amp preset with the effects that belong to it.":r.est?"This is an estimate, not research on this song.":r.song?"The gear is from what is publicly known. The knob values are our own starting points for this amp, not measured from the record.":"Our own starting point for this type of sound.";
   const t=r.chain?quietFit(structuredClone(r.chain)):fitTone(r),c=$("rgc"),d=$("rgd");c.textContent="";
   {const i=instNow(),raw=r.chain||parseTone(r.tone),df=[];if(i){if(t[3]&&raw[3])["Drive","Bass","Mid","Treble"].forEach((q,x)=>{const d=t[3].v[x]-raw[3].v[x];if(d)df.push(q+" "+(d>0?"+":"\u2212")+Math.abs(d))});if(t[0]&&t[0].on&&t[0]!==raw[0]&&(!raw[0]||raw[0].v[0]!==t[0].v[0]))df.push("quiet gate "+t[0].v[0])}$("rgfit").textContent=df.length?"Adjusted for your "+i.n+": "+df.join(", "):""}
   c.append(instNow()?(()=>{const e=el("div","end");e.append(symb(instNow()),el("small","",instNow().n));return e})():node("guitar","Your guitar"));let n=0;
@@ -3039,13 +3470,13 @@ function near(a,b){ // same word with one or two slips
 function search(q){
   const w=plain(q).split(" ").filter(Boolean);if(!w.length)return[];
   const hit=idx.filter(([,t])=>w.every(x=>t.split(" ").some(y=>y.startsWith(x)))||t.includes(plain(q))||w.length===1&&w[0].length>3&&t.replace(/ /g,"").includes(w[0]));
-  return(hit.length?hit:idx.filter(([,t])=>w.every(x=>t.split(" ").some(y=>y.startsWith(x)||near(x,y))))).map(x=>x[0]);
+  return(hit.length?hit:idx.filter(([,t])=>w.every(x=>t.split(" ").some(y=>y.startsWith(x)||near(x,y))))).map(x=>x[0]).sort((a,b)=>!!a.rough-!!b.rough);
 }
 let seg="S",style="",allInst=false;
 function card(r){
   const b=el("button","sc"),t=parseTone(r.tone),x=el("span","tx"),p=el("span","pics");x.append(el("b","",r.name),el("small","",r.song?r.artist+(r.year?", "+r.year:""):real(MODEL[t[3].key])));
   const s=t[4]&&t[4].on&&!r.song?[3,4]:[3];s.forEach(n=>{const q=el("span","pic");q.innerHTML=art(MODEL[t[n].key],true,true);p.append(q)});
-  b.append(setIcon(el("span","ico"),r.heard?"ear":(STYLES[r.g]||["","music"])[1]),x,p);b.onclick=()=>openRig(r);const I=instNow();if(I&&named(r,I))b.classList.add("mine");return b;
+  if(r.rough)x.lastChild.append(el("i","est","Estimate"));b.append(setIcon(el("span","ico"),r.heard?"ear":(STYLES[r.g]||["","music"])[1]),x,p);b.onclick=()=>openRig(r);const I=instNow();if(I&&named(r,I))b.classList.add("mine");return b;
 }
 function showLib(){
   const q=$("q").value,l=$("list"),I=instNow(),lim_=I&&!allInst,pool=(seg==="S"?[...heard,...SONGS]:RIGS).filter(r=>!lim_||r.heard||fits(r,I));if(lim_)pool.sort((a,b)=>!!b.heard-!!a.heard||named(b,I)-named(a,I)||0);
@@ -3061,7 +3492,7 @@ $("q").oninput=showLib;$("q").onkeydown=e=>{if(e.key==="Enter"){$("q").blur();if
 /* Songs outside the library: Apple's open music search gives artist, year and style. The sound is then an estimate. */
 const GUESS=[[/metal/i,"Classic metal"],[/hard rock/i,"80s Sunset Strip"],[/punk/i,"London Calling"],[/surf/i,"Surf splash"],[/blues/i,"Texas blues"],[/country|rockabilly/i,"Country with spring"],[/jazz/i,"Jazz club"],[/reggae|ska|dub/i,"Reggae skank"],[/funk|soul|r&b|disco|hip/i,"Funk machine"],[/folk|singer|acoustic|celtic|world|christ|holiday|children/i,"Celtic pub acoustic"],[/alternative|indie|brit/i,"Britpop wall"],[/ambient|new age/i,"Ambient clouds"],[/pop|dance|electronic/i,"Police-style clean"]];
 function estimate(x){
-  const y=+String(x.releaseDate||"").slice(0,4)||0,g=x.primaryGenreName||"",a=plain(x.artistName||""),same=a&&(SONGS.find(s=>s.g!=="bass"&&plain(s.artist)===a)||OPEN.filter(s=>plain(s.artist)===a).sort((p,q)=>q.conf-p.conf)[0]),tn=plain(songShort(x.trackName||"")),known=SONGS.find(s=>plain(songShort(s.name))===tn&&plain(s.artist)===a)||OPEN.filter(s=>plain(songShort(s.name))===tn&&plain(s.artist)===a).sort((p,q)=>/solo/.test(p.name)-/solo/.test(q.name))[0];
+  const y=+String(x.releaseDate||"").slice(0,4)||0,g=x.primaryGenreName||"",a=plain(x.artistName||""),same=a&&(SONGS.find(s=>s.g!=="bass"&&plain(s.artist)===a)||OPEN.filter(s=>!s.rough&&plain(s.artist)===a).sort((p,q)=>q.conf-p.conf)[0]),tn=plain(songShort(x.trackName||"")),known=SONGS.find(s=>plain(songShort(s.name))===tn&&plain(s.artist)===a)||OPEN.filter(s=>plain(songShort(s.name))===tn&&plain(s.artist)===a).sort((p,q)=>p.rough-q.rough||/solo/.test(p.name)-/solo/.test(q.name))[0];
   if(known)return known;
   const n=(GUESS.find(q=>q[0].test(g))||[0,y&&y<1970?"Deluxe style, edge of breakup":y>=1980&&y<1990?"80s Sunset Strip":y>=1990&&y<2000?"Grunge switch":"70s arena"])[1],r=same||[...RIGS,...SONGS].find(r=>r.name===n);
   return{name:x.trackName,artist:x.artistName,year:y||"",g:r.g,tone:r.tone,guitar:r.guitar,song:true,est:true,by:same?"artist":"style",why:same?"We have no notes on this song. This is the setup for "+same.name+" by the same artist. "+same.why:"We have no notes on this song or artist. The music search calls it "+(g||"rock")+(y?" from "+y:"")+", so this is our "+r.name+" setup. "+r.why};
@@ -3272,7 +3703,7 @@ function gearRows(x,lib,m){
   if(!g&&!p&&m){const d=m.d;[g,p]=ac?["Martin D-28","None, it is acoustic"]:d<38?["Fender Stratocaster","Single coils"]:d<60?["Fender Telecaster","Bridge single coil"]:["Gibson Les Paul","Bridge humbucker"];gs=ps="tip"}
   let tun=tunOf(t);
   if(!tun&&m){tun=m.tun||null;ts="rough";if(!tun){tun={code:0,name:"Standard, the most common"};ts="tip"}}
-  if(lib&&lib.open){if(gs==="known")gs="open";if(ps==="known")ps="open"}
+  if(lib&&lib.open){const o=lib.rough?"guess":"open";if(gs==="known")gs=o;if(ps==="known")ps=o}
   if(g)rows.push(["Guitar",g,gs]);if(p&&!/^None/.test(p))rows.push([g?"Pickup":"Guitar, pickup",p,ps]);if(tun)rows.push(["Tuning",tun.name,ts]);
   return{rows,tun:tun&&tun.code!==null?tun:null,text:real_?[g,p].filter(Boolean).join(", ").replace(", None, it is acoustic",", acoustic"):""}}
 /* the drawing we have that comes nearest */
@@ -3399,12 +3830,12 @@ function hearTone(p,h,x){
   else if(kd){part.push(kd);rows.push(["Echo",kd.split(" ")[1].split(",")[0]+" ms","known"])}
   const kr=known&&bt.find(s=>R.test(s)),rm=lim(8+Math.max(0,(h.tail||0)-.8)*13,8,!ac&&p.d>60?14:32);
   if(kr){part.push(kr);rows.push(["Reverb","Mix "+kr.split(",").pop(),"known"])}else{part.push("rv "+(rm>20?6:0)+","+lim(18+rm)+","+rm);rows.push(["Reverb","Mix "+rm,"rough"])}
-  if(known&&known.open)for(const q of rows)if(q[2]==="known")q[2]="open";
+  if(known&&known.open)for(const q of rows)if(q[2]==="known")q[2]=known.rough?"guess":"open";
   const g=ac?"acoustic":known?known.g:p.d>74?"metal":p.d>40?"rock":est?est.g:"fender";
   const src=x&&x.name?songShort(x.name):"",band=x?x.artistName||x.artist||"":"";
-  const why="The app heard a "+(ac?"":wordOf(p.d)==="edge"?"nearly clean, slightly rough ":wordOf(p.d)==="lead"?"strongly driven ":wordOf(p.d)==="heavy"?"heavily distorted ":wordOf(p.d)+" ")+(ac?"acoustic guitar":"guitar")+(echo?" with an echo of "+e.ms+" ms":"")+". "+(known&&!ac&&code!==(base&&base[1])?"That is not the sound in our notes on this song, so the amp is the closest match in the BandBox. Other parts of the song may differ. ":known?known.open?"The gear is from open data on this song. ":"The gear is from our notes on this song. ":by==="artist"&&rows.some(q=>q[0]==="Amp"&&q[2]==="artist")?"The amp is the one we use for this artist. ":"The amp is the closest match in the BandBox. ")+(known&&(ac||code===(base&&base[1]))?known.why:"");
+  const why="The app heard a "+(ac?"":wordOf(p.d)==="edge"?"nearly clean, slightly rough ":wordOf(p.d)==="lead"?"strongly driven ":wordOf(p.d)==="heavy"?"heavily distorted ":wordOf(p.d)+" ")+(ac?"acoustic guitar":"guitar")+(echo?" with an echo of "+e.ms+" ms":"")+". "+(known&&!ac&&code!==(base&&base[1])?"That is not the sound in our notes on this song, so the amp is the closest match in the BandBox. Other parts of the song may differ. ":known?known.open?known.rough?"The gear is an estimate from open data, without sources. ":"The gear is from open data on this song. ":"The gear is from our notes on this song. ":by==="artist"&&rows.some(q=>q[0]==="Amp"&&q[2]==="artist")?"The amp is the one we use for this artist. ":"The amp is the closest match in the BandBox. ")+(known&&(ac||code===(base&&base[1]))?known.why:"");
   return{name:hearTitle(p,x,echo),artist:src?src+(band?", "+band:""):"No song chosen",track:src,band,year:est&&est.year||"",g:STYLES[g]?g:"rock",tone:part.join(";"),guitar:gear.text||(known&&(kindOf(known)==="A")===ac?known.guitar:""),why,song:true,heard:true,rows,tun:gear.tun,m:{d:p.d,eq:p.eq,ac:p.ac,kind:H.kind},via:H.src}}
-const FROM={open:["Open data","library-big"],page:["From the page","clipboard-paste"],tip:["Suggestion","lightbulb"],you:["Your choice","check"],both:["Heard, notes","ear"],heard:["Heard","ear"],known:["Our notes","library-big"],artist:["Same artist","music"],style:["From the style","music"],match:["Best match","check"],rough:["Rough guess","ear"]};
+const FROM={guess:["Estimate","library-big"],open:["Open data","library-big"],page:["From the page","clipboard-paste"],tip:["Suggestion","lightbulb"],you:["Your choice","check"],both:["Heard, notes","ear"],heard:["Heard","ear"],known:["Our notes","library-big"],artist:["Same artist","music"],style:["From the style","music"],match:["Best match","check"],rough:["Rough guess","ear"]};
 
 /* kept on this device, and it goes along in "Continue on another device" */
 let heard=[];const goodHeard=r=>{try{if(!r||!r.name||typeof r.tone!=="string"||!parseTone(r.tone)[3])return null;const s=(v,n)=>String(v||"").slice(0,n),q=r.m||{},n3=a=>Array.isArray(a)&&a.length===3&&a.every(Number.isFinite)?a:[0,0,0];
