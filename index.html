@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>BandBox Remote v0.9.2</title>
+<title>BandBox Remote v0.9.3</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -678,7 +678,7 @@ h1,.wm{font:400 24px/1.05 Badge,Georgia,serif!important}.who .wm{font-size:30px!
 #t-sound[data-lv="2"] #chain#chain button:not(.on)::before{content:"";position:absolute;right:max(3px,calc(50% - 21px));top:2px;width:10px;height:10px;box-sizing:border-box;border-radius:50%;background:#3a3d41;border:2px solid #b9bdc2;z-index:2}
 
 /* listen to a song */
-#hearb{flex:none;display:flex;align-items:center;gap:10px;text-align:left;background:var(--deep);color:#fff;padding:9px 14px;min-height:56px;box-shadow:inset 0 0 0 2px var(--fill)}#hearb::before{width:28px;height:28px;margin:0}#hearb .tx{display:grid;gap:1px}#hearb b{font-size:16px}#hearb small{color:#fff!important;font-size:12.5px;opacity:.85;font-weight:500}
+#hrow{flex:none;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:2px 2px 10px;border-bottom:1px solid var(--line)}#hrow span{font-size:14px;font-weight:600;color:var(--dim)}#hearb{flex:none;background:var(--red);color:#fff!important;border-radius:22px;min-height:44px;padding:0 18px 0 14px;font-weight:700;box-shadow:0 2px 8px #0005}#hearb::before{width:22px;height:22px}
 #hear{width:min(560px,95vw)}#hear h2{display:flex;justify-content:space-between;align-items:center;gap:8px;position:sticky;top:-16px;background:var(--card);margin:-16px 0 0;padding:12px 0 8px;z-index:2}#hx{flex:none;width:44px;font-size:0;padding:0}#hx::before{margin:0;width:22px;height:22px}
 #hbody{display:grid;gap:10px}#hbody p{margin:0;line-height:1.4}#hbody>button,.hact button{min-height:50px}.hnote{font-size:13px;color:var(--dim)}.herr{background:#c9302518;border-left:4px solid #d4301f;padding:9px 11px;border-radius:6px;font-weight:600;font-size:14px}
 .hopt{display:grid;gap:8px}.hopt button{display:flex;gap:12px;align-items:center;text-align:left;padding:10px 12px;white-space:normal;min-height:84px}.hopt button:disabled{opacity:.5}.hpic{flex:none;width:104px}.hpic svg{display:block;width:100%}.hopt .tx,.hlist .tx{display:grid;gap:2px;min-width:0}.hopt b{font-size:16px}.hopt small{font-size:13px;font-weight:500;line-height:1.35}.hopt [data-h=cam],.hopt [data-h=amp]:first-child:not(:disabled){box-shadow:inset 0 0 0 2px var(--deep)}
@@ -693,7 +693,7 @@ h1,.wm{font:400 24px/1.05 Badge,Georgia,serif!important}.who .wm{font-size:30px!
 #hbody[data-s=tuned] .hrows>div{grid-template-columns:1fr auto}.hact{display:grid;grid-template-columns:1fr 1fr;gap:8px;position:sticky;bottom:-16px;background:var(--card);padding:8px 0 10px}.hact .go{grid-column:1/-1}.hact button:nth-child(2):nth-last-child(3){grid-column:1/-1}#hear .go{color:#fff!important}
 #rgh{display:grid;grid-template-columns:1fr auto;gap:8px;margin-top:8px}#rgh[hidden]{display:none}
 @media(max-height:760px){.hact{position:static}}
-@media(max-height:500px) and (orientation:landscape){#hearb{min-height:38px;padding:4px 12px}#hearb small{display:none}.hring{width:120px;height:120px}}
+@media(max-height:500px) and (orientation:landscape){#hrow{padding-bottom:4px}#hearb{min-height:38px}.hring{width:120px;height:120px}}
 #hbody[data-s=done] .hact{display:contents}#hbody[data-s=done] .hact .go{position:sticky;bottom:-4px;z-index:2;box-shadow:0 12px 0 8px var(--card)}
 .hrows button{margin:10px 0 2px;min-height:46px}.hchain .pic svg{display:block}.hrows .f-tip{background:#0000;box-shadow:inset 0 0 0 1.500px var(--dim)}
 #qrow{display:grid;grid-template-columns:1fr 1fr;gap:8px;flex:none}#qrow:not(:has(button:not([hidden]))){display:none}#qpage[hidden]{display:none}#qrow button{white-space:normal;font-size:14px;line-height:1.2;min-height:48px;padding:4px 10px}
@@ -701,6 +701,7 @@ h1,.wm{font:400 24px/1.05 Badge,Georgia,serif!important}.who .wm{font-size:30px!
 #pgbody input,#pgbody textarea{width:100%;box-sizing:border-box;border:2px solid var(--line);border-radius:10px;font:600 16px/1.3 inherit;font-family:inherit;background:var(--card);color:var(--ink);margin:0;padding:9px 10px}#pgbody input:focus,#pgbody textarea:focus{border-color:var(--fill)}.pgg{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}.pgn{display:grid;gap:3px;font-size:12.5px;font-weight:600;min-width:0}.pgn input{padding:9px 4px!important;text-align:center}#pgbody .go{color:#fff!important;min-height:50px}
 .pgl{display:flex;align-items:center;gap:8px;color:var(--ink);font-weight:600;padding:8px 0}
 .sc .est{font-style:normal;font-size:11.5px;font-weight:600;margin-left:7px;padding:1px 7px;border-radius:8px;box-shadow:inset 0 0 0 1.5px var(--dim)}.hrows .f-guess{background:#0000;box-shadow:inset 0 0 0 1.500px var(--dim)}
+.hinfo{display:flex;gap:9px;align-items:flex-start;background:var(--track);border-radius:12px;padding:10px 12px;font-size:13.5px;font-weight:500}.hinfo::before{flex:none;width:20px;height:20px;margin:0}
 </style>
 </head>
 <body><div id="app">
@@ -708,7 +709,7 @@ h1,.wm{font:400 24px/1.05 Badge,Georgia,serif!important}.who .wm{font-size:30px!
 <header>
  <div class="logo"><img class="ai" alt="BandBox Remote" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImEiIHgxPSIwIiB5MT0iMCIgeDI9IjAiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiM0YTQ1NDEiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMxNjE0MTIiLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0ibSIgZ3JhZGllbnRVbml0cz0idXNlclNwYWNlT25Vc2UiIHgxPSIwIiB5MT0iNjYiIHgyPSIwIiB5Mj0iMTkwIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNmZjlhM2MiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNlMjU2MWEiLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0icyIgeDE9IjAiIHkxPSIwIiB4Mj0iMCIgeTI9IjEiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iI2Y0ZjFlYyIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2E5YTQ5ZCIvPjwvbGluZWFyR3JhZGllbnQ+PHJhZGlhbEdyYWRpZW50IGlkPSJvIiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSIgY3g9IjI1MCIgY3k9IjM3MiIgcj0iMTc4Ij48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNmZjlhM2MiLz48c3RvcCBvZmZzZXQ9Ii40NSIgc3RvcC1jb2xvcj0iI2UyNTYxYSIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzRhMjQxMyIvPjwvcmFkaWFsR3JhZGllbnQ+PC9kZWZzPjxyZWN0IHdpZHRoPSI1MTIiIGhlaWdodD0iNTEyIiByeD0iMTEyIiBmaWxsPSJ1cmwoI2EpIi8+CjxnIGZpbGw9Im5vbmUiIHN0cm9rZT0idXJsKCNtKSIgc3Ryb2tlLXdpZHRoPSIzMyI+PHBhdGggZD0iTTIwMyAxNzhhNzUgNzUgMCAwIDEgMTA2IDAiLz48cGF0aCBkPSJNMTU1IDEzMGExNDMgMTQzIDAgMCAxIDIwMiAwIi8+PC9nPgo8cGF0aCBkPSJNOTYgMjAySDQxNkw0NTIgMjM4VjQwNEw0MTYgNDQwSDk2TDYwIDQwNFYyMzhaIiBmaWxsPSIjMGIwYTA5IiBzdHJva2U9InVybCgjcykiIHN0cm9rZS13aWR0aD0iMTciIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KPGcgZmlsbD0idXJsKCNzKSI+PGNpcmNsZSBjeD0iMTI2IiBjeT0iMjU4IiByPSIyMiIvPjxjaXJjbGUgY3g9IjE5NCIgY3k9IjI1OCIgcj0iMjIiLz48Y2lyY2xlIGN4PSIyNjIiIGN5PSIyNTgiIHI9IjIyIi8+PC9nPjxnIHN0cm9rZT0iIzBiMGEwOSIgc3Ryb2tlLXdpZHRoPSI5Ij48cGF0aCBkPSJNMTI2IDI1OGwtMTAtMTlNMTk0IDI1OHYtMjJNMjYyIDI1OGwxMS0xOCIvPjwvZz48Y2lyY2xlIGN4PSIzODQiIGN5PSIyNTgiIHI9IjE3IiBmaWxsPSIjMjVkMzY2Ii8+CjxwYXRoIGQ9Ik04OCAyOTZINDI0IiBzdHJva2U9InVybCgjcykiIHN0cm9rZS13aWR0aD0iOSIvPgo8ZyBzdHJva2U9InVybCgjbykiIHN0cm9rZS13aWR0aD0iMjEiPjxwYXRoIGQ9Ik0xMDYgMzE4djk4TTE0MiAzMTh2OThNMTc4IDMxOHY5OE0yMTQgMzE4djk4TTI1MCAzMTh2OThNMjg2IDMxOHY5OE0zMjIgMzE4djk4TTM1OCAzMTh2OThNMzk0IDMxOHY5OCIvPjwvZz48L3N2Zz4K"></div>
  <div><h1>BandBox Remote</h1><div id="status" role="status">Not connected</div></div>
- <div id="bat" role="img" hidden><i><u></u></i><b></b></div><div class="stamp">v0.9.2<br>2026-12-25 02:03</div><button id="cview" hidden><span id="cvt">Auto</span></button><button id="infob" aria-label="Info mode" aria-pressed="false">Info</button><button id="menu" aria-label="Settings">Settings</button>
+ <div id="bat" role="img" hidden><i><u></u></i><b></b></div><div class="stamp">v0.9.3<br>2026-12-25 11:25</div><button id="cview" hidden><span id="cvt">Auto</span></button><button id="infob" aria-label="Info mode" aria-pressed="false">Info</button><button id="menu" aria-label="Settings">Settings</button>
 </header>
 <button id="mon1" aria-live="polite" title="Tap to ping the amp" hidden><i id="led"></i><span id="mtext">Tap to ping the amp</span><b id="mms"></b></button>
 <div class="pre" id="pre" hidden><button id="inb" aria-label="Choose instrument"></button><button id="prev" aria-label="Previous preset">‹</button><select id="preset" aria-label="Preset"></select><button id="next" aria-label="Next preset">›</button><button id="save">Save</button></div>
@@ -738,8 +739,8 @@ h1,.wm{font:400 24px/1.05 Badge,Georgia,serif!important}.who .wm{font-size:30px!
   <div id="volrow"><button id="view">Sliders</button><div class="card" id="volno" hidden>No guitar detected<button id="volre">Check again</button></div></div>
  </section>
  <section id="t-sounds" hidden>
+  <div id="hrow"><span>New from a song</span><button id="hearb">Listen to a song</button></div>
   <div id="lbar"><button id="segS">Songs</button><button id="segR">Setups</button><label id="find"><input id="q" type="search" placeholder="Search song or artist" aria-label="Search song or artist" autocomplete="off" enterkeyhint="search"></label></div>
-  <button id="hearb"><span class="tx"><b>Listen to a song</b><small>The app hears the guitar and makes a preset</small></span></button>
   <div id="fitb" hidden></div>
   <div id="chips" role="group" aria-label="Style"></div>
   <p id="qnone" role="status" hidden></p>
@@ -845,6 +846,7 @@ h1,.wm{font:400 24px/1.05 Badge,Georgia,serif!important}.who .wm{font-size:30px!
 <p>The name shows the gear a sound resembles. Brand names belong to their owners, who have no part in this app.</p>
 <p>Based on the open source project BandBox Studio. Stem AI commands come from Bandbox Stagehand. Both use the MIT license. Title font: DM Serif Display (SIL Open Font License). Icons: Lucide (ISC License).</p>
 <p>Part of the song search is the <a href="https://guitartoneadapt.com/guitar-tone-dataset/" target="_blank" rel="noopener noreferrer">Guitar Tone Dataset</a> by GuitarToneAdapt, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>. Changes: entries without sources are marked Estimate, texts are shortened, and the settings are converted to the models in the BandBox. GuitarToneAdapt has not approved this app.</p>
+<h3>v0.9.3, 25 Dec 2026</h3><ul><li>Fixed: Listen to a song kept waiting although the microphone heard the music. It now also starts with quiet sound, and there is a Start now button</li><li>Song from another device and Song on another speaker are now one choice. The app finds out if it hears only the guitar or a whole band</li><li>Listen to a song has its own, smaller and clearer button at the top of Sounds</li></ul>
 <h3>v0.9.2, 25 Dec 2026</h3><ul><li>429 more songs in the search. Their settings have no sources, so they are marked Estimate and come last</li></ul>
 <h3>v0.9.1, 25 Dec 2026</h3><ul><li>669 more songs in the search, from the open Guitar Tone Dataset by GuitarToneAdapt. Each one shows how many sources it has</li><li>Settings from a web page: paste the text or type the knobs, and the app turns them into a sound for the BandBox</li><li>Electric by Madrugada is in the library</li></ul>
 <h3>v0.9.0, 25 Dec 2026</h3><ul><li>Listen to a song is automatic: the app hears if the guitar is electric or acoustic. You can still choose, and correct it afterwards</li><li>The result suggests the guitar, the model, the pickup and the tuning. Each line shows if it was heard, is from our notes on the song or the artist, or is a suggestion</li><li>One tap sets the tuner in the amp to the tuning of the song</li><li>Songs in the library show the same facts</li></ul>
@@ -1158,7 +1160,7 @@ function bar(name,o,on){
 }
 const pusher=fn=>{let n=null,b=false;return async v=>{n=v;if(b)return;b=true;while(n!==null&&link){const x=n;n=null;await guard(()=>fn(x))}n=null;b=false}};
 const ordered=()=>[...presets.filter(x=>x.id>=51),...presets.filter(x=>x.id<51)];
-function setDirty(d){dirty=d;if(!d)setBase();const own=info&&info.id>=51,b=$("save");b.disabled=!ready||!info||!d;b.textContent=!d?"Saved":own?"Save":"Save as";document.title=(d?"* ":"")+"BandBox Remote v0.9.2";if(!d)savedSlots=info?slotsOf(info):null;remember()}
+function setDirty(d){dirty=d;if(!d)setBase();const own=info&&info.id>=51,b=$("save");b.disabled=!ready||!info||!d;b.textContent=!d?"Saved":own?"Save":"Save as";document.title=(d?"* ":"")+"BandBox Remote v0.9.3";if(!d)savedSlots=info?slotsOf(info):null;remember()}
 let tab="sound",tabWas=tab;
 function showTab(){document.body.dataset.tab=tab;for(const b of $("nav").children){if(!b.dataset.t)continue;const on=b.dataset.t===tab;b.setAttribute("aria-selected",on);$("t-"+b.dataset.t).hidden=!on||!link||!info||homeHold}showInfo();if(tab==="sounds"&&!$("list").children.length&&!$("q").value)showLib();
   showChain();
@@ -3742,9 +3744,19 @@ function hearDSP(x,sr,iso){
   const top=pct(lev,.95),floor=pct(lev,.03);if(!(top>1e-3))return{err:"silent"};
   /* drums are short in time and wide in pitch, a guitar note is the other way round: keep what lasts */
   const W=8,buf=new Float32Array(2*W+1),med=()=>{for(let i=1;i<buf.length;i++){const v=buf[i];let j=i-1;while(j>=0&&buf[j]>v){buf[j+1]=buf[j];j--}buf[j+1]=v}return buf[W]};
-  const H=S;if(!iso){const O=S.map(m=>m.slice());for(let f=0;f<F;f++)for(let k=1;k<B;k++){
+  /* iso: true = only the guitar, false = a whole band, a set of weights = find out. mx: what tells them apart: hits across all pitches, bass below the guitar, and how the sound is spread */
+  const H=S;let solo=iso===true,mx=null;if(!solo){
+    const O=S.map(m=>m.slice()),b_=h=>Math.max(1,Math.min(B-1,Math.round(h/hz))),Z=[[45,75],[80,250],[250,1000],[1000,3000],[3000,7500]].map(q=>q.map(b_)),hs=Z.map(()=>new Float64Array(F)),ps=Z.map(()=>new Float64Array(F));
+    for(let f=0;f<F;f++)for(let k=1;k<B;k++){
       for(let d=-W;d<=W;d++)buf[d+W]=O[Math.max(0,Math.min(F-1,f+d))][k];const h=med();
-      for(let d=-W;d<=W;d++)buf[d+W]=O[f][Math.max(1,Math.min(B-1,k+d))];const p=med();H[f][k]=O[f][k]*h*h/(h*h+p*p+1e-12)}}
+      for(let d=-W;d<=W;d++)buf[d+W]=O[f][Math.max(1,Math.min(B-1,k+d))];const p=med(),g=h*h/(h*h+p*p+1e-12);H[f][k]=O[f][k]*g;
+      for(let z=0;z<5;z++)if(k>=Z[z][0]&&k<Z[z][1]){hs[z][f]+=(O[f][k]*g)**2;ps[z][f]+=(O[f][k]*(1-g))**2}}
+    const su=a=>a.reduce((p,c)=>p+c,0)+1e-12,db=(a,b)=>Math.max(-45,10*Math.log10((a+1e-12)/(b+1e-12))),all=su(hs[1])+su(ps[1])+su(hs[2])+su(ps[2]);mx=[];
+    for(let z=1;z<5;z++)mx.push(db(su(ps[z]),su(hs[z])+su(ps[z])),db(pct(ps[z],.95),pct(ps[z],.4)));
+    mx.push(db(su(hs[0])+su(ps[0]),su(hs[1])+su(ps[1])),db(pct(ps[0].map((v,f)=>v+hs[0][f]),.95),pct(ps[0].map((v,f)=>v+hs[0][f]),.3)));for(let z=1;z<5;z++)mx.push(db(su(hs[z])+su(ps[z]),all));
+    let fl=0,n=0;for(let f=0;f<F;f+=2)if(lev[f]>top*.2){let lg=0,ar=0,c=0;for(let k=b_(500);k<b_(5000);k++){const v=O[f][k]**2+1e-12;lg+=Math.log(v);ar+=v;c++}fl+=4.343*(lg/c-Math.log(ar/c));n++}mx.push(n?fl/n:0);
+    {const sp=[];for(let f=2;f<F;f++){let u=0,v=0;for(let k=b_(150);k<b_(5000);k+=2){const q=O[f][k]-O[f-2][k];if(q>0)u+=q;v+=O[f][k]}sp.push(u/(v+1e-9))}mx.push(10*pct(sp,.5),10*pct(sp,.9))}
+    if(iso&&iso.w){let s=iso.w[iso.w.length-1];mx.forEach((v,i)=>s+=iso.w[i]*Math.max(-3,Math.min(3,(v-iso.m[i])/iso.s[i])));mx={p:1/(1+Math.exp(-s))};solo=mx.p<iso.at;if(solo)for(let f=0;f<F;f++)H[f]=O[f]}}
   const EDG=[80,160,250,400,630,1000,1600,2500,4000,6000],bin=h=>Math.max(1,Math.min(B-1,Math.round(h/hz)));
   const hl=new Float64Array(F);for(let f=0;f<F;f++){let e=0;for(let k=bin(80);k<bin(6000);k++)e+=H[f][k]**2;hl[f]=Math.sqrt(e)}
   const gate=pct(hl,.95)*.1;
@@ -3784,8 +3796,10 @@ function hearDSP(x,sr,iso){
     return{off:Math.round(off*100),cnt,n:fr.length}})();
   /* two sounds in one clip? Sort the seconds by how rough they are */
   const all=shape(live),segs=[],SG=Math.round(1.5*sr/HOP);for(let a=0;a+SG<=F;a+=SG){const fr=live.filter(f=>f>=a&&f<a+SG);if(fr.length>SG*.5)segs.push({a,fr,s:shape(fr)})}
-  return{all,segs:segs.map(s=>({t:s.a*HOP/sr,...s.s,fr:null})),echo,tail,air,low,sn:20*Math.log10(top/(floor+1e-9)),secs:x.length/sr}
+  return{all,solo,mx,segs:segs.map(s=>({t:s.a*HOP/sr,...s.s,fr:null})),echo,tail,air,low,sn:20*Math.log10(top/(floor+1e-9)),secs:x.length/sr}
 }
+/* only the guitar, or a whole band? Fitted on 420 clips, checked on pieces of 9 real recordings */
+const HB={"m":[-8.96,15.57,-10.16,13.13,-6.79,13.26,-4.34,13.83,-24.06,16.45,-6.71,-1.88,-7.01,-13.86,-10.75,2.06,4.28],"s":[3.593,7.356,4.084,7.724,3.935,8.889,2.861,9.572,10.34,7.858,4.25,1.935,6.456,8.696,5.222,0.548,1.07],"w":[0.339,-0.083,-0.021,-0.056,-0.098,-0.368,0.368,-0.023,2.621,1.033,0.797,0.379,-0.3,0.422,-0.348,-0.531,-0.118,0.102],"at":0.5};
 const HW={"i":{"m":[-3.92,2.54,3.65,1.15,-1.53,-3.26,-5.52,-9.04,-17.69,-7.11,10.37,7.38,-1.39],"s":[8.413,6.431,3.507,2.051,2.197,2.907,5.271,7.067,8.271,2.571,1.104,3.802,1.222],"w":[[2.582,-3.987,-3.344,2.706,4.646,-1.388,2.978,-7.497,14.663,15.248,-0.545,-0.486,10.983,1.277,-0.568,50.834],[2.077,-0.542,-0.382,0.356,0.541,-0.2,0.478,0.444,0.013,0.02,-1.614,-0.093,-0.56,-0.059,-0.039,0.307],[-0.004,-0.678,-0.82,0.381,0.831,0.092,-0.61,-2.215,-0.127,0.623,0.57,0.071,0.642,-0.315,-0.035,0.059],[-0.104,0.48,0.657,0.135,-0.165,-0.763,1.124,3.972,-3.28,-0.766,1.383,0.006,0.204,-0.157,-0.006,0.01]]},"m":{"m":[-0.85,3.86,3.71,1.68,-1.21,-4.18,-6.67,-10.27,-16.67,-11.65,10.91,9.49,-1.25],"s":[6.982,6.018,3.636,2.251,2.591,3.1,4.911,6.272,6.424,3.859,0.882,4.22,0.676],"w":[[-3.046,-1.702,-3.698,0.216,3.716,1.074,4.209,3.026,3.352,20.418,-4.866,0.997,9.301,1.253,-0.51,45.414],[0.041,0.471,0.265,-0.402,0.267,-0.242,-0.797,2.017,-0.823,0.189,-1.349,0.403,-0.106,-0.173,-0.235,0.026],[-0.632,0.063,-1.087,0.398,0.14,0.869,-0.823,-1.919,-0.32,0.929,0.394,-0.149,-0.059,-0.12,0.026,0.305],[0.641,-0.194,0.685,0.209,-0.519,-0.522,0.115,2.009,-1.551,-1.242,2.043,-0.606,0.159,-0.298,0.203,0.051]]}};
 const ACREF=[2.5,7.5,6.5,.5,-2.6,-4.4,-10.7,-13.3];
 function hearGuess(a,iso){
@@ -3809,7 +3823,7 @@ function hearTitle(p,x,echo){
   const t=new Date(),n=(p.eq[2]>1.2?"Bright ":p.eq[2]<-1.2?"Dark ":"Warm ")+w;return n+" "+t.getDate()+" "+["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][t.getMonth()]}
 /* from what is heard, and what is known about the song, to a complete rig. rows: what each value rests on */
 function hearTone(p,h,x){
-  const est=x?estimate(x):null,known=est&&!est.est?est:null,by=est&&est.by,bt=est?est.tone.split(";"):[],ac=H.kind==="a",part=[],gear=gearRows(x,known,{kind:H.kind,d:p.d,tun:hearTun(h,p.d,ac)}),rows=[["Type",ac?"Acoustic":"Electric",H.kindBy||"you"],...gear.rows];if(H.iso&&h.low&&Math.abs(h.low.off)>=15&&Math.abs(h.low.off)<=40)rows.push(["Pitch","A = "+Math.round(440*2**(h.low.off/1200))+" Hz","heard"]);
+  const est=x?estimate(x):null,known=est&&!est.est?est:null,by=est&&est.by,bt=est?est.tone.split(";"):[],ac=H.kind==="a",part=[],gear=gearRows(x,known,{kind:H.kind,d:p.d,tun:hearTun(h,p.d,ac)}),rows=[["Type",ac?"Acoustic":"Electric",H.kindBy||"you"],...gear.rows];rows.unshift(["In the clip",H.iso?"Only the guitar":"A whole band","heard"]);if(H.iso&&h.low&&Math.abs(h.low.off)>=15&&Math.abs(h.low.off)<=40)rows.push(["Pitch","A = "+Math.round(440*2**(h.low.off/1200))+" Hz","heard"]);
   const ampS=bt.find(s=>/^(TW|JC|BM|PL|J8|VD|MK|RC)\b/.test(s)),base=ampS?ampS.match(/^(\w+) ([\d,]+)(?:@(\w+))?/):null,bv=base?base[2].split(",").map(Number):null;
   let code,drive=0,cab="",eq;const mid=(a,b)=>Math.round((a+b)/2);
   if(ac){code="AC";eq=[44,50,56].map((c,i)=>lim(c+Math.max(-14,Math.min(14,p.ac[i]*1.2)),20,80))}
@@ -3850,7 +3864,7 @@ const H={step:"start",kind:"e",src:"amp",run:0,tune:null};
 const pic=s=>'<svg viewBox="0 0 120 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+s+'</svg>',PHONE='<rect x="88" y="10" width="24" height="44" rx="5"/><path d="M96 47h8"/>',WAVE='<path d="M62 24q5 8 0 16M70 18q9 14 0 28"/>',
  HPIC={amp:pic('<rect x="6" y="12" width="46" height="42" rx="7"/><circle cx="29" cy="36" r="11"/><path d="M16 19h10"/><path d="M25 41v-9l8-2v9" stroke-width="2.400"/>'+WAVE+PHONE),room:pic('<rect x="10" y="6" width="34" height="52" rx="5"/><circle cx="27" cy="40" r="10"/><circle cx="27" cy="18" r="5"/>'+WAVE+PHONE),cam:pic('<rect x="6" y="12" width="42" height="42" rx="7"/><circle cx="27" cy="36" r="11"/><path d="M15 19h10"/>'+WAVE.replace(/62 24/,'58 24').replace(/70 18/,'66 18')+'<rect x="82" y="6" width="32" height="52" rx="6"/><rect x="88" y="24" width="13" height="14" rx="2.500"/><path d="M101 29l7-4v12l-7-4"/>'),pc:pic('<rect x="14" y="8" width="62" height="38" rx="4"/><path d="M6 56h78M38 20v14l12-7z"/><path d="M92 24q5 8 0 16M100 18q9 14 0 28"/>'),file:pic('<path d="M36 6h32l16 16v36H36zM68 6v16h16"/><path d="M50 34v8M58 28v20M66 33v10M74 36v4"/>')};
 const hb=(text,icon,cls,fn)=>{const b=setIcon(el("button",cls||"",text),icon);b.type="button";b.onclick=fn;return b};
-function hearOpen(tune){stopMic();H.tune=tune||null;H.err="";H.step=tune?"tune":"start";H.pick="auto";H.kind=tune?tune.m.kind:"e";H.song=null;H.res=null;H.src=link&&info?"amp":"room";drawHear();if(!$("hear").open)$("hear").showModal()}
+function hearOpen(tune){stopMic();H.tune=tune||null;H.err="";H.step=tune?"tune":"start";H.pick="auto";H.kind=tune?tune.m.kind:"e";H.song=null;H.res=null;H.src="mic";drawHear();if(!$("hear").open)$("hear").showModal()}
 function drawHear(){
   const b=$("hbody"),s=H.step;b.textContent="";b.dataset.s=s;$("hear").scrollTop=0;$("htt").textContent={start:"Listen to a song",tune:"Match my guitar",wait:H.tune?"Play the same riff":"Play the song now",file:"Choose the part",work:"Finding the sound",name:"Which song was it?",done:"Your new sound",tuned:"Match my guitar",cam:H.cam&&H.cam.scr?"Record the screen":"Record with the Camera"}[s];
   if(s==="start"){
@@ -3858,10 +3872,10 @@ function drawHear(){
     const g=el("div","hopt"),opt_=(k,t,d,fn,off)=>{const x=el("button"),p=el("span","hpic"),w=el("span","tx");x.type="button";p.innerHTML=HPIC[k];w.append(el("b","",t),el("small","",d));x.append(p,w);x.disabled=!!off;x.dataset.h=k;x.onclick=fn;g.append(x)},on=!!(link&&info);
     if(IOS)opt_("cam","Song from this phone","Spotify and other apps on this "+(PAD?"iPad":"iPhone")+". Use the Camera or a screen recording, so the music does not stop.",()=>link&&info?camStart():scrStart());
     if(PCREC)opt_("pc","Song on this PC","YouTube, Spotify or other music in a browser tab. Clean sound without a microphone, but the whole band is in it.",()=>{H.src="pc";hearListen()});
-    opt_("amp",IOS?"Song from another device":"Song on the BandBox",on?(IOS?"The BandBox plays from a PC or another phone. ":"Best. ")+"Stem AI plays only the guitar, and "+(IOS?"this one":"the phone")+" listens to it.":"Best, but connect to the amp first.",()=>{H.src="amp";hearListen()},!on);
-    opt_("room","Song on another speaker","The app hears the whole band and takes out drums as well as it can.",()=>{H.src="room";hearListen()});
+    opt_(on?"amp":"room","Listen with the microphone","Play the song on "+(on?"the BandBox or another speaker":"a speaker")+(IOS?", from another device":"")+". Only the guitar or a whole band: the app finds out by itself.",()=>{H.src="mic";hearListen()});
     opt_("file","File or video","Pick a song or a video, or film the speaker for 20 seconds.",()=>{H.cam=null;$("hfile").click()});b.append(g);
     if(H.err)b.append(el("p","herr",H.err));
+    b.append(setIcon(el("p","hinfo",on?"Best with only the guitar. When the song plays on the BandBox, the app turns on Stem AI for you, and only the guitar is left. With a whole band the app does the best it can.":"Best with only the guitar. Connect to the BandBox, and its Stem AI can take the other instruments away. With a whole band the app does the best it can."),"lightbulb"));
     b.append(...(IOS?[]:[el("p","hnote","Play the song from another device if the music stops when the microphone opens.")]),el("p","hnote","The sound stays on this device. Nothing is sent away, and the app deletes it when the sound is measured."))}
   if(s==="cam"){
     const scr=!!(H.cam&&H.cam.scr),sg=el("div","seg2");for(const[k,t]of[[0,"Camera"],[1,"Screen recording"]]){const x=el("button","",t);x.type="button";x.setAttribute("aria-pressed",!!k===scr);x.onclick=()=>{if(!!k!==scr)k?scrStart():camStart()};sg.append(x)}
@@ -3872,7 +3886,7 @@ function drawHear(){
   if(s==="tune"){b.append(el("p","","The app compares your guitar with "+H.tune.name+", and moves Drive, Bass, Mid and Treble closer."));const o=el("ol","hsteps");for(const t of["Load the sound first. It must be the one you hear now.","Put the phone where it was when you listened to the song.","Play the same riff as in the song for 12 seconds."])o.append(el("li","",t));b.append(o);if(H.err)b.append(el("p","herr",H.err));b.append(hb("Start listening","mic","go",()=>{H.src="tune";hearListen()}))}
   if(s==="wait"){
     const r=el("div","hring");r.id="hring";r.append(setIcon(el("span"),H.tune?"guitar":"mic"),el("b","","Waiting"),el("small","","It starts by itself"));const c=el("canvas");c.id="hspec";c.width=640;c.height=120;b.append(r,c,el("p","hmsg",""));
-    const f=hb("Finish now","check","go",()=>H.finish&&H.finish());f.id="hfin";f.disabled=true;if(IOS&&!H.tune){const w=hb("My music stopped","smartphone","",()=>camStart());w.id="hcam";w.hidden=true;b.append(w)}b.append(f,hb("Cancel","x","",()=>{stopMic();H.step=H.tune?"tune":"start";drawHear()}))}
+    const f=hb("Start now","play","go",()=>f.textContent==="Start now"?H.begin&&H.begin():H.finish&&H.finish());f.id="hfin";if(IOS&&!H.tune){const w=hb("My music stopped","smartphone","",()=>camStart());w.id="hcam";w.hidden=true;b.append(w)}b.append(f,hb("Cancel","x","",()=>{stopMic();H.step=H.tune?"tune":"start";drawHear()}))}
   if(s==="file"){const c=el("canvas");c.id="hwave";c.width=700;c.height=150;const n=H.file,r=el("input"),t=el("p","htime"),max=Math.max(0,n.dur-20);r.type="range";r.min=0;r.max=max.toFixed(1);r.step=.5;r.value=n.at;r.disabled=!max;r.setAttribute("aria-label","Start of the part");
     const mm=v=>Math.floor(v/60)+":"+String(Math.floor(v%60)).padStart(2,"0"),show=()=>{n.at=+r.value;t.textContent=mm(n.at)+" to "+mm(Math.min(n.dur,n.at+20));drawWave(c,n)};r.oninput=()=>{stopPlay();show()};b.append(el("p","","Choose 20 seconds where the guitar is easy to hear."),c,r,t);show();
     const pl=hb("Play this part","play","",()=>{if(H.play){stopPlay();return}const x=micCtx();H.play=x.createBufferSource();H.play.buffer=n.buf;H.play.connect(x.destination);H.play.onended=stopPlay;H.play.start(0,n.at,20);pl.textContent="Stop";pl.dataset.i="square"});H.playB=pl;b.append(pl,hb("Use this part","check","go",()=>{stopPlay();hearFile()}))}
@@ -3939,7 +3953,7 @@ async function stemBack(){
 async function hearListen(){
   await stopMic();const me=H.run,bad=t=>{stopMic();H.err=t;H.step=H.tune?"tune":"start";drawHear()};H.err="";
   const pc=H.src==="pc";if(!pc&&(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia))return bad("This browser does not give the app a microphone. Choose File or video and film the speaker for 20 seconds. That works too.");
-  const ctx=micCtx();H.iso=!pc&&H.src!=="room";let st;
+  const ctx=micCtx();H.iso=!!H.tune;H.at=.5;let st;
   if(pc)try{st=await navigator.mediaDevices.getDisplayMedia({video:true,audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false},systemAudio:"include"});if(!st.getAudioTracks().length){st.getTracks().forEach(t=>t.stop());if(me===H.run)bad("No sound was shared. Choose the tab that plays the song, and turn on the sound in the same window.");return}}
   catch(e){if(me===H.run)bad(e.name==="NotAllowedError"?"Nothing was shared. Try again and choose the tab that plays the song.":"This browser could not share the sound. Choose File or video instead.");return}
   else try{st=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}})}
@@ -3947,18 +3961,27 @@ async function hearListen(){
   const gone=()=>me!==H.run||!$("hear").open;
   if(gone()){st.getTracks().forEach(t=>t.stop());return}
   H.stream=st;H.step="wait";drawHear();const msg=$("hbody").querySelector(".hmsg");
-  if(H.src==="amp"){msg.textContent="Asking the amp for only the guitar";const ok=await stemOnly();if(gone())return;H.iso=ok;msg.textContent=ok?"Stem AI is on: you should hear only the guitar":"Stem AI did not answer. The app listens to the whole song"}
+  if(H.src==="mic"&&link&&info){msg.textContent="Asking the amp for only the guitar";const ok=await stemOnly();if(gone())return;H.at=ok?.8:.5;msg.textContent=ok?"Stem AI is on, so the BandBox plays only the guitar. Another speaker works too":"Stem AI did not answer. The app does the best it can with the whole band"}
   else msg.textContent=pc?"Play the song in the tab you shared. You can leave this page while it records":H.tune?"Play as you normally do":"Hold the phone about half a metre from the speaker";
   const NEED=H.tune?12:20,src=ctx.createMediaStreamSource(st),an=ctx.createAnalyser(),sp=ctx.createScriptProcessor(4096,pc?2:1,1),mute=ctx.createGain();mute.gain.value=0;an.fftSize=1024;src.connect(an);src.connect(sp);sp.connect(mute);mute.connect(ctx.destination);H.nodes=[src,an,sp,mute];
-  const sr=ctx.sampleRate,got=[],got2=[];let len=0,on=false,loud=0,clip=0,lv=0;const t0=performance.now();
-  sp.onaudioprocess=e=>{if(gone()||H.step!=="wait")return;const d=e.inputBuffer.getChannelData(0);let s=0,c=0;for(const v of d){s+=v*v;if(v>.985||v<-.985)c++}lv=Math.sqrt(s/d.length);
-    if(!on){loud=lv>.006?loud+1:0;if(loud>2)on=true;else return}
-    got.push(d.slice());if(pc)got2.push(e.inputBuffer.getChannelData(1).slice());len+=d.length;clip+=c;if(len>=NEED*sr)H.finish()};
+  /* An iPhone gives a very low level when its automatic gain is off, so the limits are low: 0.0004 is about -68 dB. The clip starts at once with a clear tone or a loud sound,
+     and after 5 seconds with any sound. If the sound then gets much louder, the music has only just begun, and the clip starts again */
+  const sr=ctx.sampleRate,LOW=.0004,ff=new Float32Array(an.frequencyBinCount);let got=[],got2=[],len=0,on=false,loud=0,tone=0,heardFor=0,clip=0,lv=0,sum=0,again=0,calls=0;const t0=performance.now();
+  const begin=()=>{on=true;got=[];got2=[];len=clip=sum=0};
+  const tonal=()=>{an.getFloatFrequencyData(ff);let l=0,p=0,n=0;for(let k=Math.round(150*1024/sr);k<3000*1024/sr;k++){const v=Math.max(-140,ff[k]);l+=v;p+=10**(v/10);n++}return l/n-10*Math.log10(p/n+1e-15)<-7};
+  sp.onaudioprocess=e=>{calls++;if(gone()||H.step!=="wait"||H.slow)return;const d=e.inputBuffer.getChannelData(0);let s=0,c=0;for(const v of d){s+=v*v;if(v>.985||v<-.985)c++}lv=Math.sqrt(s/d.length);const dt=d.length/sr;
+    if(!on){loud=lv>.006?loud+1:0;tone=lv>LOW&&tonal()?tone+1:Math.max(0,tone-1);heardFor=lv>LOW?heardFor+dt:Math.max(0,heardFor-dt);if(loud>2||tone>5||heardFor>5)begin();else return}
+    else if(!pc&&again<2&&len>sr*.7&&len<sr*10&&lv>4*Math.sqrt(sum/len)){again++;begin()}
+    got.push(d.slice());if(pc)got2.push(e.inputBuffer.getChannelData(1).slice());len+=d.length;sum+=s;clip+=c;if(len>=NEED*sr)H.finish()};
+  H.begin=()=>{if(!on)begin()};H.slow=false;
+  /* some browsers never call the processor above. Then the browser's own recorder takes the clip */
+  const plan=()=>{if(!window.MediaRecorder)return;H.slow=true;const mr=new MediaRecorder(st),ch=[];let t=0;mr.ondataavailable=e=>e.data.size&&ch.push(e.data);mr.start();on=true;const b0=performance.now();len=1;H.tick=()=>{len=Math.max(1,(performance.now()-b0)/1000*sr);if(len>=NEED*sr&&H.finish)H.finish()};
+    H.finish=()=>{if(gone()||len<6*sr)return;H.finish=null;mr.onstop=async()=>{if(gone())return;const f=new Blob(ch,{type:mr.mimeType});stopMic();const m2=H.run;H.step="work";drawHear();try{const a=await f.arrayBuffer(),buf=await new Promise((ok,no)=>{const p=micCtx().decodeAudioData(a,ok,no);if(p&&p.catch)p.catch(no)});if(m2!==H.run)return;H.clip=false;hearWork([buf.getChannelData(0).slice()],buf.sampleRate)}catch(e){if(m2===H.run)bad("The app could not read the recording. Choose File or video instead.")}};mr.stop()}};
   H.finish=()=>{if(gone()||len<6*sr)return;H.finish=null;const join=l=>{const x=new Float32Array(len);let o=0;for(const g of l){x.set(g,o);o+=g.length}return x},x=join(got);H.clip=!pc&&clip/len>.0008;stopMic();if(pc){const buf=ctx.createBuffer(2,len,sr);buf.copyToChannel(x,0);buf.copyToChannel(join(got2),1);H.cam=null;H.mono=false;H.file={buf,dur:len/sr,at:0};return hearFile()}hearWork([x],sr)};
   st.getAudioTracks()[0].onended=()=>{if(!gone()&&H.step==="wait")pc&&H.finish&&len>=6*sr?H.finish():bad(pc?"The sharing stopped before the app had heard enough. It needs at least 6 seconds.":"The microphone was stopped by the phone. Try again, or choose File or video.")};
   const bins=new Uint8Array(an.frequencyBinCount),cv=$("hspec"),g=cv.getContext("2d"),ring=$("hring"),col=getComputedStyle(cv).color;
   const paint=()=>{if(gone()||H.step!=="wait")return;an.getByteFrequencyData(bins);g.clearRect(0,0,640,120);g.fillStyle=col;for(let i=0;i<40;i++){const f=80*Math.pow(75,i/40),v=bins[Math.min(bins.length-1,Math.round(f*1024/sr))]/255,h=Math.max(3,v*116);g.fillRect(i*16+2,120-h,12,h)}
-    const s=len/sr;ring.classList.toggle("on",on);ring.style.setProperty("--p",Math.min(1,s/NEED));ring.querySelector("b").textContent=on?Math.max(0,Math.ceil(NEED-s))+" s":"Waiting";ring.querySelector("small").textContent=on?(!pc&&clip/Math.max(1,len)>.0008?"Too loud, turn it down":lv<.004?"Very quiet":"Good, let it play"):performance.now()-t0>9000?"No sound yet. Turn it up":"It starts by itself";$("hfin").disabled=len<6*sr;const hc=$("hcam");if(hc)hc.hidden=on||performance.now()-t0<5000;H.raf=requestAnimationFrame(paint)};paint()}
+    if(!calls&&!H.slow&&performance.now()-t0>2500)plan();if(H.slow&&H.tick)H.tick();if(gone()||H.step!=="wait")return;const s=len/sr;ring.classList.toggle("on",on);ring.style.setProperty("--p",Math.min(1,s/NEED));ring.querySelector("b").textContent=on?Math.max(0,Math.ceil(NEED-s))+" s":"Waiting";ring.querySelector("small").textContent=on?(!pc&&clip/Math.max(1,len)>.0008?"Too loud, turn it down":!H.slow&&lv<LOW?"Very quiet":"Good, let it play"):lv>LOW?"I hear something":performance.now()-t0>6000?"No sound yet. Turn it up":"It starts by itself";{const b=$("hfin"),t=on?"Finish now":"Start now";if(b.textContent!==t){b.textContent=t;b.dataset.i=on?"check":"play"}b.disabled=on&&len<6*sr}const hc=$("hcam");if(hc)hc.hidden=on||performance.now()-t0<5000;H.raf=requestAnimationFrame(paint)};paint()}
 
 /* ---------- a file ---------- */
 $("hfile").onchange=async e=>{const f=e.target.files[0];e.target.value="";if(!f)return;stopMic();const me=H.run,bad=t=>{if(me!==H.run)return;H.err=t;H.step="start";drawHear()};H.mono=H.cam?!H.cam.scr:f.type==="video/quicktime"||/\.mov$/i.test(f.name);if(f.size>150e6)return bad("That file is too large. Choose one below 150 MB.");H.step="work";drawHear();
@@ -3966,7 +3989,7 @@ $("hfile").onchange=async e=>{const f=e.target.files[0];e.target.value="";if(!f)
     const d=buf.getChannelData(0),n=350,pk=[];for(let i=0;i<n;i++){let m=0;const a=Math.floor(i*d.length/n),z=Math.floor((i+1)*d.length/n);for(let j=a;j<z;j+=16){const v=Math.abs(d[j]);if(v>m)m=v}pk.push(m)}
     H.file={buf,dur:buf.duration,pk,at:0};if(!H.q&&!/^(img|vid|mov|rec|rpreplay|screen ?recording|skjermopptak|audio|new recording|opptak|trim|dji|pxl)[\W_\d]/i.test(f.name))H.q=f.name.replace(/\.\w+$/,"").replace(/^\d+[\s._-]+/,"").replace(/_/g," ").slice(0,80);H.step="file";drawHear()}catch(x){bad("The app could not read the sound in that file. Try MP3, M4A, WAV or a video from the camera.")}};
 function drawWave(c,n){const g=c.getContext("2d"),col=getComputedStyle(c).color,w=c.width/n.pk.length;g.clearRect(0,0,c.width,c.height);g.fillStyle=col;n.pk.forEach((v,i)=>{const t=i/n.pk.length*n.dur,h=Math.max(2,v*c.height*.94);g.globalAlpha=t>=n.at&&t<n.at+20?1:.25;g.fillRect(i*w,(c.height-h)/2,w*.7,h)});g.globalAlpha=1}
-function hearFile(){const n=H.file,b=n.buf;H.file=null;const a=Math.floor(n.at*b.sampleRate),z=Math.min(b.length,a+20*b.sampleRate),l=b.getChannelData(0).slice(a,z);H.iso=!!(H.cam&&H.cam.iso);H.clip=false;H.src="file";let ch=[l];
+function hearFile(){const n=H.file,b=n.buf;H.file=null;const a=Math.floor(n.at*b.sampleRate),z=Math.min(b.length,a+20*b.sampleRate),l=b.getChannelData(0).slice(a,z);H.iso=false;H.at=H.cam&&H.cam.iso?.8:.5;H.clip=false;H.src="file";let ch=[l];
   if(b.numberOfChannels>1){const r=b.getChannelData(1).slice(a,z);let m=0,s=0;const M=new Float32Array(l.length),S=new Float32Array(l.length);for(let i=0;i<l.length;i++){M[i]=(l[i]+r[i])/2;S[i]=(l[i]-r[i])/2;m+=M[i]*M[i];s+=S[i]*S[i]}ch=[M];if(!H.mono&&s/(m+1e-12)>.12)ch=[S]} // wide guitars: the difference between left and right leaves out what sits in the middle, such as the voice and the bass
   hearWork(ch,b.sampleRate)}
 
@@ -3977,7 +4000,7 @@ const measure=(x,sr,iso)=>new Promise((ok,no)=>{const slow=()=>setTimeout(()=>{t
 async function to44(x,sr){if(sr===44100)return x;const O=window.OfflineAudioContext||window.webkitOfflineAudioContext,o=new O(1,Math.floor(x.length*44100/sr),44100),b=o.createBuffer(1,x.length,sr);b.copyToChannel(x,0);const s=o.createBufferSource();s.buffer=b;s.connect(o.destination);s.start();return(await new Promise((ok,no)=>{o.oncomplete=e=>ok(e.renderedBuffer);const p=o.startRendering();if(p&&p.catch)p.catch(no)})).getChannelData(0)}
 async function hearWork(ch,sr){
   const me=H.run,fail=t=>{H.err=t;H.step=H.tune?"tune":"start";drawHear()};H.res=null;H.part=null;H.name="";H.step=H.tune?"work":"name";drawHear();let h;
-  try{h=await measure(await to44(ch[0],sr),44100,H.iso)}catch(e){h={err:"x"}}
+  try{h=await measure(await to44(ch[0],sr),44100,H.iso?true:{...HB,at:H.at});if(!H.tune&&!h.err)H.iso=!!h.solo}catch(e){h={err:"x"}}
   if(me!==H.run||!$("hear").open)return;
   if(!h.err&&h.all.flat>-3.2)h={err:"noise"};
   if(h.err)return fail({noise:"The app heard mostly noise, not a guitar. Move closer to the speaker or turn the music up.",short:"That was too short. The app needs at least 6 seconds.",silent:H.cam&&H.cam.scr?"The recording has no sound. The music app does not let its sound be recorded. Use the Camera instead.":"The app heard no sound. Turn the music up and try again.",quiet:"The app could not hear a guitar for long enough. Choose a part with more guitar."}[h.err]||"The app could not measure that recording. Try again.");
