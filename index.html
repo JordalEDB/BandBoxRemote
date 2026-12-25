@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>BandBox Remote v0.9.6</title>
+<title>BandBox Remote v0.9.7</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -721,6 +721,30 @@ h1,.wm{font:400 24px/1.05 Badge,Georgia,serif!important}.who .wm{font-size:30px!
 #mio{flex:1 1 0;min-height:0;overflow-y:auto}.iol{display:grid;gap:8px;align-content:start}.iol[hidden]{display:none}@media(min-width:700px){.iol{grid-template-columns:1fr 1fr;align-items:start}}
 .iocard{background:var(--card);color:var(--ink);border-radius:14px;padding:10px 12px;display:grid;gap:7px}.iocard[hidden],.iocard .bar[hidden]{display:none}.iocard p{margin:0;font-size:13.500px;line-height:1.4;font-weight:500}.ioh{font-size:16px;display:flex;align-items:center}
 .iocard .bar{height:44px;flex:none;background:none;padding:0 4px}.ioseg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:6px}.ioseg button{height:44px;min-height:0;padding:0 2px;font-size:14px;background:var(--track);color:var(--ink)}.ioseg [aria-pressed=true]{background:var(--fill)!important;color:#221a10!important}.ioseg button:disabled{opacity:.4;text-decoration:line-through}
+/* ---------- short tips: a small moving picture the first time you open a page ---------- */
+#tip{width:min(400px,94vw);padding:14px}#tip h2{display:flex;align-items:center;margin:0 0 10px;font-size:19px}#tip h2 small{margin-left:auto;font-size:13px;font-weight:600;color:var(--dim)}
+#tst{position:relative;height:172px;border-radius:14px;background:var(--track);overflow:hidden;padding:12px;display:flex;flex-direction:column;justify-content:center;gap:10px;font-size:13px;font-weight:700}
+#tst *{pointer-events:none;transition:background .3s,opacity .3s,transform .45s,height .45s,left .45s,width .45s,color .3s}
+#tst .r{display:flex;gap:8px;align-items:center;justify-content:center}#tst .b{background:var(--card);color:var(--ink);border-radius:10px;min-height:36px;padding:0 11px;display:flex;align-items:center;justify-content:center;white-space:nowrap}
+#tst .c{flex-direction:column;flex:1;padding:6px 2px;gap:2px;font-size:11px}#tst .c::before{margin:0;width:20px;height:20px}#tst .w{flex:1}#tst .l{justify-content:flex-start}
+#tst .h{opacity:0}#tst.n1 .h1,#tst.n2 .h2,#tst.n3 .h3{opacity:1}
+#tst.n1 .y1,#tst.n2 .y2,#tst.n3 .y3{background:var(--fill);color:#221a10}#tst.n1 .g1,#tst.n2 .g2,#tst.n3 .g3{background:#0f8a42;color:#fff}#tst .o{background:var(--red);color:#fff}
+#tst .k{width:50px;height:50px;border-radius:50%;background:#1b1d20;border:3px solid #8d9299;position:relative;flex:none;transform:rotate(-70deg)}#tst .k::after{content:"";position:absolute;left:50%;top:3px;width:4px;height:15px;margin-left:-2px;border-radius:2px;background:#fff}#tst.n2 .k.t{transform:rotate(60deg)}
+#tst .fd{width:36px;height:84px;border-radius:9px;background:#1b1d20;position:relative}#tst .fd i{position:absolute;left:5px;right:5px;height:18px;border-radius:5px;background:#d5d9dd;top:14px}#tst.n3 .fd.v i{top:48px}#tst.n2 .fd.m{opacity:.3}#tst .fc{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:11px}
+#tst:not(.n1) .fc.p{opacity:.25}
+#tst .rec{width:84px;height:84px;border-radius:50%;background:#d6281b;color:#fff;border:4px solid #fff9;display:grid;place-items:center;flex:none}#tst .ly{height:16px;border-radius:8px;width:0;background:#d6281b}#tst.n1 .ly.a{width:100%}#tst.n2 .ly.a{background:#0f8a42}#tst.n3 .ly.e{width:100%;background:var(--fill)}
+#tst .note{width:74px;height:74px;border-radius:50%;border:5px solid #8885;display:grid;place-items:center;font-size:30px;font-weight:800;flex:none}#tst.n1 .note{border-color:#f08a24}#tst.n2 .note{border-color:#19a552}
+#tst .nd{position:relative;height:14px;border-radius:7px;background:var(--card);width:100%}#tst .nd::before{content:"";position:absolute;left:50%;top:-3px;bottom:-3px;width:22px;margin-left:-11px;border:2px solid var(--dim);border-radius:7px}#tst .nd i{position:absolute;top:2px;left:18%;width:10px;height:10px;margin-left:-5px;border-radius:50%;background:#f08a24;opacity:0}#tst.n1 .nd i{opacity:1}#tst.n2 .nd i{left:50%;background:#19a552}
+#tst .str{height:3px;width:100%;background:#b8893b;border-radius:2px}
+#tst .sub{height:0;min-height:0;overflow:hidden;opacity:0}#tst.n1:not(.n2) .sub{height:32px;opacity:1}#tst .mn{width:20px;height:20px;border-radius:50%;background:#e0281b;color:#fff;display:grid;place-items:center;position:absolute;right:4px;top:-7px;opacity:0;font-size:16px;line-height:1}#tst.n3 .mn{opacity:1}#tst .c{position:relative}
+#thand{position:absolute!important;left:0;top:0;width:38px;height:44px;z-index:3;transition:transform .6s cubic-bezier(.4,0,.2,1)!important;filter:drop-shadow(0 2px 3px #0007)}#thand svg{display:block;width:100%;height:100%;transform-origin:35% 5%}#thand.tap svg{transform:scale(.82)}
+#thand::before{content:"";position:absolute;left:-7px;top:-16px;width:40px;height:40px;border-radius:50%;border:4px solid var(--red);opacity:0}#thand.tap::before{animation:tring .5s ease-out}@keyframes tring{0%{opacity:1;transform:scale(.3)}100%{opacity:0;transform:scale(1.25)}}
+#tls{list-style:none;margin:10px 0 12px;padding:0;display:grid;gap:4px}#tls li{display:grid;grid-template-columns:26px 1fr;gap:9px;align-items:center;padding:6px 8px;border-radius:10px;font-size:15px;line-height:1.25;transition:background .3s}#tls li>i{font-style:normal;font-weight:800;width:26px;height:26px;border-radius:50%;background:var(--track);display:grid;place-items:center;font-size:14px}#tls small{display:block;font-size:13.500px;font-weight:500;color:var(--dim)}#tls li.on{background:var(--track)}#tls li.on>i{background:var(--fill);color:#221a10}
+.tipb{display:grid;grid-template-columns:auto 1fr;gap:8px}.tipb button{min-height:48px}#tipno{font-size:14px;font-weight:600}
+@media(max-height:560px) and (orientation:landscape){#tip{width:min(700px,94vw);padding:10px}#tip[open]{display:grid;grid-template-columns:1fr 1fr;gap:0 12px;align-items:center}#tip h2{grid-column:1/-1;margin-bottom:6px}#tls{margin:0}.tipb{grid-column:1/-1;margin-top:8px}#tls li{padding:4px 6px}}
+@media(prefers-reduced-motion:reduce){#thand{display:none}#tst *{transition:none!important}}
+@media(max-width:374px) and (max-height:700px){#tip{padding:10px;width:97vw;max-height:96dvh}#tst{height:150px;padding:8px;gap:6px}#tst .b{min-height:32px;padding:0 7px}#tst .fd{height:72px}#tls{margin:6px 0 8px;gap:1px}#tls li{padding:3px 5px;font-size:14px}#tls small{font-size:12.500px}}
+[data-g=admin] .stile{--k:#4d5b68}
 </style>
 </head>
 <body><div id="app">
@@ -728,7 +752,7 @@ h1,.wm{font:400 24px/1.05 Badge,Georgia,serif!important}.who .wm{font-size:30px!
 <header>
  <div class="logo"><img class="ai" alt="BandBox Remote" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImEiIHgxPSIwIiB5MT0iMCIgeDI9IjAiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiM0YTQ1NDEiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMxNjE0MTIiLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0ibSIgZ3JhZGllbnRVbml0cz0idXNlclNwYWNlT25Vc2UiIHgxPSIwIiB5MT0iNjYiIHgyPSIwIiB5Mj0iMTkwIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNmZjlhM2MiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNlMjU2MWEiLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0icyIgeDE9IjAiIHkxPSIwIiB4Mj0iMCIgeTI9IjEiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iI2Y0ZjFlYyIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2E5YTQ5ZCIvPjwvbGluZWFyR3JhZGllbnQ+PHJhZGlhbEdyYWRpZW50IGlkPSJvIiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSIgY3g9IjI1MCIgY3k9IjM3MiIgcj0iMTc4Ij48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNmZjlhM2MiLz48c3RvcCBvZmZzZXQ9Ii40NSIgc3RvcC1jb2xvcj0iI2UyNTYxYSIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzRhMjQxMyIvPjwvcmFkaWFsR3JhZGllbnQ+PC9kZWZzPjxyZWN0IHdpZHRoPSI1MTIiIGhlaWdodD0iNTEyIiByeD0iMTEyIiBmaWxsPSJ1cmwoI2EpIi8+CjxnIGZpbGw9Im5vbmUiIHN0cm9rZT0idXJsKCNtKSIgc3Ryb2tlLXdpZHRoPSIzMyI+PHBhdGggZD0iTTIwMyAxNzhhNzUgNzUgMCAwIDEgMTA2IDAiLz48cGF0aCBkPSJNMTU1IDEzMGExNDMgMTQzIDAgMCAxIDIwMiAwIi8+PC9nPgo8cGF0aCBkPSJNOTYgMjAySDQxNkw0NTIgMjM4VjQwNEw0MTYgNDQwSDk2TDYwIDQwNFYyMzhaIiBmaWxsPSIjMGIwYTA5IiBzdHJva2U9InVybCgjcykiIHN0cm9rZS13aWR0aD0iMTciIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KPGcgZmlsbD0idXJsKCNzKSI+PGNpcmNsZSBjeD0iMTI2IiBjeT0iMjU4IiByPSIyMiIvPjxjaXJjbGUgY3g9IjE5NCIgY3k9IjI1OCIgcj0iMjIiLz48Y2lyY2xlIGN4PSIyNjIiIGN5PSIyNTgiIHI9IjIyIi8+PC9nPjxnIHN0cm9rZT0iIzBiMGEwOSIgc3Ryb2tlLXdpZHRoPSI5Ij48cGF0aCBkPSJNMTI2IDI1OGwtMTAtMTlNMTk0IDI1OHYtMjJNMjYyIDI1OGwxMS0xOCIvPjwvZz48Y2lyY2xlIGN4PSIzODQiIGN5PSIyNTgiIHI9IjE3IiBmaWxsPSIjMjVkMzY2Ii8+CjxwYXRoIGQ9Ik04OCAyOTZINDI0IiBzdHJva2U9InVybCgjcykiIHN0cm9rZS13aWR0aD0iOSIvPgo8ZyBzdHJva2U9InVybCgjbykiIHN0cm9rZS13aWR0aD0iMjEiPjxwYXRoIGQ9Ik0xMDYgMzE4djk4TTE0MiAzMTh2OThNMTc4IDMxOHY5OE0yMTQgMzE4djk4TTI1MCAzMTh2OThNMjg2IDMxOHY5OE0zMjIgMzE4djk4TTM1OCAzMTh2OThNMzk0IDMxOHY5OCIvPjwvZz48L3N2Zz4K"></div>
  <div><h1>BandBox Remote</h1><div id="status" role="status">Not connected</div></div>
- <div id="bat" role="img" hidden><i><u></u></i><b></b></div><div class="stamp">v0.9.6<br>2026-12-25 13:50</div><button id="cview" hidden><span id="cvt">Auto</span></button><button id="infob" aria-label="Info mode" aria-pressed="false">Info</button><button id="menu" aria-label="Settings">Settings</button>
+ <div id="bat" role="img" hidden><i><u></u></i><b></b></div><div class="stamp">v0.9.7<br>2026-12-25 15:05</div><button id="cview" hidden><span id="cvt">Auto</span></button><button id="infob" aria-label="Info mode" aria-pressed="false">Info</button><button id="menu" aria-label="Settings">Settings</button>
 </header>
 <button id="mon1" aria-live="polite" title="Tap to ping the amp" hidden><i id="led"></i><span id="mtext">Tap to ping the amp</span><b id="mms"></b></button>
 <div class="pre" id="pre" hidden><button id="inb" aria-label="Choose instrument"></button><button id="prev" aria-label="Previous preset">‹</button><select id="preset" aria-label="Preset"></select><button id="next" aria-label="Next preset">›</button><button id="save">Save</button></div>
@@ -814,6 +838,9 @@ h1,.wm{font:400 24px/1.05 Badge,Georgia,serif!important}.who .wm{font-size:30px!
    <button type="button" class="tog opt" id="oload">Continue where I left off</button><p>Opens the preset, the page and the piece you used last. Off: you press Load preset yourself.</p>
    <button type="button" class="tog opt" id="owake">Keep the screen on</button><p id="owakep">Your phone or iPad does not go to sleep while the amp is connected.</p>
    <button type="button" class="tog opt" id="oinfo">Info mode</button><p>Explains what you see on every page.</p>
+   <button type="button" class="tog opt" id="otips" data-i="sparkles">Short tips</button><p>A small moving picture the first time you open a page. Turn it on again to see all the tips once more.</p>
+   <button type="button" id="tipall" data-i="play">Play all the tips</button><p>Shows what other people see, one page after the other. Nothing is changed.</p>
+   <button type="button" id="tipnew" data-i="rotate-ccw">Start as a new user</button><p>The tips come again on this device, the first time you open each page. Your sounds and settings are kept.</p>
    <button type="button" class="tog opt" id="fbv">Visual feedback</button><p>A green frame when the amp has confirmed.</p>
    <button type="button" class="tog opt" id="oline" data-i="rows-3">Status line at the top</button><p>Shows what the amp answered, and how fast. You can also tap Connected at the top to show or hide it. It comes by itself for a moment if something goes wrong.</p>
    <button type="button" class="tog opt" id="ounst" data-i="bluetooth">Suggest it when the connection is unstable</button><p>If you have turned this question off, turn it on again here.</p>
@@ -860,12 +887,14 @@ h1,.wm{font:400 24px/1.05 Badge,Georgia,serif!important}.who .wm{font-size:30px!
 <dialog id="hear"><h2><span id="htt"></span><button id="hx" aria-label="Close">Close</button></h2><div id="hbody"></div><input type="file" id="hfile" accept="audio/*,video/*" hidden></dialog>
 <dialog id="pg"><h2><span>Settings from a web page</span><button id="pgx" aria-label="Close">Close</button></h2><div id="pgbody"></div></dialog>
 <dialog id="ps"><h2><span id="pst"></span><button id="psx" aria-label="Close">Close</button></h2><div id="psl"></div><button id="pssave">Save my settings now</button></dialog>
+<dialog id="tip" aria-labelledby="tiph"><h2 id="tiph"></h2><div id="tst" aria-hidden="true"></div><ol id="tls"></ol><div class="tipb"><button id="tipno">No more tips</button><button class="go" id="tipok" autofocus>Got it</button></div></dialog>
 <dialog id="abt"><h2>About BandBox Remote</h2>
 <p>Controls the sound of a JBL BandBox Solo over Bluetooth. Made by Jordal EDB. Unofficial, not affiliated with JBL.</p>
 <p>Presets are saved in the amp, so you can start on one device and continue on another.</p>
 <p>The name shows the gear a sound resembles. Brand names belong to their owners, who have no part in this app.</p>
 <p>Based on the open source project BandBox Studio. Stem AI commands come from Bandbox Stagehand. Both use the MIT license. Title font: DM Serif Display (SIL Open Font License). Icons: Lucide (ISC License).</p>
 <p>Part of the song search is the <a href="https://guitartoneadapt.com/guitar-tone-dataset/" target="_blank" rel="noopener noreferrer">Guitar Tone Dataset</a> by GuitarToneAdapt, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>. Changes: entries without sources are marked Estimate, texts are shortened, and the settings are converted to the models in the BandBox. GuitarToneAdapt has not approved this app.</p>
+<h3>v0.9.7, 25 Dec 2026</h3><ul><li>New: short tips. The first time you open a page, a small moving picture shows how to use it. One tap closes it, and No more tips turns them off</li><li>New: Admin in Settings. Play all the tips, or start as a new user, to see what other people see</li></ul>
 <h3>v0.9.6, 25 Dec 2026</h3><ul><li>Fixed: the online song search did not work on iPhone. You only saw the songs in the app. It now finds far more songs by each artist</li><li>New: Find the song for me. The app uses the recording to find the name of the song</li><li>Song to Preset is simpler: three choices with symbols, and the result in groups that you open when you want to know more</li><li>Auto is always on. If the app hears more than one guitar sound, you choose which to keep, or save them all</li><li>Sounds from the same song are kept together. Tap By song to change it</li></ul>
 <h3>v0.9.5, 25 Dec 2026</h3><ul><li>Listen to a song has a new name: Song to Preset. It works as before</li></ul>
 <h3>v0.9.4, 25 Dec 2026</h3><ul><li>The Mixer has three parts: In, Mix and Out. Each control has a short explanation</li><li>New: volume for the microphone, and what is plugged in</li><li>Pickup, mic echo and reverb, and recording are now also in the Mixer</li><li>Fixed: a computer on USB-C was shown as a USB drive. Mic delay is now called Mic echo, because that is what it is</li></ul>
@@ -1186,7 +1215,7 @@ function bar(name,o,on){
 }
 const pusher=fn=>{let n=null,b=false;return async v=>{n=v;if(b)return;b=true;while(n!==null&&link){const x=n;n=null;await guard(()=>fn(x))}n=null;b=false}};
 const ordered=()=>[...presets.filter(x=>x.id>=51),...presets.filter(x=>x.id<51)];
-function setDirty(d){dirty=d;if(!d)setBase();const own=info&&info.id>=51,b=$("save");b.disabled=!ready||!info||!d;b.textContent=!d?"Saved":own?"Save":"Save as";document.title=(d?"* ":"")+"BandBox Remote v0.9.6";if(!d)savedSlots=info?slotsOf(info):null;remember()}
+function setDirty(d){dirty=d;if(!d)setBase();const own=info&&info.id>=51,b=$("save");b.disabled=!ready||!info||!d;b.textContent=!d?"Saved":own?"Save":"Save as";document.title=(d?"* ":"")+"BandBox Remote v0.9.7";if(!d)savedSlots=info?slotsOf(info):null;remember()}
 let tab="sound",tabWas=tab;
 function showTab(){document.body.dataset.tab=tab;for(const b of $("nav").children){if(!b.dataset.t)continue;const on=b.dataset.t===tab;b.setAttribute("aria-selected",on);$("t-"+b.dataset.t).hidden=!on||!link||!info||homeHold}showInfo();if(tab==="sounds"&&!$("list").children.length&&!$("q").value)showLib();
   showChain();
@@ -4173,7 +4202,7 @@ function openSets(s,m){
 setIcon($("pssave"),"plus");
 const setName=s=>{const n=nowSlot[s.slot];if(!n||n.key!==s.alg+":"+s.cfg)return null;return n.name+(Object.entries(n.v).some(([id,v])=>{const p=s.params.find(p=>p.id===+id);return p&&Math.abs(p.v-v)>.5})?" (changed)":"")};
 /* move what is stored in the browser to another device */
-const packAll=()=>btoa(unescape(encodeURIComponent(JSON.stringify({gear:mine,mixes,heard,opt,rhy:rmine,look:{theme:look.theme,mode:look.mode},at:packPlace()}))));
+const packAll=()=>btoa(unescape(encodeURIComponent(JSON.stringify({gear:mine,mixes,heard,opt,rhy:rmine,look:{theme:look.theme,mode:look.mode},at:packPlace(),tips:[...tipSeen]}))));
 $("mout").onclick=()=>openCont();
 $("min").onclick=()=>setTimeout(async()=>{const t=await ask("Paste the link or the text","");if(t)takeAll(t)});
 function takeAll(t){
@@ -4183,7 +4212,7 @@ function takeAll(t){
       mine[k]=(mine[k]||[]).filter(y=>y.name!==name).concat(y);n++}
     for(const x of Array.isArray(o.heard)?o.heard.slice(0,100):[]){const y=goodHeard(x);if(y){heard=[y,...heard.filter(z=>z.name!==y.name)].slice(0,100);n++}}keepHeard();showLib();
     for(const x of o.mixes||[])if(x&&x.name&&[x.type,x.lvl,x.mute,x.solo].every(Array.isArray)){mixes=mixes.filter(y=>y.name!==x.name).concat(x);n++}
-    for(const k in opt)if(o.opt&&typeof o.opt[k]==="boolean")opt[k]=o.opt[k];{const q=o.opt&&goodBar(o.opt.bar);if(q){barNow=q;opt.bar=[...q];drawBar()}}if(o.opt&&(o.opt.inst===""||INST.some(i=>i.id===o.opt.inst))){opt.inst=o.opt.inst;gateAt=null;for(const i of INST){const q=+((o.opt.qoff||{})[i.id]);if(q>=-30&&q<=40)opt.qoff[i.id]=q}showInst();showLib()}for(const x of o.rhy||[])if(x&&x.n&&(x.k==="d"||x.k==="m")&&x.b>=30&&x.b<=240&&Number.isInteger(x.p)&&x.p>=0&&x.p<16){rmine=rmine.filter(y=>y.n!==x.n||y.k!==x.k).concat({n:String(x.n).slice(0,24),k:x.k,p:x.p,b:Math.round(x.b)});n++}if(o.look&&THEMES[o.look.theme])look.theme=o.look.theme;if(o.look&&["sun","light","dark"].includes(o.look.mode))look.mode=o.look.mode;keepLook();keepRhy();showRhythm();keepOpt();keepMine();keepMixes();takePlace(o.at);toast("Your settings are here"+(n?", with "+n+" of your own sounds":""))}catch(e){toast("That text is not from this app",true)}}
+    for(const k in opt)if(o.opt&&typeof o.opt[k]==="boolean")opt[k]=o.opt[k];{const q=o.opt&&goodBar(o.opt.bar);if(q){barNow=q;opt.bar=[...q];drawBar()}}if(o.opt&&(o.opt.inst===""||INST.some(i=>i.id===o.opt.inst))){opt.inst=o.opt.inst;gateAt=null;for(const i of INST){const q=+((o.opt.qoff||{})[i.id]);if(q>=-30&&q<=40)opt.qoff[i.id]=q}showInst();showLib()}for(const x of o.rhy||[])if(x&&x.n&&(x.k==="d"||x.k==="m")&&x.b>=30&&x.b<=240&&Number.isInteger(x.p)&&x.p>=0&&x.p<16){rmine=rmine.filter(y=>y.n!==x.n||y.k!==x.k).concat({n:String(x.n).slice(0,24),k:x.k,p:x.p,b:Math.round(x.b)});n++}if(o.look&&THEMES[o.look.theme])look.theme=o.look.theme;if(o.look&&["sun","light","dark"].includes(o.look.mode))look.mode=o.look.mode;keepLook();keepRhy();showRhythm();keepOpt();keepMine();keepMixes();takePlace(o.at);for(const k of Array.isArray(o.tips)?o.tips:[])if(TIPS[k])tipSeen.add(k);keepTips();toast("Your settings are here"+(n?", with "+n+" of your own sounds":""))}catch(e){toast("That text is not from this app",true)}}
 
 /* ---------- info mode ---------- */
 let infoOn=false;try{infoOn=localStorage.getItem("bbr-info")==="1"}catch(e){}
@@ -4227,12 +4256,12 @@ function setInfo(on){
 $("infob").onclick=()=>setInfo(!infoOn);
 $("ibox").onclick=()=>setInfo(false);
 /* ---------- app settings, kept on this device ---------- */
-const opt={fx:true,ask:true,load:false,wake:false};
+const opt={fx:true,ask:true,load:false,wake:false,tips:true};
 try{Object.assign(opt,JSON.parse(localStorage.getItem("bbr-opt")||"{}"))}catch(e){}
 const keepOpt=()=>{try{localStorage.setItem("bbr-opt",JSON.stringify(opt))}catch(e){}showOpt()};
 function showOpt(){
   for(const k of ["fx","ask","load","wake"])$("o"+k).setAttribute("aria-pressed",!!opt[k]);
-  $("oinfo").setAttribute("aria-pressed",infoOn);$("oviews").value=view;$("disconnect").hidden=!link;
+  $("oinfo").setAttribute("aria-pressed",infoOn);$("otips").setAttribute("aria-pressed",!!opt.tips);$("oviews").value=view;$("disconnect").hidden=!link;
   const fs=document.fullscreenEnabled||document.webkitFullscreenEnabled;$("full").hidden=!fs;$("full").textContent=fsOn()?"Leave full screen":"Full screen";
   $("menu").hidden=!!link;
   showChain();$("oalive").setAttribute("aria-pressed",!!opt.alive);
@@ -4894,7 +4923,7 @@ const SETP=[
   ["presets","Presets and saving","save","Where you left off, and when to ask",()=>["ofx","oask","oload"].flatMap(i=>opened($(i)))],
   ["bar","Bottom bar","grid-2x2","Choose the pages you want at hand",()=>[$("blay"),...opened($("bedit"))]],
   ["tone","Tone page","sliders-horizontal","Knobs or sliders, and the signal chain",()=>[$("oview"),$("ochain").parentElement,...opened($("oonly")),...opened($("ofold")),$("ofoldto").parentElement],()=>selText("oviews")],
-  ["help","Help and feedback","bell","Status line, explanations, light and sound",()=>["oline","ounst","oinfo","fbv","fbs"].flatMap(i=>opened($(i)))],
+  ["help","Help and feedback","bell","Status line, explanations, light and sound",()=>["oline","ounst","oinfo","otips","fbv","fbs"].flatMap(i=>opened($(i)))],
   ["device","Screen and devices","smartphone","Screen on, full screen, other device",()=>[...opened($("owake")),boxOf("full","mout","min")]]]],
  ["look","Look","palette","Colours, light or dark, living gear and your photo",[
   ["mode","Light and dark","sun","Follow the sun, or choose",()=>[$("lmodes"),$("sunrow")],()=>{const b=$("lmodes").querySelector("[aria-pressed=true]");return b?b.textContent.replace("Follow the sun","Sun"):""}],
@@ -4908,6 +4937,8 @@ const SETP=[
   ["guitar","Instrument and noise","guitar","Your guitar, the quiet gate, the pickup type",()=>[...opened($("inset")),...opened($("oquiet")),...kids("sg")],()=>instNow()?instNow().n:"Explore"],
   ["record","Recording","disc","Where to record, and what you hear",()=>kids("so"),()=>selOf("so")],
   ["mic","Microphone","mic","Echo and reverb on your voice",()=>kids("sm")]]],
+ ["admin","Admin","view","See the app as other people see it",[
+  ["tips","Tips for new users","sparkles","Play them, or start as a new user",()=>["tipall","tipnew"].flatMap(i=>opened($(i))),()=>tipSeen.size+" of "+Object.keys(TIPS).length+" seen"]]],
  ["about","About","info","Version, gear list, what is new, and the bug story",[
   ["gear","Gear list","speaker","The famous gear behind every sound",null],
   ["info","About this app","info","Version, who made it, and licences",()=>[...$("sabout").querySelectorAll(".who"),...$("abtext").querySelectorAll(":scope>p")]],
@@ -4971,11 +5002,11 @@ function sortSettings(){
 /* search in Settings: it guesses what you mean, and shows the main group and the part the answer is in.
    The list is read from the page each time, so a new setting is found without more work here.
    FINDW: extra words for each group, part and page, also Norwegian ones, written as plain() makes them (o for \u00f8, a for \u00e5, ae for \u00e6) */
-const FINDW={app:"app settings innstillinger oppsett",look:"look utseende design stil",amp:"amp amplifier forsterker forsterkeren",about:"about om",more:"more pages flere sider",
+const FINDW={app:"app settings innstillinger oppsett",look:"look utseende design stil",amp:"amp amplifier forsterker forsterkeren",about:"about om",admin:"admin administrator users brukere",tips:"tips tip help hjelp guide veiledning instruks new user ny bruker sluttbruker preview vis",more:"more pages flere sider",
 presets:"save lagre lagring preset ask sporre spor continue fortsett load last resume",
 bar:"bottom bar bunn nederst knapper buttons pages sider tabs faner menu meny edit rediger",
 tone:"tone only on off av bare vis skjul hide knobs sliders brytere skyvere signal chain kjede fold brett pictures bilder symbols symboler",
-help:"help hjelp status line statuslinje info explain forklaring feedback tilbakemelding sound lyd beep pip visual light lys unstable ustabil",
+help:"tips help hjelp status line statuslinje info explain forklaring feedback tilbakemelding sound lyd beep pip visual light lys unstable ustabil",
 device:"screen skjerm awake vaken sleep dvale full fullskjerm device enhet link lenke phone telefon ipad pc",
 mode:"light dark lys lyst mork morkt sun sol night natt day dag mode modus",
 theme:"colour color colours colors farge farger theme tema",
@@ -5084,6 +5115,62 @@ scrim.onclick=()=>editBar(false);addEventListener("keydown",e=>{if(barEdit&&e.ke
 $("blay").onclick=e=>{const b=e.target.closest("button");if(!b)return;barNow=[...LAYOUT[b.dataset.l]];drawBar();keepBar()};
 $("bedit").onclick=()=>{if($("mnu").open)$("mnu").close();if(!link||!info){toast("Connect first, then hold a button on the bar");return}editBar(true)};
 drawBar();
+/* ---------- short tips ----------
+   TIPS: for each page a picture (html) and the steps: [where the finger goes, what you do, what happens].
+   After step n the picture gets the class n1, n2, n3, and the style sheet shows the result.
+   A page is ticked off in bbr-tips when its tip closes. opt.tips turns all of them off. */
+const tb=(ic,t,c="",a="")=>'<span class="b '+c+'"'+(ic?' data-i="'+ic+'"':"")+" "+a+">"+t+"</span>";
+const TIPS={
+sound:["Tone","guitar",'<div class="r">'+tb("door-closed","Gate","c")+tb("amp-box","Amp","c y1",'data-k="1"')+tb("speaker","Cab","c")+tb("waves","Reverb","c")+'</div><div class="r h h1"><span class="k"></span><span class="k t" data-k="2"></span><span class="k"></span><span class="w"></span>'+tb("save","Save","o",'data-k="3"')+"</div>",
+ [["1","Tap a piece in the chain","Its knobs open below."],["2","Turn a knob","You hear the change at once."],["3","Tap Save","The amp keeps your sound."]]],
+sounds:["Sounds","music",'<div class="r">'+tb("search","Song or artist","w l y1",'data-k="1"')+'</div><div class="r h h1">'+tb("music","Wicked Game","w l y2",'data-k="2"')+'</div><div class="r h h2">'+tb("check","Use this sound","w o g3",'data-k="3"')+"</div>",
+ [["1","Search for a song or an artist","The list shows what fits."],["2","Tap the song","You see the gear behind the sound."],["3","Tap Use this sound","The amp changes to that sound."]]],
+mixer:["Mixer","sliders-vertical",'<div class="r">'+tb("wand-sparkles","Stem AI","w g1",'data-k="1"')+tb("guitar","Mute it, I play","w y2",'data-k="2"')+'</div><div class="r" style="gap:18px"><span class="fc"><span class="fd"><i></i></span>Me</span><span class="fc p"><span class="fd m"><i></i></span>Guitar</span><span class="fc p"><span class="fd v" data-k="3"><i></i></span>Vocals</span><span class="fc p"><span class="fd"><i></i></span>Others</span></div>',
+ [["1","Play a song, then tap Stem AI","The amp splits the song into parts."],["2","Tap Mute it, I play","The guitar in the song is silent. Now you play it."],["3","Drag a fader","That part gets louder or quieter."]]],
+looper:["Loop","repeat",'<div class="r" style="gap:16px"><span class="rec" data-k="1">Record</span><span class="w" style="display:grid;gap:10px"><span class="ly a"></span><span class="ly e"></span></span></div>',
+ [["1","Tap the red button and play","The amp records you."],["1","Tap it again","What you played goes round and round."],["1","Tap once more and play","You add a new layer on top."]]],
+rhythm:["Rhythm","drum",'<div class="r">'+tb("drum","Choose a rhythm","w l y1",'data-k="1"')+'</div><div class="r">'+tb("play","Start drums","w g2",'data-k="2"')+'</div><div class="r">'+tb("fingerprint","Tap the tempo","w y3",'data-k="3"')+tb("","100","h h3")+"</div>",
+ [["1","Choose a rhythm","The tempo is set for you."],["2","Tap Start drums","Play along."],["3","Tap the tempo 3 times or more","The drums follow your speed."]]],
+tuner:["Tuner","gauge",'<div class="r" style="gap:16px"><span class="note">E</span><span class="w" style="display:grid;gap:22px"><span class="nd"><i></i></span><span class="str" data-k="1"></span></span></div>',
+ [["1","Play one string","You see the note. Orange is too low, purple is too high."],["1","Tighten or loosen the string","Green is in tune."]]],
+setup:["Settings","settings",'<div class="r">'+tb("settings","App","w l y1",'data-k="1"')+'</div><div class="r sub">'+tb("save","Saving","w l")+tb("bell","Help","w l")+'</div><div class="r">'+tb("search","Search settings","w l y2",'data-k="2"')+'</div><div class="r">'+tb("guitar","Tone","c")+tb("repeat",'Loop<span class="mn">\u2212</span>',"c",'data-k="3"')+tb("gauge","Tuner","c")+"</div>",
+ [["1","Tap a group","It opens and shows the choices."],["2","Search with your own words","The app finds the setting."],["3","Hold a button at the bottom for 3 seconds","You choose which buttons you want there."]]]};
+const tipSeen=new Set();try{for(const k of JSON.parse(localStorage.getItem("bbr-tips"))||[])if(TIPS[k])tipSeen.add(k)}catch(e){}
+const keepTips=()=>{try{localStorage.setItem("bbr-tips",JSON.stringify([...tipSeen]))}catch(e){}};
+let tipRun=0,tipPage="",tipList=null; // tipList: the pages that are left when Admin plays all of them
+const HAND='<svg viewBox="0 0 38 44"><path d="M9 5a4 4 0 0 1 8 0v14l12 3q5 1.500 4 7l-2 9q-1 5-6 5H16q-4 0-6-3L3 29q-2-4 1-5t5 2z" fill="#fff" stroke="#1c2536" stroke-width="2" stroke-linejoin="round"/></svg>';
+async function playTip(steps){
+  const run=++tipRun,on=()=>run===tipRun&&$("tip").open,st=$("tst"),rows=[...$("tls").children],hand=el("div");hand.id="thand";hand.innerHTML=HAND;st.append(hand);
+  if(CALM.matches){st.className=steps.map((_,i)=>"n"+(i+1)).join(" ");return}
+  while(on()){
+    st.className="";rows.forEach(x=>x.classList.remove("on"));hand.style.transform="translate("+st.clientWidth*.75+"px,"+st.clientHeight+"px)";await wait(500);
+    for(let i=0;i<steps.length&&on();i++){
+      rows.forEach((x,j)=>x.classList.toggle("on",i===j));
+      const a=st.getBoundingClientRect(),q=st.querySelector('[data-k="'+steps[i][0]+'"]').getBoundingClientRect();
+      hand.style.transform="translate("+(q.left-a.left+q.width/2-13)+"px,"+(q.top-a.top+q.height*.55)+"px)";await wait(750);if(!on())return;
+      hand.classList.add("tap");await wait(220);st.classList.add("n"+(i+1));await wait(330);hand.classList.remove("tap");await wait(1700)}
+    await wait(500)}
+}
+function openTip(k){
+  const [name,ic,html,steps]=TIPS[k],d=$("tip"),l=$("tls"),n=Object.keys(TIPS).length;tipPage=k;
+  const h=setIcon($("tiph"),ic);h.textContent=name;h.append(el("small","",tipList?(n-tipList.length)+" of "+n:"How to use this page"));
+  $("tst").innerHTML=html;l.textContent="";steps.forEach((s,i)=>{const e=el("li"),t=el("div");t.append(s[1],el("small","",s[2]));e.append(el("i","",i+1),t);l.append(e)});
+  $("tipno").textContent=tipList?"Stop":"No more tips";$("tipok").textContent=tipList&&tipList.length?"Next":"Got it";
+  if(!d.open)d.showModal();playTip(steps);
+}
+const endTip=()=>{if($("tip").open)$("tip").close()};
+$("tip").addEventListener("close",()=>{tipRun++;if(tipList)tipList=null;else if(tipPage){tipSeen.add(tipPage);keepTips()}tipPage=""});
+$("tip").onclick=e=>{if(e.target.closest(".tipb"))return;const r=$("tip").getBoundingClientRect(),out=e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom;if(out||e.target.closest("#tst"))endTip()};
+$("tipok").onclick=()=>{if(tipList&&tipList.length)openTip(tipList.shift());else endTip()};
+$("tipno").onclick=()=>{if(!tipList){opt.tips=false;keepOpt();toast("Tips are off. Settings, App, Help turns them on")}endTip()};
+$("otips").onclick=()=>{opt.tips=!opt.tips;if(opt.tips){tipSeen.clear();if(tab==="setup")tipSeen.add("setup");keepTips()}keepOpt()};
+$("tipall").onclick=()=>{tipList=Object.keys(TIPS);openTip(tipList.shift())};
+$("tipnew").onclick=()=>{tipSeen.clear();keepTips();opt.tips=true;keepOpt();tabOf(barNow[0]).click()};
+/* the tip comes when the page has been still for a moment, never over a question, a recording or a preset that is loading */
+{let was="",n=0;setInterval(()=>{
+  const ok=opt.tips&&!tipSeen.has(tab)&&link&&info&&!homeHold&&!resumeTodo&&!inStep.busy&&!inStep.asking&&!applying&&!working&&!barEdit&&loop.rec!==1&&(tab!=="sound"||ready)&&!document.hidden&&!document.querySelector("dialog[open]");
+  if(!ok||was!==tab){was=tab;n=0;return}if(++n>1){n=0;openTip(tab)}},250)}
+
 /* ---------- status line: hidden until you want it, or until the connection needs it ---------- */
 if(typeof opt.line!=="boolean")opt.line=false;if(typeof opt.unst!=="boolean")opt.unst=true;
 let lineUntil=0,errUntil=0,askAfter=0,troubles=[];
