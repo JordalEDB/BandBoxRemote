@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>BandBox Remote v0.9.14</title>
+<title>BandBox Remote v0.9.15</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -801,6 +801,24 @@ body[data-tab=music] #pre{display:none}
 .muh{display:flex}#mupre{flex:1;min-width:0}.top:has(#mmb:not([hidden])) #mmb{grid-column:1/-1}
 @media(max-height:500px) and (orientation:landscape){#mmb{flex:1 1 46%}#mueq .bar.up i::before{width:30px;margin-left:-15px}.muvol{--l:112px!important}}
 [data-i="mouse-pointer-click"]{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' %3E%3Cpath d='M14 4.1 12 6' /%3E %3Cpath d='m5.1 8-2.9-.8' /%3E %3Cpath d='m6 12-1.9 2' /%3E %3Cpath d='M7.2 2.2 8 5.1' /%3E %3Cpath d='M9.037 9.69a.498.498 0 0 1 .653-.653l11 4.5a.5.5 0 0 1-.074.949l-4.349 1.041a1 1 0 0 0-.74.739l-1.04 4.35a.5.5 0 0 1-.95.074z' /%3E%3C/svg%3E")}
+/* ---------- practise a part ---------- */
+.prgo{height:52px;min-height:0;background:var(--track);color:var(--ink)}
+#prac{width:min(860px,100vw);max-width:100vw;height:100dvh;max-height:100dvh;margin:auto;border-radius:0;padding:max(10px,env(safe-area-inset-top)) 12px max(12px,env(safe-area-inset-bottom));overflow-y:auto;overscroll-behavior:contain;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+#prac[open]{display:flex;flex-direction:column;gap:10px}#prac [hidden]{display:none!important}@media(min-width:900px){#prac{height:min(100dvh,980px);border-radius:16px}}
+#prac button{min-height:0}.prh{display:grid;grid-template-columns:48px minmax(0,1fr) 48px;gap:10px;align-items:center}.prh i{width:48px;height:48px;border-radius:8px;background:linear-gradient(140deg,#e2561a,#5b2a6b) center/cover}.prh b,.prh span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.prh b{font-size:18px}.prh span{color:var(--dim);font-size:14px;font-weight:500}.prh button{width:48px;height:48px;padding:0}.prh button::before{margin:0}
+.prline{position:relative;border-radius:12px;background:linear-gradient(#26292c,#3a3f43);color:#fff;touch-action:none;overflow:hidden;flex:none}#prall{height:54px}#przoom{height:clamp(120px,19dvh,180px)}
+.prline .reg{position:absolute;top:0;bottom:0;background:#ffb74a55;border:solid #ffb74a;border-width:3px 0}#prall .reg{border-width:0;background:#ffb74aaa;min-width:4px}.prline .ph{position:absolute;top:0;bottom:0;width:3px;margin-left:-1px;background:#fff;box-shadow:0 0 5px #000;pointer-events:none}
+.prline .t{position:absolute;bottom:5px;font-size:13px;font-weight:700;pointer-events:none;text-shadow:0 1px 3px #000}#prall .p{position:absolute;top:4px;height:11px;border-radius:4px;background:#6fc0ff;min-width:4px}
+#przoom .h{position:absolute;top:0;bottom:0;width:52px;display:grid;place-items:center;cursor:ew-resize}#przoom .h::before{content:"";width:16px;height:72%;border-radius:8px;background:#ffb74a;box-shadow:0 1px 5px #000a}#przoom .h.a{margin-left:-44px}#przoom .h.b{margin-left:-8px}#przoom .h span{position:absolute;top:4px;background:#0b1210;color:#ffd68f;border-radius:6px;padding:2px 6px;font-size:14px;font-weight:700}
+#przoom .tick{position:absolute;bottom:0;width:1px;height:9px;background:#fff6;pointer-events:none}#prhint{position:absolute;inset:0;display:grid;place-items:center;font-weight:700;font-size:17px;text-align:center;pointer-events:none;padding:0 20px}
+#pragain{position:relative;height:clamp(76px,12dvh,104px);flex:none;overflow:hidden;background:var(--red)!important;color:#fff!important;touch-action:pan-y;font-size:22px;font-weight:800;border-radius:16px;display:grid;place-items:center;padding:0}#pragain i{position:absolute;inset:0 auto 0 0;background:#fff3;pointer-events:none}#pragain span,#pragain small{position:relative;pointer-events:none}#pragain small{display:block;font-size:13.5px;font-weight:600;opacity:.95}
+.prrow{display:grid;gap:8px;flex:none}.prrow.three{grid-template-columns:1fr 1.5fr 1fr}.prrow.two{grid-template-columns:1fr 1fr}.prrow.four{grid-template-columns:repeat(4,1fr)}.prrow button{height:clamp(52px,7.5dvh,66px);padding:0 6px;background:var(--track);color:var(--ink);font-size:17px}.prrow.three button{font-weight:800}#prpl{background:var(--fill);color:#221a10}#prpl::before{width:30px;height:30px;margin:0}
+.prrow [aria-pressed=true]{background:var(--fill)!important;color:#221a10!important}#prloop{height:60px;flex:none;background:#12964a;color:#fff;font-size:19px;font-weight:800}#prloop.on{background:#1b4f86}#prloop:disabled{opacity:.45}
+#prparts{display:flex;gap:8px;flex-wrap:wrap;align-items:center;flex:none}#prparts button{height:48px;padding:0 14px;background:#2d6da8;color:#fff;touch-action:none;font-weight:700}#prparts button[aria-pressed=true]{background:var(--fill);color:#221a10}#prparts .undo{background:var(--track);color:var(--ink)}#prparts select{height:48px;width:auto;min-width:130px;flex:1;max-width:220px;background:var(--track);color:var(--ink);border:1px solid var(--dim);border-radius:12px;padding:0 10px;font-weight:700}
+#prbin{position:sticky;bottom:0;height:70px;flex:none;border-radius:14px;background:#a3271a;color:#fff;display:grid;place-items:center;font-weight:800;font-size:18px;z-index:3}#prbin.over{background:#e2331f;outline:4px solid #fff}#prac .ghost{position:fixed;z-index:9;pointer-events:none;transform:translate(-50%,-120%);opacity:.95}
+#prcount{position:absolute;inset:0;display:grid;place-items:center;font-size:64px;font-weight:800;background:#000a;pointer-events:none}#prmore summary{height:44px;display:flex;align-items:center;font-weight:700}#prmore .srow{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:8px;font-weight:700;margin-bottom:8px}#prmore .srow select{height:46px}#prmore p{margin:4px 0 0;font-size:13.5px;color:var(--dim);font-weight:500}
+@media(max-height:560px) and (orientation:landscape){#prac[open]{display:grid;grid-template-columns:1fr 1fr;align-content:start}#prac .prh,#prall,#przoom,#prmore{grid-column:1/-1}#przoom{height:96px}#prall{height:40px}}
+#prmute{height:50px;width:100%;background:var(--track);color:var(--ink)}#prmute[aria-pressed=true]{background:var(--fill);color:#221a10}
 </style>
 </head>
 <body><div id="app">
@@ -808,7 +826,7 @@ body[data-tab=music] #pre{display:none}
 <header>
  <div class="logo"><img class="ai" alt="BandBox Remote" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImEiIHgxPSIwIiB5MT0iMCIgeDI9IjAiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiM0YTQ1NDEiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMxNjE0MTIiLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0ibSIgZ3JhZGllbnRVbml0cz0idXNlclNwYWNlT25Vc2UiIHgxPSIwIiB5MT0iNjYiIHgyPSIwIiB5Mj0iMTkwIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNmZjlhM2MiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNlMjU2MWEiLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0icyIgeDE9IjAiIHkxPSIwIiB4Mj0iMCIgeTI9IjEiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iI2Y0ZjFlYyIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2E5YTQ5ZCIvPjwvbGluZWFyR3JhZGllbnQ+PHJhZGlhbEdyYWRpZW50IGlkPSJvIiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSIgY3g9IjI1MCIgY3k9IjM3MiIgcj0iMTc4Ij48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNmZjlhM2MiLz48c3RvcCBvZmZzZXQ9Ii40NSIgc3RvcC1jb2xvcj0iI2UyNTYxYSIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzRhMjQxMyIvPjwvcmFkaWFsR3JhZGllbnQ+PC9kZWZzPjxyZWN0IHdpZHRoPSI1MTIiIGhlaWdodD0iNTEyIiByeD0iMTEyIiBmaWxsPSJ1cmwoI2EpIi8+CjxnIGZpbGw9Im5vbmUiIHN0cm9rZT0idXJsKCNtKSIgc3Ryb2tlLXdpZHRoPSIzMyI+PHBhdGggZD0iTTIwMyAxNzhhNzUgNzUgMCAwIDEgMTA2IDAiLz48cGF0aCBkPSJNMTU1IDEzMGExNDMgMTQzIDAgMCAxIDIwMiAwIi8+PC9nPgo8cGF0aCBkPSJNOTYgMjAySDQxNkw0NTIgMjM4VjQwNEw0MTYgNDQwSDk2TDYwIDQwNFYyMzhaIiBmaWxsPSIjMGIwYTA5IiBzdHJva2U9InVybCgjcykiIHN0cm9rZS13aWR0aD0iMTciIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KPGcgZmlsbD0idXJsKCNzKSI+PGNpcmNsZSBjeD0iMTI2IiBjeT0iMjU4IiByPSIyMiIvPjxjaXJjbGUgY3g9IjE5NCIgY3k9IjI1OCIgcj0iMjIiLz48Y2lyY2xlIGN4PSIyNjIiIGN5PSIyNTgiIHI9IjIyIi8+PC9nPjxnIHN0cm9rZT0iIzBiMGEwOSIgc3Ryb2tlLXdpZHRoPSI5Ij48cGF0aCBkPSJNMTI2IDI1OGwtMTAtMTlNMTk0IDI1OHYtMjJNMjYyIDI1OGwxMS0xOCIvPjwvZz48Y2lyY2xlIGN4PSIzODQiIGN5PSIyNTgiIHI9IjE3IiBmaWxsPSIjMjVkMzY2Ii8+CjxwYXRoIGQ9Ik04OCAyOTZINDI0IiBzdHJva2U9InVybCgjcykiIHN0cm9rZS13aWR0aD0iOSIvPgo8ZyBzdHJva2U9InVybCgjbykiIHN0cm9rZS13aWR0aD0iMjEiPjxwYXRoIGQ9Ik0xMDYgMzE4djk4TTE0MiAzMTh2OThNMTc4IDMxOHY5OE0yMTQgMzE4djk4TTI1MCAzMTh2OThNMjg2IDMxOHY5OE0zMjIgMzE4djk4TTM1OCAzMTh2OThNMzk0IDMxOHY5OCIvPjwvZz48L3N2Zz4K"></div>
  <div><h1>BandBox Remote</h1><div id="status" role="status">Not connected</div></div>
- <div id="bat" role="img" hidden><i><u></u></i><b></b></div><div class="stamp">v0.9.14<br>2026-12-25 17:09</div><button id="cview" hidden><span id="cvt">Auto</span></button><button id="infob" aria-label="Info mode" aria-pressed="false">Info</button><button id="menu" aria-label="Settings">Settings</button>
+ <div id="bat" role="img" hidden><i><u></u></i><b></b></div><div class="stamp">v0.9.15<br>2026-12-25 17:22</div><button id="cview" hidden><span id="cvt">Auto</span></button><button id="infob" aria-label="Info mode" aria-pressed="false">Info</button><button id="menu" aria-label="Settings">Settings</button>
 </header>
 <button id="mon1" aria-live="polite" title="Tap to ping the amp" hidden><i id="led"></i><span id="mtext">Tap to ping the amp</span><b id="mms"></b></button>
 <div id="mmb" hidden><button id="mmgo" data-i="disc-3"><span>Music mode</span><em></em></button><button id="mmx" data-i="x">Exit</button></div>
@@ -935,7 +953,7 @@ body[data-tab=music] #pre{display:none}
 <dialog id="mnu"><h2>Settings<button id="mnux" aria-label="Close">Close</button></h2><div id="mcardbox"></div></dialog>
 <dialog id="sq"><h2>Save your changes first?</h2><p id="sqt"></p><form method="dialog"><button class="go" value="save" id="sqs"></button><button value="new" id="sqn">Save as new preset</button><button value="skip" id="sqk">Do not save, go on</button><button value="" id="sqc">Cancel</button><label><input type="checkbox" id="sqno"> Do not ask again. You can turn it on in Settings</label></form></dialog>
 <dialog id="in"><h2><button id="inback" aria-label="Back" hidden></button><span id="inh"></span><button id="inx" aria-label="Close"></button></h2><div id="inbody"></div></dialog>
-<dialog id="mup"></dialog><dialog id="mut"><h2 data-i="activity">Test my amp</h2><div id="mutb"></div></dialog><dialog id="mupk"></dialog>
+<dialog id="mup"></dialog><dialog id="prac" aria-label="Practise a part"></dialog><dialog id="mut"><h2 data-i="activity">Test my amp</h2><div id="mutb"></div></dialog><dialog id="mupk"></dialog>
 <dialog id="mubk"><h2>Back to JBL setup</h2><ul class="muck" id="mubl"></ul><p id="mubt"></p><button class="go" id="mubg" data-i="rotate-ccw">Try again</button><form method="dialog"><button>Close</button></form></dialog>
 <dialog id="muq"><h2 data-i="ear">Do you still hear the music?</h2><p>This is the first change of the equalizer. Without an answer the original sound is back in <b id="muqn">15</b> seconds.</p><form method="dialog"><button class="go" value="yes" data-i="check">Yes, it sounds fine</button><button value="" data-i="undo-2">No, put it back</button></form></dialog>
 <dialog id="un"><h2 data-i="bluetooth">The connection is unstable</h2><p id="unt"></p><p>The status line shows what the amp answers and how long it takes, so you can see if it gets better. Sitting closer to the amp usually helps.</p><form method="dialog"><button class="go" value="show" data-i="eye">Show it for 10 minutes</button><button value="" data-i="x">Not now</button><button value="never" data-i="bell-off">Do not suggest this again</button><small>You can turn the question on again in Settings, Help and feedback.</small></form></dialog>
@@ -956,6 +974,7 @@ body[data-tab=music] #pre{display:none}
 <p>The name shows the gear a sound resembles. Brand names belong to their owners, who have no part in this app.</p>
 <p>Based on the open source project BandBox Studio. Stem AI commands come from Bandbox Stagehand. Both use the MIT license. Title font: DM Serif Display (SIL Open Font License). Icons: Lucide (ISC License).</p>
 <p>Part of the song search is the <a href="https://guitartoneadapt.com/guitar-tone-dataset/" target="_blank" rel="noopener noreferrer">Guitar Tone Dataset</a> by GuitarToneAdapt, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>. Changes: entries without sources are marked Estimate, texts are shortened, and the settings are converted to the models in the BandBox. GuitarToneAdapt has not approved this app.</p>
+<h3>v0.9.15, 25 Dec 2026</h3><ul><li>New: Practise a part, on the Music page. Repeat a part of a Spotify song 2, 3 or 5 times, or until you stop it</li><li>Made for one hand: Again repeats the last seconds, and you drag on it to choose how many. Drag the two handles to set the part</li><li>Save parts for each song, such as Verse and Solo. Tap one to repeat it, or drag it to the red field to delete it</li><li>Under More: a break between the rounds, pause at the end, and the guitar in the song on or off</li></ul>
 <h3>v0.9.14, 25 Dec 2026</h3><ul><li>Check the room ends with a short, cheerful tone, and then the song goes on</li></ul>
 <h3>v0.9.13, 25 Dec 2026</h3><ul><li>Change song with one click on the knob: right and back is next, left and back is previous. The app puts the volume back to where it was</li><li>If songs change when you only want to set the volume, choose 2 clicks under Knob and buttons</li><li>Small, very quiet clicks confirm play, pause, next and previous. Settings, App, Music clicks: four sounds, one click or off</li></ul>
 <h3>v0.9.12, 25 Dec 2026</h3><ul><li>Music: Connect Spotify. You get play, pause, previous and next, the song, the artist and the album art. It needs Spotify Premium</li><li>With Spotify connected, the knob changes songs and the button with three lines plays and pauses. You can change it under Knob and buttons</li><li>Music app has the choice Auto</li></ul>
@@ -1285,7 +1304,7 @@ function bar(name,o,on){
 }
 const pusher=fn=>{let n=null,b=false;return async v=>{n=v;if(b)return;b=true;while(n!==null&&link){const x=n;n=null;await guard(()=>fn(x))}n=null;b=false}};
 const ordered=()=>[...presets.filter(x=>x.id>=51),...presets.filter(x=>x.id<51)];
-function setDirty(d){dirty=d;if(!d)setBase();const own=info&&info.id>=51,b=$("save");b.disabled=!ready||!info||!d;b.textContent=!d?"Saved":own?"Save":"Save as";document.title=(d?"* ":"")+"BandBox Remote v0.9.14";if(!d)savedSlots=info?slotsOf(info):null;remember()}
+function setDirty(d){dirty=d;if(!d)setBase();const own=info&&info.id>=51,b=$("save");b.disabled=!ready||!info||!d;b.textContent=!d?"Saved":own?"Save":"Save as";document.title=(d?"* ":"")+"BandBox Remote v0.9.15";if(!d)savedSlots=info?slotsOf(info):null;remember()}
 let tab="sound",tabWas=tab;
 function showTab(){document.body.dataset.tab=tab;for(const b of $("nav").children){if(!b.dataset.t)continue;const on=b.dataset.t===tab;b.setAttribute("aria-selected",on);$("t-"+b.dataset.t).hidden=!on||!link||!info||homeHold}showInfo();if(tab==="sounds"&&!$("list").children.length&&!$("q").value)showLib();
   showChain();
@@ -4276,7 +4295,7 @@ function openSets(s,m){
 setIcon($("pssave"),"plus");
 const setName=s=>{const n=nowSlot[s.slot];if(!n||n.key!==s.alg+":"+s.cfg)return null;return n.name+(Object.entries(n.v).some(([id,v])=>{const p=s.params.find(p=>p.id===+id);return p&&Math.abs(p.v-v)>.5})?" (changed)":"")};
 /* move what is stored in the browser to another device */
-const packAll=()=>btoa(unescape(encodeURIComponent(JSON.stringify({gear:mine,mixes,heard,opt,rhy:rmine,look:{theme:look.theme,mode:look.mode},at:packPlace(),tips:[...tipSeen]}))));
+const packAll=()=>btoa(unescape(encodeURIComponent(JSON.stringify({gear:mine,mixes,heard,opt,rhy:rmine,look:{theme:look.theme,mode:look.mode},at:packPlace(),tips:[...tipSeen],parts:prParts}))));
 $("mout").onclick=()=>openCont();
 $("min").onclick=()=>setTimeout(async()=>{const t=await ask("Paste the link or the text","");if(t)takeAll(t)});
 function takeAll(t){
@@ -4286,7 +4305,7 @@ function takeAll(t){
       mine[k]=(mine[k]||[]).filter(y=>y.name!==name).concat(y);n++}
     for(const x of Array.isArray(o.heard)?o.heard.slice(0,100):[]){const y=goodHeard(x);if(y){heard=[y,...heard.filter(z=>z.name!==y.name)].slice(0,100);n++}}keepHeard();showLib();
     for(const x of o.mixes||[])if(x&&x.name&&[x.type,x.lvl,x.mute,x.solo].every(Array.isArray)){mixes=mixes.filter(y=>y.name!==x.name).concat(x);n++}
-    for(const k in opt)if(o.opt&&typeof o.opt[k]==="boolean")opt[k]=o.opt[k];{const q=o.opt&&goodBar(o.opt.bar);if(q){barNow=q;opt.bar=[...q];drawBar()}}if(o.opt&&(o.opt.inst===""||INST.some(i=>i.id===o.opt.inst))){opt.inst=o.opt.inst;gateAt=null;for(const i of INST){const q=+((o.opt.qoff||{})[i.id]);if(q>=-30&&q<=40)opt.qoff[i.id]=q}showInst();showLib()}for(const x of o.rhy||[])if(x&&x.n&&(x.k==="d"||x.k==="m")&&x.b>=30&&x.b<=240&&Number.isInteger(x.p)&&x.p>=0&&x.p<16){rmine=rmine.filter(y=>y.n!==x.n||y.k!==x.k).concat({n:String(x.n).slice(0,24),k:x.k,p:x.p,b:Math.round(x.b)});n++}if(o.opt)muTake(o.opt.mu);if(o.look&&THEMES[o.look.theme])look.theme=o.look.theme;if(o.look&&["sun","light","dark"].includes(o.look.mode))look.mode=o.look.mode;keepLook();keepRhy();showRhythm();keepOpt();keepMine();keepMixes();takePlace(o.at);for(const k of Array.isArray(o.tips)?o.tips:[])if(TIPS[k])tipSeen.add(k);keepTips();toast("Your settings are here"+(n?", with "+n+" of your own sounds":""))}catch(e){toast("That text is not from this app",true)}}
+    for(const k in opt)if(o.opt&&typeof o.opt[k]==="boolean")opt[k]=o.opt[k];{const q=o.opt&&goodBar(o.opt.bar);if(q){barNow=q;opt.bar=[...q];drawBar()}}if(o.opt&&(o.opt.inst===""||INST.some(i=>i.id===o.opt.inst))){opt.inst=o.opt.inst;gateAt=null;for(const i of INST){const q=+((o.opt.qoff||{})[i.id]);if(q>=-30&&q<=40)opt.qoff[i.id]=q}showInst();showLib()}for(const x of o.rhy||[])if(x&&x.n&&(x.k==="d"||x.k==="m")&&x.b>=30&&x.b<=240&&Number.isInteger(x.p)&&x.p>=0&&x.p<16){rmine=rmine.filter(y=>y.n!==x.n||y.k!==x.k).concat({n:String(x.n).slice(0,24),k:x.k,p:x.p,b:Math.round(x.b)});n++}if(o.opt)muTake(o.opt.mu);if(o.parts)prTake(o.parts);if(o.look&&THEMES[o.look.theme])look.theme=o.look.theme;if(o.look&&["sun","light","dark"].includes(o.look.mode))look.mode=o.look.mode;keepLook();keepRhy();showRhythm();keepOpt();keepMine();keepMixes();takePlace(o.at);for(const k of Array.isArray(o.tips)?o.tips:[])if(TIPS[k])tipSeen.add(k);keepTips();toast("Your settings are here"+(n?", with "+n+" of your own sounds":""))}catch(e){toast("That text is not from this app",true)}}
 
 /* ---------- info mode ---------- */
 let infoOn=false;try{infoOn=localStorage.getItem("bbr-info")==="1"}catch(e){}
@@ -4346,7 +4365,7 @@ $("oinfo").onclick=()=>$("infob").onclick();$("oviews").onchange=e=>setView(e.ta
 if(!("wakeLock" in navigator))$("owake").hidden=$("owakep").hidden=true;
 let lock=null;async function awake(){
   if(!("wakeLock" in navigator))return;
-  try{if(opt.wake&&link&&!document.hidden){if(!lock||lock.released)lock=await navigator.wakeLock.request("screen")}else if(lock){await lock.release();lock=null}}catch(e){}
+  try{if((opt.wake&&link||$("prac").open)&&!document.hidden){if(!lock||lock.released)lock=await navigator.wakeLock.request("screen")}else if(lock){await lock.release();lock=null}}catch(e){}
 }
 document.addEventListener("visibilitychange",awake);
 for(const n of ["fullscreenchange","webkitfullscreenchange"])document.addEventListener(n,showOpt);
@@ -5098,7 +5117,7 @@ gear:"gear utstyr list liste amps forsterkere pedals pedaler effects effekter",
 info:"about om version versjon licence license lisens jordal edb",
 news:"new nytt news nyheter changes endringer changelog version versjon update oppdatering",
 bug:"bug moth moll story historie",
-sound:"tone amp effects effekter",sounds:"sounds songs sanger lyder library bibliotek",music:"music musikk speaker hoyttaler equalizer eq spotify album kontor office",mixer:"mixer mikser stem",looper:"loop looper",rhythm:"rhythm rytme drums trommer metronome metronom",tuner:"tuner stemmer stemme stemmeapparat"};
+sound:"tone amp effects effekter",sounds:"sounds songs sanger lyder library bibliotek",music:"practise repeat loop part ove repeter parti spole music musikk speaker hoyttaler equalizer eq spotify album kontor office",mixer:"mixer mikser stem",looper:"loop looper",rhythm:"rhythm rytme drums trommer metronome metronom",tuner:"tuner stemmer stemme stemmeapparat"};
 const sfind=setIcon(el("label"),"search"),sfq=el("input"),sres=el("div");
 sfind.id="sfind";sfq.id="sfq";sfq.type="search";sfq.placeholder="Search settings";sfq.setAttribute("aria-label","Search settings");sfq.autocomplete="off";sfq.enterKeyHint="search";sfind.append(sfq);
 sres.id="sres";sres.hidden=true;$("t-setup").prepend(sfind,sres);
@@ -5395,13 +5414,13 @@ async function spApi(m,u,again){
   return j}
 /* what plays now */
 async function spNow(){if(!SP.a||SP.busy||Date.now()<SP.wait)return;SP.busy=1;const n=SP.seen;
-  try{const j=await spApi("GET","?additional_types=track,episode");if(n!==SP.seen||!SP.a)return;const i=j&&j.item,im=i&&(i.album||i).images,u=im&&im.length?(im.find(q=>q.width&&q.width<=320&&q.width>=200)||im[0]).url:"";
-    MU.play=!!(j&&j.is_playing);MU.song=i?i.name||"":"";MU.artist=i?(i.artists||[]).map(a=>a.name).join(", ")||i.show&&i.show.name||"":"";MU.art=/^https:\/\/[\w.-]+\.(scdn\.co|spotifycdn\.com)\//.test(u||"")?u:"";SP.msg="";muShow()}
+  try{const t0=performance.now(),j=await spApi("GET","?additional_types=track,episode");if(n!==SP.seen||!SP.a)return;prSync(j,t0,performance.now());const i=j&&j.item,im=i&&(i.album||i).images,u=im&&im.length?(im.find(q=>q.width&&q.width<=320&&q.width>=200)||im[0]).url:"";
+    MU.play=!!(j&&j.is_playing);MU.song=i?i.name||"":"";MU.artist=i?(i.artists||[]).map(a=>a.name).join(", ")||i.show&&i.show.name||"":"";MU.art=/^https:\/\/[\w.-]+\.(scdn\.co|spotifycdn\.com)\//.test(u||"")?u:"";SP.msg="";muShow();if(prOpen()&&PR.id!==PR.seen){PR.seen=PR.id;prDraw()}}
   catch(e){if(SP.a&&e.message!==SP.msg&&e.s){SP.msg=e.message;toast(e.message,true)}}finally{SP.busy=0}}
 async function spOp(k){SP.seen++;try{await spApi(k==="play"||k==="pause"?"PUT":"POST",k==="prev"?"/previous":"/"+k);MU.play=k!=="pause";muShow();setTimeout(spNow,500);setTimeout(spNow,1800);return true}catch(e){toast(e.message,true);return false}}
 /* the knob and the button follow, but only when you have not chosen yourself */
 function spMap(on){const m=opt.mu.map,off=k=>MUK[k][2],was=on?off:k=>MUON[k];if(Object.keys(MUK).every(k=>m[k]===was(k)))for(const k in MUK)m[k]=on?MUON[k]:off(k);else if(!on&&opt.mu.tr!==true)for(const k in MUK)m[k]=MUOFF[m[k]]||m[k]}
-function spOff(msg){if(!SP.a)return;SP.a=null;SP.seen++;spKeep();spMap(false);if(opt.mu.app==="auto")opt.mu.app="spotify";Object.assign(MU,{song:"",artist:"",art:"",play:null});muKeep();muFill();muShow();if(msg)toast(msg,true)}
+function spOff(msg){if(!SP.a)return;PR.id="";PR.on=false;SP.a=null;SP.seen++;spKeep();spMap(false);if(opt.mu.app==="auto")opt.mu.app="spotify";Object.assign(MU,{song:"",artist:"",art:"",play:null});muKeep();muFill();muShow();if(msg)toast(msg,true)}
 async function spReturn(){const q=new URLSearchParams(location.search);if(!q.has("state")||!(q.has("code")||q.has("error")))return;const full=location.href;let k=null;try{k=JSON.parse(localStorage.getItem("bbr-spotv"))}catch(e){}
   if(!k){if(q.has("code"))alert("The login opened in another browser. Copy the address of this page, and open it in the browser where you use BandBox Remote (Bluefy).");return}
   history.replaceState(null,"",location.pathname+location.hash);try{localStorage.removeItem("bbr-spotv")}catch(e){}
@@ -5542,13 +5561,14 @@ async function muTest(){
 const muB=(id,i,name,fn,cls)=>{const b=setIcon(el("button",cls||""),i);if(id)b.id=id;b.type="button";b.setAttribute("aria-label",name);b.title=name;b.onclick=fn;return b};
 const muTr=()=>{const d=el("div","mutr");d.append(muB("","skip-back","Previous song",()=>muOp("prev")),muB("","pause","Pause",()=>muOp(MU.play===false?"play":"pause"),"mupl"),muB("","skip-forward","Next song",()=>muOp("next")),muB("","volume-x","Mute",()=>muMuteNow(),"mumu"));return d};
 const spBox=()=>{const d=el("div","spbox"),b=setIcon(el("button","","Connect Spotify"),"link");b.type="button";b.onclick=spLogin;d.append(b,el("small","","Play, pause, next, song and album art. Needs Premium. Connect to the amp again afterwards."));return d};
+const prBtn=()=>{const b=setIcon(el("button","prgo","Practise a part"),"repeat-2");b.type="button";b.onclick=()=>prShow();return b};
 const muVols=[];const muVolBar=()=>{const b=bar("Volume",{min:0,max:32,step:1},muVol);b.classList.add("muvol");setIcon(b.querySelector("span"),"volume-2");muVols.push(b);return b};
 function muVolShow(){for(const b of muVols){b.classList.toggle("dis",stem.music===null||stem.music===undefined);if(!b.busy())b.show(stem.music??0)}}
 {const s=$("t-music"),off=el("div");off.id="muoff";const ul=el("ul");for(const[i,t]of[["sliders-vertical","Sound that fits the room"],["hand","Knob and buttons: mute and change sound"],["undo-2","One tap back to normal"]])ul.append(setIcon(el("li","",t),i));
  const go=setIcon(el("button","go","Start music mode"),"play");go.id="mustart";go.onclick=()=>muMode(true);off.append(setIcon(el("div","big"),"disc-3"),el("h3","","Use the BandBox as a speaker"),ul,go);
- const jb=setIcon(el("button","","Back to JBL setup"),"rotate-ccw");jb.onclick=muReset;off.append(jb);
+ const jb=setIcon(el("button","","Back to JBL setup"),"rotate-ccw");jb.onclick=muReset;off.append(prBtn(),jb);
  const on=el("div");on.id="muon";
- const c1=el("div","muc"),n=el("div","munow"),art=muB("muart","music","Open the player",()=>muOpen(),"muart"),tx=el("div","mutx");tx.append(el("b"),el("span"),el("small"));const ap=muB("muapp","","Open the music app",muApp,"muapp");n.append(art,tx,ap);c1.append(n,muTr(),muVolBar(),spBox());
+ const c1=el("div","muc"),n=el("div","munow"),art=muB("muart","music","Open the player",()=>muOpen(),"muart"),tx=el("div","mutx");tx.append(el("b"),el("span"),el("small"));const ap=muB("muapp","","Open the music app",muApp,"muapp");n.append(art,tx,ap);c1.append(n,muTr(),muVolBar(),spBox(),prBtn());
  const c2=el("div","muc"),h=el("div","muh"),pre=el("button");pre.id="mupre";pre.type="button";pre.setAttribute("aria-haspopup","dialog");pre.onclick=()=>muPreset();h.append(pre,muB("muuse","ear","What Auto uses",()=>{MU.menu=!MU.menu;MU.fine=false;muDraw()},"muic"),muB("mufi","sliders-horizontal","Frequency and width",()=>{MU.fine=!MU.fine;MU.menu=false;muDraw()},"muic"));
  const why=el("div");why.id="muwhy";const dd=el("div","mudd");dd.id="muuses";dd.setAttribute("role","menu");
  for(const k in MUL){const b=setIcon(el("button"),MUL[k][1]),t=el("span","",MUL[k][0]);t.append(el("small","",MUL[k][2]));b.dataset.k=k;b.type="button";b.setAttribute("role","menuitemcheckbox");b.append(t,el("i"));b.onclick=()=>{const u=opt.mu.uses;u[k]=!u[k];muKeep();if(k==="live")muLive(u.live);if(!u.room&&!u.live)MU.noise=null;muDraw();if(MU.on)muSend(muWant())};dd.append(b)}
@@ -5564,7 +5584,7 @@ function muVolShow(){for(const b of muVols){b.classList.toggle("dis",stem.music=
  const jb2=setIcon(el("button","","Back to JBL setup"),"rotate-ccw");jb2.onclick=muReset;const al=el("button","tog opt","Album art from Deezer");al.id="muartb";setIcon(al,"image");al.onclick=()=>{opt.mu.art=!opt.mu.art;muKeep();muArtK="";MU.art="";muArt();muDraw()};
  on.append(c1,c2,fold("keys","Knob and buttons","Choose what they do","hand",...rows,el("p","","★ is the default. Works while this app is open and connected."),df,all),fold("more","More","Test, back to JBL","ellipsis",(()=>{const b=setIcon(el("button","","Disconnect Spotify"),"unplug");b.id="spoff";b.type="button";b.onclick=()=>{spOff();toast("Spotify is disconnected")};return b})(),muTestB(),al,el("p","","Song and artist are sent to Deezer to find the picture."),jb2));s.append(off,on)}
 /* pop-ups */
-{const p=$("mup"),h=el("h2","","Now playing"),tx=el("div","mutx");h.append(muB("","x","Close",()=>p.close()));tx.append(el("b"),el("span"),el("small"));const g=el("button");g.id="mugo";g.onclick=muApp;const l=el("label","srow"),x=el("select");x.id="muapps";x.append(new Option("Choose",""),new Option("Auto","auto"));for(const k in MUA)x.append(new Option(MUA[k][0],k));x.onchange=()=>{opt.mu.app=x.value;muKeep();muDraw()};l.style.marginTop="10px";l.append(setIcon(el("span","","Music app"),"smartphone"),x);p.append(h,el("div","muart"),tx,muTr(),muVolBar(),spBox(),g,l);setIcon(p.querySelector(".muart"),"music");p.onclick=e=>{if(e.target===p)p.close()}
+{const p=$("mup"),h=el("h2","","Now playing"),tx=el("div","mutx");h.append(muB("","x","Close",()=>p.close()));tx.append(el("b"),el("span"),el("small"));const g=el("button");g.id="mugo";g.onclick=muApp;const l=el("label","srow"),x=el("select");x.id="muapps";x.append(new Option("Choose",""),new Option("Auto","auto"));for(const k in MUA)x.append(new Option(MUA[k][0],k));x.onchange=()=>{opt.mu.app=x.value;muKeep();muDraw()};l.style.marginTop="10px";l.append(setIcon(el("span","","Music app"),"smartphone"),x);p.append(h,el("div","muart"),tx,muTr(),muVolBar(),spBox(),prBtn(),g,l);setIcon(p.querySelector(".muart"),"music");p.onclick=e=>{if(e.target===p)p.close()}
  const k=$("mupk"),q=el("h2","","Sound"),r=el("div","mugrid");q.append(muB("","x","Close",()=>k.close()));for(const[a,m]of[["auto",MUX.auto],...Object.entries(MUP),["own",MUX.own],["jbl",MUX.jbl]]){const b=setIcon(el("button",a==="auto"?"wide":"",m[0]),m[1]);b.dataset.k=a;b.onclick=()=>muPick(a);r.append(b)}k.append(q,r);k.onclick=e=>{if(e.target===k)k.close()}}
 function muOpen(){muDraw();if(!$("mup").open)$("mup").showModal()}function muPreset(){for(const b of $("mupk").querySelectorAll("[data-k]"))b.setAttribute("aria-pressed",b.dataset.k===opt.mu.pre);$("mupk").showModal()}
 /* moving a fader makes it My own */
@@ -5596,6 +5616,100 @@ function muSel(){const e=MU.eq;$("mufine").hidden=!MU.fine||!e||!e.full;[...$("m
 $("mmgo").onclick=()=>{if(tab!=="music")tabOf("music").click();else muOpen()};$("mmx").onclick=()=>muMode(false);$("mubg").onclick=()=>{$("mubk").close();muReset()};
 /* the volume comes when the page opens, also outside music mode */
 setInterval(()=>{if(link&&!$("t-music").hidden&&!MU.busy)muVolShow()},700);muDraw();
+/* ---------- practise a part ----------
+   Repeats a part of the song that Spotify plays, by moving Spotify back when the part ends. Spotify can not change the speed.
+   The place in the song is counted here between the answers from Spotify. After our own move, older answers are left out for a moment.
+   Parts are kept for each song in bbr-parts, and follow the link to another device. */
+const PR={id:"",name:"",dur:0,pos:0,at:0,play:false,a:null,b:null,on:false,done:0,lag:250,grace:0,run:0,hold:0,busy:false,undo:null,zoom:null};
+let prParts={};try{const x=JSON.parse(localStorage.getItem("bbr-parts"));if(x&&typeof x==="object"&&!Array.isArray(x))prParts=x}catch(e){}
+{const d=opt.pr&&typeof opt.pr==="object"?opt.pr:{},ok=(v,l,s)=>l.includes(v)?v:s;opt.pr={n:ok(d.n,[2,3,5,0],3),gap:ok(d.gap,[0,2,4],0),end:ok(d.end,["go","stop"],"go"),sec:d.sec>=3&&d.sec<=60?Math.round(d.sec):10}}
+const PRN=["Intro","Verse","Chorus","Bridge","Solo","Riff","Outro","Part"],prT=ms=>{const s=Math.max(0,ms)/1e3;return Math.floor(s/60)+":"+String(Math.floor(s%60)).padStart(2,"0")},prT1=ms=>prT(ms)+"."+Math.floor(Math.max(0,ms)/100%10);
+const prPos=()=>Math.max(0,Math.min(PR.dur||0,PR.pos+(PR.play&&!PR.busy?performance.now()-PR.at:0))),prOpen=()=>$("prac").open,prClamp=(v,a=0,b=PR.dur)=>Math.max(a,Math.min(b,v));
+const prKeep=()=>{const k=Object.keys(prParts);while(k.length>200)delete prParts[k.shift()];try{localStorage.setItem("bbr-parts",JSON.stringify(prParts))}catch(e){toast("The part could not be stored",true)}},prList=()=>(prParts[PR.id]||{l:[]}).l;
+function prGood(o){const r={};if(o&&typeof o==="object")for(const k of Object.keys(o).slice(0,200)){const x=o[k];if(!/^[\w:.-]{5,60}$/.test(k)||!x||!Array.isArray(x.l))continue;const l=x.l.filter(p=>p&&isFinite(p.a)&&isFinite(p.b)&&p.b-p.a>=500&&p.a>=0).slice(0,24).map(p=>({n:String(p.n||"Part").slice(0,20),a:Math.round(p.a),b:Math.round(p.b)}));if(l.length)r[k]={n:String(x.n||"").slice(0,80),l}}return r}
+function prTake(o){Object.assign(prParts,prGood(o));prKeep();if(prOpen())prDraw()}
+/* an answer from Spotify. t0 and t1: when it was asked for, and when it came */
+function prSync(j,t0,t1){const i=j&&j.item;if(!i||!i.duration_ms){if(prOpen()&&!PR.id)prDraw();return}
+  if(i.id!==PR.id){PR.run++;Object.assign(PR,{id:i.id,name:i.name||"",dur:i.duration_ms,a:null,b:null,on:false,hold:0,busy:false,zoom:null,undo:null,grace:0});if(prOpen())prDraw()}
+  if(PR.busy||PR.hold||t0<PR.grace)return;const p=(j.progress_ms||0)+(j.is_playing?(t1-t0)/2:0),off=Math.abs(p-prPos());
+  if(PR.on&&off>3e3&&(p<PR.a-1500||p>PR.b+1500)){prStop();toast("You moved in Spotify, so the repeat stopped")}
+  const was=PR.play;PR.pos=p;PR.at=t1;PR.play=!!j.is_playing;if(was!==PR.play&&prOpen())prDraw()}
+/* move Spotify. False when it did not work */
+async function prSeek(ms){ms=Math.round(prClamp(ms,0,PR.dur-300));const me=++PR.run,t=performance.now();SP.seen++;PR.busy=true;PR.pos=ms;try{await spApi("PUT","/seek?position_ms="+ms);if(me!==PR.run)return false;const n=performance.now();PR.lag=PR.lag*.6+Math.min(900,n-t)*.4;PR.at=n;PR.grace=n+900;return true}
+  catch(e){if(me===PR.run){PR.on=false;toast(e.message,true);setTimeout(spNow,300)}return false}finally{if(me===PR.run){PR.busy=false;PR.at=performance.now();prDraw()}}}
+async function prPP(want){const go=want??!PR.play,p=prPos();PR.pos=p;PR.at=performance.now();PR.play=go;PR.grace=PR.at+900;prDraw();if(!await spOp(go?"play":"pause"))PR.play=!go;PR.at=performance.now();prDraw()}
+function prStop(){PR.on=false;PR.hold=0;PR.done=0;PR.run++;PR.busy=false;prDraw()}
+async function prStart(){if(PR.a===null)return;PR.on=true;PR.done=0;PR.hold=0;prDraw();if(await prSeek(PR.a)&&PR.on&&!PR.play)await prPP(true)}
+/* the end of the part: once more, a break first, or go on */
+async function prEnd(){PR.done++;const o=opt.pr;
+  if(o.n&&PR.done>=o.n){PR.on=false;PR.done=0;prDraw();if(o.end==="stop")await prPP(false);return}
+  if(!o.gap){await prSeek(PR.a);return}
+  const me=PR.run;PR.hold=performance.now()+o.gap*1e3;await prPP(false);if(!PR.on||PR.run!==me)return;if(!await prSeek(PR.a)||!PR.on)return;const m2=PR.run;while(PR.hold&&performance.now()<PR.hold-PR.lag*.6){await wait(50);if(!PR.on||PR.run!==m2)return}PR.hold=0;await prPP(true)}
+setInterval(()=>{if(!PR.on||!PR.play||PR.busy||PR.hold)return;if(prPos()>=PR.b-PR.lag*.6)prEnd()},60);
+setInterval(()=>{if(SP.a&&!document.hidden&&(prOpen()||PR.on))spNow()},2500);
+/* the last seconds once more */
+function prAgain(){if(!PR.id)return;const b=prPos();if(b<1500)return;PR.b=b;PR.a=Math.max(0,b-opt.pr.sec*1e3);PR.zoom=null;prStart()}
+function prSet(a,b){PR.a=prClamp(a);PR.b=prClamp(b);if(PR.b-PR.a<1e3)PR.b=Math.min(PR.dur,PR.a+1e3),PR.a=Math.min(PR.a,PR.b-1e3)}
+
+/* the page */
+{const d=$("prac"),bt=(id,i,t,f)=>{const b=setIcon(el("button","",t),i);b.id=id;b.type="button";b.onclick=f;return b},row=(c,...k)=>{const r=el("div","prrow "+c);r.append(...k);return r};
+ const h=el("div","prh"),x=bt("prx","x","",()=>d.close()),tx=el("div");x.setAttribute("aria-label","Close");tx.append(el("b"),el("span"));h.append(el("i"),tx,x);
+ const all=el("div","prline"),z=el("div","prline"),ag=el("button");all.id="prall";z.id="przoom";ag.id="pragain";ag.type="button";ag.append(el("i"),el("span"));
+ const more=el("details"),sm=setIcon(el("summary","","More"),"ellipsis"),dd=(id,i,t,l,f)=>{const w=el("label","srow"),s=el("select");s.id=id;l.forEach(([v,n])=>s.append(new Option(n,v)));s.onchange=()=>{f(s.value);keepOpt();prDraw()};w.append(setIcon(el("span","",t),i),s);return w};more.id="prmore";
+ more.append(sm,dd("prgap","timer","Break between",[[0,"\u2605 None"],[2,"2 seconds"],[4,"4 seconds"]],v=>opt.pr.gap=+v),dd("prend","flag","After the last time",[["go","\u2605 The song goes on"],["stop","Pause"]],v=>opt.pr.end=v),
+  bt("prmute","guitar","Guitar in the song: on",async()=>{await setMode(modeNow()==="play"?"all":"play");prDraw()}),el("p","","With a Bluetooth pedal or a keyboard: left arrow is Again, right arrow goes on, space is pause."));
+ const ps=el("div"),bin=setIcon(el("div","","Drop here to delete"),"trash-2");ps.id="prparts";bin.id="prbin";bin.hidden=true;const sb=spBox();sb.id="prsp";
+ d.append(h,sb,all,z,ps,bt("prloop","repeat-2","Repeat this part",()=>PR.on?prStop():prStart()),row("four",...[2,3,5,0].map(n=>{const b=el("button","",n?n+"\u00d7":"\u221e");b.type="button";b.dataset.n=n;b.setAttribute("aria-label",n?n+" times":"Until I stop it");b.onclick=()=>{opt.pr.n=n;keepOpt();prDraw()};return b})),
+  row("two",bt("pra","arrow-right","Starts here",()=>{const p=prPos();prSet(p,PR.b!==null&&PR.b>p+1e3?PR.b:p+1e4);PR.zoom=null;prDraw()}),bt("prb","flag","Ends here",()=>{const p=prPos();prSet(PR.a!==null&&PR.a<p-1e3?PR.a:Math.max(0,p-1e4),p);PR.zoom=null;prStart()})),
+  row("three",bt("prm","rotate-ccw","5 s",()=>prSeek(prPos()-5e3)),bt("prpl","pause","",()=>prPP()),bt("prp","rotate-cw","5 s",()=>prSeek(prPos()+5e3))),ag,bin,more);
+ d.addEventListener("close",()=>{if(PR.on)toast("The part still repeats. Open Practise a part to stop it");awake()});
+ /* drag: a small helper. down gives the moves, or nothing */
+ const drag=(e,down)=>e.addEventListener("pointerdown",ev=>{if(ev.button||!PR.id)return;const m=down(ev);if(!m)return;try{e.setPointerCapture(ev.pointerId)}catch(_){}ev.preventDefault();const mv=q=>{if(q.pointerId===ev.pointerId)m.move&&m.move(q)},up=q=>{if(q.pointerId!==ev.pointerId)return;for(const[n,f]of[["pointermove",mv],["pointerup",up],["pointercancel",up]])e.removeEventListener(n,f);PR.drag=false;m.up&&m.up(q,q.type==="pointercancel")};PR.drag=true;for(const[n,f]of[["pointermove",mv],["pointerup",up],["pointercancel",up]])e.addEventListener(n,f)});
+ /* the whole song: drag to move in it */
+ drag(all,ev=>{const at=q=>{const r=all.getBoundingClientRect();return prClamp((q.clientX-r.left)/r.width*PR.dur)};PR.scrub=at(ev);prPaint();return{move:q=>{PR.scrub=at(q);prPaint()},up:(q,no)=>{const p=PR.scrub;PR.scrub=null;if(no)return;if(PR.on&&(p<PR.a||p>PR.b))prStop();prSeek(p)}}});
+ /* the part, close up: drag an end, drag the middle, or drag across an empty line */
+ drag(z,ev=>{const[za,zb]=prWin(),r=z.getBoundingClientRect(),ms=q=>za+(q.clientX-r.left)/r.width*(zb-za),k=ev.target.closest(".h"),s0=ms(ev),a0=PR.a,b0=PR.b;PR.zoom=[za,zb];
+  const end=no=>{if(no){PR.a=a0;PR.b=b0}PR.zoom=null;prDraw();if(!no&&PR.on)prStart()};
+  if(k){const A=k.classList.contains("a");return{move:q=>{const v=(A?a0:b0)+ms(q)-s0;if(A)PR.a=prClamp(v,za,PR.b-1e3);else PR.b=prClamp(v,PR.a+1e3,zb);prPaint()},up:(q,no)=>end(no)}}
+  if(a0!==null&&s0>=a0&&s0<=b0)return{move:q=>{const v=prClamp(a0+ms(q)-s0,Math.max(0,za),Math.min(PR.dur,zb)-(b0-a0));PR.a=v;PR.b=v+b0-a0;prPaint()},up:(q,no)=>end(no)};
+  let far=false;return{move:q=>{if(!far&&Math.abs(q.clientX-ev.clientX)<12)return;far=true;const v=prClamp(ms(q),za,zb);PR.a=Math.min(s0,v);PR.b=Math.max(s0,v);prPaint()},up:(q,no)=>{if(!far||no){PR.a=a0;PR.b=b0;PR.zoom=null;if(!no){if(PR.on)prStop();prSeek(s0)}prDraw();return}prSet(PR.a,PR.b);PR.zoom=null;prStart()}}});
+ /* Again: a tap repeats the last seconds. Drag sideways for more or fewer seconds, and let go */
+ ag.addEventListener("pointerdown",ev=>{if(ev.button)return;const s0=opt.pr.sec,w=ag.clientWidth;let far=false;try{ag.setPointerCapture(ev.pointerId)}catch(_){}
+  const mv=q=>{const dx=q.clientX-ev.clientX;if(!far&&Math.abs(dx)<10)return;far=true;opt.pr.sec=Math.round(Math.max(3,Math.min(60,s0+dx/w*50)));prPaint()},off=()=>{for(const[n,f]of[["pointermove",mv],["pointerup",up],["pointercancel",no]])ag.removeEventListener(n,f)},up=()=>{off();if(far)keepOpt();ag.dataset.skip="1";setTimeout(()=>delete ag.dataset.skip,50);prAgain()},no=()=>{off();opt.pr.sec=s0;prPaint()};
+  for(const[n,f]of[["pointermove",mv],["pointerup",up],["pointercancel",no]])ag.addEventListener(n,f)});
+ ag.onclick=()=>{if(!ag.dataset.skip)prAgain()};
+ d.addEventListener("keydown",e=>{if(e.target.matches("select,input,summary"))return;const f={ArrowLeft:prAgain,PageUp:prAgain,ArrowRight:()=>PR.on?prStop():prSeek(prPos()+5e3),PageDown:()=>PR.on?prStop():prSeek(prPos()+5e3)," ":()=>prPP()}[e.key];if(f){e.preventDefault();f()}});
+ d.addEventListener("keyup",e=>{if(e.key===" "&&!e.target.matches("select,input,summary"))e.preventDefault()});
+}
+function prWin(){if(PR.zoom)return PR.zoom;if(PR.a===null){const p=prPos(),w=Math.min(PR.dur||3e4,3e4),k=Math.max(0,Math.min((PR.dur||w)-w,Math.floor(p/w)*w));return[k,k+w]}const n=PR.b-PR.a,m=Math.max(4e3,n*.45);return[PR.a-m,PR.b+m]}
+const prPct=(v,a,b)=>(v-a)/(b-a)*100;
+/* small changes many times a second: only places and numbers */
+function prPaint(){if(!prOpen())return;const p=PR.scrub??prPos(),D=PR.dur||1,all=$("prall"),z=$("przoom"),[za,zb]=prWin(),has=PR.a!==null,R=all.querySelector(".reg"),Z=z.querySelector(".reg"),q=(s)=>z.querySelector(s);
+  all.querySelector(".ph").style.left=prPct(p,0,D)+"%";const t=all.querySelector(".t");t.textContent=prT(p)+" / "+prT(PR.dur);t.style.left="8px";R.hidden=Z.hidden=q(".a").hidden=q(".b").hidden=!has;$("prhint").hidden=has;
+  if(has){R.style.left=prPct(PR.a,0,D)+"%";R.style.width=(PR.b-PR.a)/D*100+"%";Z.style.left=prPct(PR.a,za,zb)+"%";Z.style.width=(PR.b-PR.a)/(zb-za)*100+"%";q(".a").style.left=prPct(PR.a,za,zb)+"%";q(".b").style.left=prPct(PR.b,za,zb)+"%";q(".a span").textContent=prT1(PR.a);q(".b span").textContent=prT1(PR.b)}
+  const ph=q(".ph"),x=prPct(p,za,zb);ph.hidden=x<0||x>100;ph.style.left=x+"%";q(".t").textContent=has?((PR.b-PR.a)/1e3).toFixed(1)+" s":"";q(".t").style.left="8px";
+  const key=Math.round(za)+"|"+Math.round(zb);if(z.dataset.k!==key){z.dataset.k=key;z.querySelectorAll(".tick").forEach(e=>e.remove());const w=zb-za,st=w>9e4?1e4:w>4e4?5e3:1e3;for(let s=Math.ceil(Math.max(0,za)/st)*st;s<=Math.min(zb,PR.dur);s+=st){const e=el("i","tick");e.style.left=prPct(s,za,zb)+"%";if(s%5e3===0)e.style.height="17px";z.prepend(e)}}
+  const c=$("prcount"),left=PR.hold?Math.ceil((PR.hold-performance.now())/1e3):0;c.hidden=left<1;if(left>0&&c.textContent!==String(left))c.textContent=left;
+  const g=$("pragain");g.querySelector("i").style.width=(opt.pr.sec-3)/57*100+"%";const s=g.querySelector("span"),w="Again: last "+opt.pr.sec+" s";if(s.dataset.w!==w){s.dataset.w=w;s.textContent=w;s.append(el("small","","\u2190 drag for shorter or longer \u2192"))}}
+function prDraw(){const d=$("prac");if(!d.open)return;const ok=!!SP.a&&!!PR.id,has=PR.a!==null,o=opt.pr,h=d.querySelector(".prh"),l=prList();h.querySelector("i").style.backgroundImage=MU.art?'url("'+MU.art+'")':"";h.querySelector("b").textContent=PR.name||"Practise a part";h.querySelector("span").textContent=ok?MU.artist:SP.a?"Start a song in Spotify":"";
+  $("prsp").hidden=!!SP.a;$("prall").inert=$("przoom").inert=!ok;for(const b of d.querySelectorAll(".prrow button,#pragain"))b.disabled=!ok&&!b.dataset.n;
+  if(!$("prhint")){for(const e of[$("prall"),$("przoom")])e.append(el("div","reg"),el("div","ph"),el("div","t"));const z=$("przoom"),a=el("div","h a"),b=el("div","h b"),n=el("div","","Drag across here to choose a part"),c=el("div");n.id="prhint";c.id="prcount";a.append(el("span"));b.append(el("span"));z.append(a,b,n,c)}
+  $("prall").querySelectorAll(".p").forEach(e=>e.remove());for(const p of l){const e=el("div","p");e.style.left=p.a/PR.dur*100+"%";e.style.width=(p.b-p.a)/PR.dur*100+"%";$("prall").prepend(e)}
+  const L=$("prloop");L.disabled=!ok||!has;L.classList.toggle("on",PR.on);L.textContent=PR.on?"Stop repeating"+(o.n?" ("+Math.min(PR.done+1,o.n)+" of "+o.n+")":" ("+(PR.done+1)+")"):"Repeat this part";setIcon(L,PR.on?"x":"repeat-2");
+  for(const b of d.querySelectorAll("[data-n]"))b.setAttribute("aria-pressed",+b.dataset.n===o.n);setIcon($("prpl"),PR.play?"pause":"play");$("prpl").setAttribute("aria-label",PR.play?"Pause":"Play");$("prgap").value=o.gap;$("prend").value=o.end;
+  const mu=$("prmute"),off=modeNow()==="play"&&part===1;mu.hidden=!link;mu.textContent="Guitar in the song: "+(off?"off":"on");mu.setAttribute("aria-pressed",off);
+  const P=$("prparts");P.textContent="";P.hidden=!ok;l.forEach((p,i)=>{const b=setIcon(el("button","",p.n),"repeat-2");b.type="button";b.setAttribute("aria-pressed",has&&Math.abs(p.a-PR.a)<50&&Math.abs(p.b-PR.b)<50);prChip(b,p,i);P.append(b)});
+  if(PR.undo){const b=setIcon(el("button","undo","Undo"),"undo-2");b.type="button";b.onclick=()=>{const u=PR.undo;PR.undo=null;if(u.id===PR.id){(prParts[PR.id]=prParts[PR.id]||{n:PR.name,l:[]}).l.splice(u.i,0,u.p);prKeep()}prDraw()};P.append(b)}
+  if(has&&!l.some(p=>Math.abs(p.a-PR.a)<50&&Math.abs(p.b-PR.b)<50)){const s=el("select");s.setAttribute("aria-label","Save this part as");s.append(new Option("+ Save as...",""));PRN.forEach(n=>s.append(new Option(n,n)));s.onchange=()=>{if(!s.value)return;const x=prParts[PR.id]=prParts[PR.id]||{n:PR.name,l:[]},c=x.l.filter(p=>p.n.replace(/ \d+$/,"")===s.value).length;if(x.l.length>=24){toast("24 parts is the most for one song",true);return}x.l.push({n:s.value+(c?" "+(c+1):""),a:Math.round(PR.a),b:Math.round(PR.b)});x.l.sort((p,q)=>p.a-q.a);prKeep();prDraw()};P.append(s)}
+  prPaint()}
+/* a saved part: tap to repeat it, drag it to the red field to delete it */
+function prChip(b,p,i){b.addEventListener("pointerdown",ev=>{if(ev.button)return;let g=null;try{b.setPointerCapture(ev.pointerId)}catch(_){}const bin=$("prbin"),over=q=>{const r=bin.getBoundingClientRect();return q.clientY>=r.top-10&&q.clientY<=r.bottom+10};
+  const mv=q=>{if(!g){if(Math.hypot(q.clientX-ev.clientX,q.clientY-ev.clientY)<12)return;g=b.cloneNode(true);g.className="ghost";g.style.cssText="height:48px;padding:0 14px;background:#2d6da8;color:#fff";$("prac").append(g);bin.hidden=false;b.style.opacity=.35}g.style.left=q.clientX+"px";g.style.top=q.clientY+"px";bin.classList.toggle("over",over(q))};
+  const up=q=>{for(const[n,f]of[["pointermove",mv],["pointerup",up],["pointercancel",up]])b.removeEventListener(n,f);const no=q.type==="pointercancel",hit=g&&!no&&over(q);if(g)g.remove();bin.hidden=true;bin.classList.remove("over");b.style.opacity="";
+   if(hit){const x=prParts[PR.id];x.l.splice(i,1);if(!x.l.length)delete prParts[PR.id];PR.undo={id:PR.id,p,i};const u=PR.undo;setTimeout(()=>{if(PR.undo===u){PR.undo=null;prDraw()}},8000);prKeep();prDraw()}else if(!g&&!no)go()};for(const[n,f]of[["pointermove",mv],["pointerup",up],["pointercancel",up]])b.addEventListener(n,f)});
+ const go=()=>{PR.a=p.a;PR.b=Math.min(p.b,PR.dur);PR.zoom=null;prStart()};b.onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();go()}}}
+function prShow(){if($("mup").open)$("mup").close();const d=$("prac");if(!d.open)d.showModal();d.scrollTop=0;prDraw();if(SP.a)spNow();awake()}
+{const f=()=>{if(prOpen()&&!PR.drag)prPaint();requestAnimationFrame(f)};requestAnimationFrame(f)}
 spReturn();
 /* start screen */
 homeState("red");if(!(navigator.bluetooth&&isSecureContext))homeNone();
