@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>BandBox Remote v0.9.8</title>
+<title>BandBox Remote v0.9.9</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -776,7 +776,8 @@ body[data-tab=music] #pre{display:none}
 .mutx{min-width:0}.mutx b,.mutx span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.mutx b{font-size:18px;line-height:1.25}.mutx span{font-size:14.5px;color:var(--dim);font-weight:500}.mutx small{display:inline-flex;align-items:center;margin-top:5px;font-size:12.5px;font-weight:700;border-radius:99px;padding:3px 9px;background:var(--track)}
 .muapp{width:54px;height:54px;min-height:0;padding:0;border-radius:14px;background:var(--k,#59636b);color:#fff;font-size:24px;font-weight:800;box-shadow:none;display:grid;place-items:center;position:relative}.muapp[data-i]::before{margin:0;width:26px;height:26px}
 .mutr{display:grid;grid-template-columns:1fr 1.5fr 1fr;gap:8px}.mutr button{height:54px;min-height:0;padding:0;background:var(--track);color:var(--ink)}.mutr button::before{margin:0;width:26px;height:26px}.mutr .mupl{background:var(--fill);color:#221a10}.mutr .mupl::before{width:32px;height:32px}
-.muvol{height:52px;flex:none}
+.muvol{height:52px;flex:none}.mumu{display:none}.mutr.only{grid-template-columns:1fr}.mutr.only button{display:none}.mutr.only .mumu{display:flex;align-items:center;justify-content:center;font-size:17px}.mutr.only .mumu::before{margin-right:.4em!important}.mumu[aria-pressed=true]{background:var(--fill)!important;color:#221a10!important}
+#mut{width:min(430px,94vw)}.mutc{display:grid;justify-items:center;text-align:center;gap:8px}.mutc h3{margin:0;font-size:20px}.mutc p{margin:0;font-weight:500}.muti{width:84px;height:84px;border-radius:50%;display:grid;place-items:center;background:var(--fill);color:#221a10}.muti::before{margin:0!important;width:44px!important;height:44px!important}.mutg{display:grid;gap:8px;width:100%;margin-top:6px}.mutg button{width:100%;min-height:52px}.mutg .go{background:var(--red);color:#fff}.mutn{padding:8px;border-radius:10px;background:var(--track)}.mutn.on{background:#12964a;color:#fff}#mut .muck{margin:4px 0;grid-template-columns:1fr 1fr;gap:6px 18px;text-align:left}#mut textarea{width:100%;height:84px;font:11px/1.3 monospace;border-radius:8px;-webkit-user-select:text;user-select:text}
 .muh{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px}.muh>button{height:50px;min-height:0;padding:0 13px;background:var(--track);color:var(--ink);display:flex;align-items:center}.muh .muic{width:50px;padding:0;justify-content:center}.muic::before{margin:0!important}.muh .muic[aria-expanded=true]{background:var(--fill);color:#221a10}
 #mupre{font-size:17px;font-weight:700}#mupre::after{content:"";margin-left:auto;width:10px;height:10px;border:solid currentColor;border-width:0 3px 3px 0;transform:rotate(45deg) translate(-3px,-3px)}
 #muwhy{display:flex;gap:6px;flex-wrap:wrap}#muwhy span{font-size:12.5px;font-weight:700;background:var(--track);border-radius:99px;padding:4px 10px;display:inline-flex;align-items:center}
@@ -806,7 +807,7 @@ body[data-tab=music] #pre{display:none}
 <header>
  <div class="logo"><img class="ai" alt="BandBox Remote" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImEiIHgxPSIwIiB5MT0iMCIgeDI9IjAiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiM0YTQ1NDEiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMxNjE0MTIiLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0ibSIgZ3JhZGllbnRVbml0cz0idXNlclNwYWNlT25Vc2UiIHgxPSIwIiB5MT0iNjYiIHgyPSIwIiB5Mj0iMTkwIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNmZjlhM2MiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNlMjU2MWEiLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0icyIgeDE9IjAiIHkxPSIwIiB4Mj0iMCIgeTI9IjEiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iI2Y0ZjFlYyIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2E5YTQ5ZCIvPjwvbGluZWFyR3JhZGllbnQ+PHJhZGlhbEdyYWRpZW50IGlkPSJvIiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSIgY3g9IjI1MCIgY3k9IjM3MiIgcj0iMTc4Ij48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNmZjlhM2MiLz48c3RvcCBvZmZzZXQ9Ii40NSIgc3RvcC1jb2xvcj0iI2UyNTYxYSIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzRhMjQxMyIvPjwvcmFkaWFsR3JhZGllbnQ+PC9kZWZzPjxyZWN0IHdpZHRoPSI1MTIiIGhlaWdodD0iNTEyIiByeD0iMTEyIiBmaWxsPSJ1cmwoI2EpIi8+CjxnIGZpbGw9Im5vbmUiIHN0cm9rZT0idXJsKCNtKSIgc3Ryb2tlLXdpZHRoPSIzMyI+PHBhdGggZD0iTTIwMyAxNzhhNzUgNzUgMCAwIDEgMTA2IDAiLz48cGF0aCBkPSJNMTU1IDEzMGExNDMgMTQzIDAgMCAxIDIwMiAwIi8+PC9nPgo8cGF0aCBkPSJNOTYgMjAySDQxNkw0NTIgMjM4VjQwNEw0MTYgNDQwSDk2TDYwIDQwNFYyMzhaIiBmaWxsPSIjMGIwYTA5IiBzdHJva2U9InVybCgjcykiIHN0cm9rZS13aWR0aD0iMTciIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KPGcgZmlsbD0idXJsKCNzKSI+PGNpcmNsZSBjeD0iMTI2IiBjeT0iMjU4IiByPSIyMiIvPjxjaXJjbGUgY3g9IjE5NCIgY3k9IjI1OCIgcj0iMjIiLz48Y2lyY2xlIGN4PSIyNjIiIGN5PSIyNTgiIHI9IjIyIi8+PC9nPjxnIHN0cm9rZT0iIzBiMGEwOSIgc3Ryb2tlLXdpZHRoPSI5Ij48cGF0aCBkPSJNMTI2IDI1OGwtMTAtMTlNMTk0IDI1OHYtMjJNMjYyIDI1OGwxMS0xOCIvPjwvZz48Y2lyY2xlIGN4PSIzODQiIGN5PSIyNTgiIHI9IjE3IiBmaWxsPSIjMjVkMzY2Ii8+CjxwYXRoIGQ9Ik04OCAyOTZINDI0IiBzdHJva2U9InVybCgjcykiIHN0cm9rZS13aWR0aD0iOSIvPgo8ZyBzdHJva2U9InVybCgjbykiIHN0cm9rZS13aWR0aD0iMjEiPjxwYXRoIGQ9Ik0xMDYgMzE4djk4TTE0MiAzMTh2OThNMTc4IDMxOHY5OE0yMTQgMzE4djk4TTI1MCAzMTh2OThNMjg2IDMxOHY5OE0zMjIgMzE4djk4TTM1OCAzMTh2OThNMzk0IDMxOHY5OCIvPjwvZz48L3N2Zz4K"></div>
  <div><h1>BandBox Remote</h1><div id="status" role="status">Not connected</div></div>
- <div id="bat" role="img" hidden><i><u></u></i><b></b></div><div class="stamp">v0.9.8<br>2026-12-25 15:11</div><button id="cview" hidden><span id="cvt">Auto</span></button><button id="infob" aria-label="Info mode" aria-pressed="false">Info</button><button id="menu" aria-label="Settings">Settings</button>
+ <div id="bat" role="img" hidden><i><u></u></i><b></b></div><div class="stamp">v0.9.9<br>2026-12-25 15:44</div><button id="cview" hidden><span id="cvt">Auto</span></button><button id="infob" aria-label="Info mode" aria-pressed="false">Info</button><button id="menu" aria-label="Settings">Settings</button>
 </header>
 <button id="mon1" aria-live="polite" title="Tap to ping the amp" hidden><i id="led"></i><span id="mtext">Tap to ping the amp</span><b id="mms"></b></button>
 <div id="mmb" hidden><button id="mmgo" data-i="disc-3"><span>Music mode</span><em></em></button><button id="mmx" data-i="x">Exit</button></div>
@@ -932,7 +933,7 @@ body[data-tab=music] #pre{display:none}
 <dialog id="mnu"><h2>Settings<button id="mnux" aria-label="Close">Close</button></h2><div id="mcardbox"></div></dialog>
 <dialog id="sq"><h2>Save your changes first?</h2><p id="sqt"></p><form method="dialog"><button class="go" value="save" id="sqs"></button><button value="new" id="sqn">Save as new preset</button><button value="skip" id="sqk">Do not save, go on</button><button value="" id="sqc">Cancel</button><label><input type="checkbox" id="sqno"> Do not ask again. You can turn it on in Settings</label></form></dialog>
 <dialog id="in"><h2><button id="inback" aria-label="Back" hidden></button><span id="inh"></span><button id="inx" aria-label="Close"></button></h2><div id="inbody"></div></dialog>
-<dialog id="mup"></dialog><dialog id="mupk"></dialog>
+<dialog id="mup"></dialog><dialog id="mut"><h2 data-i="activity">Test my amp</h2><div id="mutb"></div></dialog><dialog id="mupk"></dialog>
 <dialog id="mubk"><h2>Back to JBL setup</h2><ul class="muck" id="mubl"></ul><p id="mubt"></p><button class="go" id="mubg" data-i="rotate-ccw">Try again</button><form method="dialog"><button>Close</button></form></dialog>
 <dialog id="muq"><h2 data-i="ear">Do you still hear the music?</h2><p>This is the first change of the equalizer. Without an answer the original sound is back in <b id="muqn">15</b> seconds.</p><form method="dialog"><button class="go" value="yes" data-i="check">Yes, it sounds fine</button><button value="" data-i="undo-2">No, put it back</button></form></dialog>
 <dialog id="un"><h2 data-i="bluetooth">The connection is unstable</h2><p id="unt"></p><p>The status line shows what the amp answers and how long it takes, so you can see if it gets better. Sitting closer to the amp usually helps.</p><form method="dialog"><button class="go" value="show" data-i="eye">Show it for 10 minutes</button><button value="" data-i="x">Not now</button><button value="never" data-i="bell-off">Do not suggest this again</button><small>You can turn the question on again in Settings, Help and feedback.</small></form></dialog>
@@ -953,6 +954,7 @@ body[data-tab=music] #pre{display:none}
 <p>The name shows the gear a sound resembles. Brand names belong to their owners, who have no part in this app.</p>
 <p>Based on the open source project BandBox Studio. Stem AI commands come from Bandbox Stagehand. Both use the MIT license. Title font: DM Serif Display (SIL Open Font License). Icons: Lucide (ISC License).</p>
 <p>Part of the song search is the <a href="https://guitartoneadapt.com/guitar-tone-dataset/" target="_blank" rel="noopener noreferrer">Guitar Tone Dataset</a> by GuitarToneAdapt, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>. Changes: entries without sources are marked Estimate, texts are shortened, and the settings are converted to the models in the BandBox. GuitarToneAdapt has not approved this app.</p>
+<h3>v0.9.9, 25 Dec 2026</h3><ul><li>Music: new Test my amp. It finds out which buttons and commands your amp answers to, and makes a report you can copy</li><li>If the amp can not control the songs, the player shows Mute, not buttons that do nothing</li><li>YouTube is a choice under Music app</li></ul>
 <h3>v0.9.8, 25 Dec 2026</h3><ul><li>New page, Music: use the BandBox as a speaker. A green line on every page shows that the mode is on, and Exit puts the amp back</li><li>Equalizer with eight sounds, Auto and your own. Gain, frequency and width for every band the amp has</li><li>Auto follows volume, time of day and the noise in the room</li><li>The knob and the STEM AI button can play, pause and change songs, or do what you choose</li><li>Player with album art, source and a button to your music app</li><li>Not yet tried on a real BandBox Solo. The app reads the equalizer first and keeps a copy</li></ul>
 <h3>v0.9.7, 25 Dec 2026</h3><ul><li>New: short tips. The first time you open a page, a small moving picture shows how to use it. One tap closes it, and No more tips turns them off</li><li>New: Admin in Settings. Play all the tips, or start as a new user, to see what other people see</li></ul>
 <h3>v0.9.6, 25 Dec 2026</h3><ul><li>Fixed: the online song search did not work on iPhone. You only saw the songs in the app. It now finds far more songs by each artist</li><li>New: Find the song for me. The app uses the recording to find the name of the song</li><li>Song to Preset is simpler: three choices with symbols, and the result in groups that you open when you want to know more</li><li>Auto is always on. If the app hears more than one guitar sound, you choose which to keep, or save them all</li><li>Sounds from the same song are kept together. Tap By song to change it</li></ul>
@@ -1276,7 +1278,7 @@ function bar(name,o,on){
 }
 const pusher=fn=>{let n=null,b=false;return async v=>{n=v;if(b)return;b=true;while(n!==null&&link){const x=n;n=null;await guard(()=>fn(x))}n=null;b=false}};
 const ordered=()=>[...presets.filter(x=>x.id>=51),...presets.filter(x=>x.id<51)];
-function setDirty(d){dirty=d;if(!d)setBase();const own=info&&info.id>=51,b=$("save");b.disabled=!ready||!info||!d;b.textContent=!d?"Saved":own?"Save":"Save as";document.title=(d?"* ":"")+"BandBox Remote v0.9.8";if(!d)savedSlots=info?slotsOf(info):null;remember()}
+function setDirty(d){dirty=d;if(!d)setBase();const own=info&&info.id>=51,b=$("save");b.disabled=!ready||!info||!d;b.textContent=!d?"Saved":own?"Save":"Save as";document.title=(d?"* ":"")+"BandBox Remote v0.9.9";if(!d)savedSlots=info?slotsOf(info):null;remember()}
 let tab="sound",tabWas=tab;
 function showTab(){document.body.dataset.tab=tab;for(const b of $("nav").children){if(!b.dataset.t)continue;const on=b.dataset.t===tab;b.setAttribute("aria-selected",on);$("t-"+b.dataset.t).hidden=!on||!link||!info||homeHold}showInfo();if(tab==="sounds"&&!$("list").children.length&&!$("q").value)showLib();
   showChain();
@@ -4691,7 +4693,7 @@ function differ(a,b){
     if(mx)for(const d of mx.params){const p=x.params.find(p=>p.id===d.id),q=y.params.find(p=>p.id===d.id);if(p&&q&&Math.abs(p.v-q.v)>d.mul*.6)out.push([n+", "+d.name.toLowerCase(),uiVal(d,p.v)+"",uiVal(d,q.v)+""])}}
   return out}
 const still=()=>!pumping&&!pend.size&&!applying&&!working&&!busy&&!stemBusy;
-const canCheck=()=>link&&info&&!MU.on&&!MU.busy&&!homeHold&&!resumeTodo&&!inStep.busy&&!inStep.asking&&still()&&!tool[0x3100]&&!tWant&&loop.rec!==1&&!document.querySelector("dialog[open]")&&!document.hidden;
+const canCheck=()=>link&&info&&!MU.test&&!MU.on&&!MU.busy&&!homeHold&&!resumeTodo&&!inStep.busy&&!inStep.asking&&still()&&!tool[0x3100]&&!tWant&&loop.rec!==1&&!document.querySelector("dialog[open]")&&!document.hidden;
 /* what the app had, kept on this device while there are changes that are not saved */
 let savedSlots=null,keepT;
 /* savedSlots: the preset as the amp has it stored */
@@ -5279,7 +5281,7 @@ const MUP={office:["Office","building-2",[1,3,1,0,0,1,1.5,2,1]],noisy:["Noisy ro
  hard:["Bare, hard room","cooking-pot",[0,1,-1,-1,0,-1,-2.5,-1.5,0]],wall:["Shelf or corner","brick-wall",[-4,-5,-3,-1,0,0,.5,.5,0]],voice:["Voice, podcast","mic-vocal",[-6,-4,-2,0,2,3.5,2.5,0,-2]],party:["Party","party-popper",[2,5,2,-1,-1,0,1.5,3,2]]};
 const MUX={auto:["Auto","wand-sparkles"],own:["My own","user"],jbl:["Original JBL","rotate-ccw"]};
 /* own tiles with a letter. The real logos are trademarks */
-const MUA={spotify:["Spotify","S","#178a43","spotify:","https://open.spotify.com/"],apple:["Apple Music","A","#d92c4c","music://","https://music.apple.com/"],ytm:["YouTube Music","Y","#b3170f","youtubemusic://","https://music.youtube.com/"],tidal:["TIDAL","T","#22262b","tidal://","https://listen.tidal.com/"],sc:["SoundCloud","C","#d95a09","soundcloud://","https://soundcloud.com/"],deezer:["Deezer","D","#7b2fd0","deezer://","https://www.deezer.com/"]};
+const MUA={spotify:["Spotify","S","#178a43","spotify:","https://open.spotify.com/"],apple:["Apple Music","A","#d92c4c","music://","https://music.apple.com/"],yt:["YouTube","Y","#c4170c","youtube://","https://www.youtube.com/"],ytm:["YouTube Music","M","#b3170f","youtubemusic://","https://music.youtube.com/"],tidal:["TIDAL","T","#22262b","tidal://","https://listen.tidal.com/"],sc:["SoundCloud","C","#d95a09","soundcloud://","https://soundcloud.com/"],deezer:["Deezer","D","#7b2fd0","deezer://","https://www.deezer.com/"]};
 const MUD={play:["Play or pause","play"],next:["Next song","skip-forward"],prev:["Previous song","skip-back"],eq:["Next sound preset","sliders-vertical"],auto:["Auto on or off","wand-sparkles"],mute:["Mute","volume-x"],open:["Show the player","disc-3"],exit:["Exit music mode","log-out"],none:["As from JBL","minus"]};
 const MUK={stem:["STEM AI button, one press","wand-sparkles","play"],stem2:["STEM AI button, two presses","wand-sparkles","auto"],kr:["Knob: right 2 clicks and back","rotate-cw","next"],kl:["Knob: left 2 clicks and back","rotate-ccw","prev"],pn:["Preset button, then knob right","library-big","none"],pp:["Preset button, then knob left","library-big","none"]};
 const MUL={vol:["Volume","volume-2","More bass and treble when it plays quietly"],room:["Room check","ear","Listens for 3 seconds each time you pause"],live:["Listen all the time","mic","Only when the music comes from another device than this one"],eve:["Time of day","moon-star","Less bass between 21 and 07"]};
@@ -5359,17 +5361,18 @@ const muText=v=>new TextDecoder().decode(Uint8Array.from(v)).replace(/[\u0000-\u
 async function muNames(){if(!link)return;const l=link,a=await quiet(link.request(1,0x2D43,[],0x2D43,()=>true,900));if(link!==l)return;if(a)await quiet(link.request(1,0x2D44,[],0x2D44,()=>true,900));MU.names=a}
 let muArtT=0,muArtK="";function muArt(){clearTimeout(muArtT);const k=MU.song+"|"+MU.artist;if(k===muArtK)return;MU.art="";muArtT=setTimeout(async()=>{muArtK=k;if(!MU.song||!opt.mu.art||isDemo){muShow();return}
   try{const d=await deezer("search?limit=8&q="+encodeURIComponent(songShort(MU.song)+" "+MU.artist)),x=(d.data||[]).find(x=>!MU.artist||plain((x.artist||{}).name||"").includes(plain(MU.artist).slice(0,8))),u=x&&(x.album||{}).cover_big;if(k===muArtK&&u&&/^https:\/\/[\w.-]+\.dzcdn\.net\//.test(u)){MU.art=u;muShow()}}catch(e){}},400)}
-setInterval(()=>{if(link&&info&&!homeHold&&!document.hidden&&(MU.on||tab==="music")&&MU.names&&!MU.busy&&!muRun)muNames()},8000);
+setInterval(()=>{if(link&&info&&!homeHold&&!document.hidden&&(MU.on||tab==="music")&&MU.names&&!MU.busy&&!MU.test&&!muRun)muNames()},8000);
 function muApp(){const a=MUA[opt.mu.app];if(!a){muOpen();toast("Choose your music app here");return}const phone=IOS||/Android/i.test(navigator.userAgent);if(phone)location.href=a[3];else window.open(a[4],"_blank","noopener")}
 const muSrc=()=>({1:["Bluetooth","bluetooth"],2:["Cable","cable"],3:["USB drive","usb"],7:["Computer","laptop"],16:["Auracast","radio"]})[stat[0x0BA1]]||["No music","volume-x"];
 
 /* the knob and the buttons */
-let muMute=0;
+let muMute=0;function muMuteNow(){const v=stem.music;if(v)muMute=v;muVol(v?0:muMute||10);muShow()}
+
 async function muDo(k){const a=opt.mu.map[k];if(!a||a==="none")return;try{navigator.vibrate&&navigator.vibrate(20)}catch(e){}
   if(a==="play")await muOp(MU.play===false?"play":"pause");else if(a==="next"||a==="prev")await muOp(a);
   else if(a==="eq"){const l=Object.keys(MUP),i=l.indexOf(opt.mu.pre);muPick(l[(i+1)%l.length]);toast("Sound: "+MUP[opt.mu.pre][0])}
   else if(a==="auto"){muPick(opt.mu.pre==="auto"?"office":"auto");toast("Sound: "+(MUX[opt.mu.pre]||MUP[opt.mu.pre])[0])}
-  else if(a==="mute"){const v=stem.music;if(v)muMute=v;muVol(v?0:muMute||10)}else if(a==="open")muOpen();else if(a==="exit")await muMode(false)}
+  else if(a==="mute")muMuteNow();else if(a==="open")muOpen();else if(a==="exit")await muMode(false)}
 let muMine=0;function muVol(v){muMine=Date.now();stem.music=v;pushSong(v);strips.song.b.show(v);muVolShow();muLater()}
 let muLT=0;function muLater(){if(opt.mu.pre!=="auto"||!opt.mu.uses.vol||!MU.on)return;clearTimeout(muLT);muLT=setTimeout(()=>{muShow();const w=muWant();if(MU.on&&MU.eq&&w.some((x,i)=>Math.abs(x.g-MU.eq.bands[i].g)>=1))muSend(w)},900)}
 /* gives true when the message is dealt with here */
@@ -5377,7 +5380,7 @@ function muHear(f,v,hit){
   if(f===0x0E02){MU.eqs.push([...v]);return true}if(f===0x31C1){MU.eq3=[...v];return true}
   if(f===0x2D43||f===0x2D44){const t=muText(v),k=f===0x2D43?"song":"artist";if(f===0x2D43)MU.names=true;if(MU[k]!==t){MU[k]=t;muArt();muShow()}return true}
   if(f===0x2D40){if(v[0]<=4){MU.play=v[0]>=2;muShow()}return true}
-  if(f===0x0BA1)setTimeout(muShow);if(!MU.on)return false;
+  if(f===0x0BA1)setTimeout(muShow);if(MU.test)return MU.on&&(f===0x3085||f===0x3442);if(!MU.on)return false;
   if(f===0x2D42){const x=v[0],t=Date.now();if(!hit&&t-muMine>700){let k=MU.knob;if(!k||t-k.t>1300)k=MU.knob={b:stem.music??x,m:0,t0:t};k.t=t;const d=x-k.b;if(Math.abs(d)>Math.abs(k.m))k.m=d;if(d===0&&Math.abs(k.m)>=2&&Math.abs(k.m)<=4&&t-k.t0<2200){const r=k.m>0;MU.knob=null;setTimeout(()=>muDo(r?"kr":"kl"))}}setTimeout(()=>{muVolShow();muLater()});return false}
   if(f===0x3085&&hit)MU.stem0=v[0]; // changed in the app itself
   if(f===0x3085&&!hit&&!MU.busy){const m=opt.mu.map;if(m.stem==="none"&&m.stem2==="none"){MU.stem0=v[0];return false}const base=MU.stem0;
@@ -5412,9 +5415,39 @@ async function muReset(){const d=$("mubk"),l=$("mubl");l.textContent="";l.append
 let muWas=null;setInterval(()=>{if(link===muWas)return;muWas=link;if(!link){muLive(false);Object.assign(MU,{on:false,eq:null,play:null,song:"",artist:"",art:"",names:null,jack:undefined,save:null,stemN:0,busy:false});muArtK="";muShow()}},300);
 let muAsk=null;setInterval(()=>{if(!link||isDemo||!ready||homeHold||muAsk===link||MU.on||MU.busy||document.querySelector("dialog[open]"))return;muAsk=link;const s=muSaved();if(s&&s.active)muMode(true)},1000);
 
+/* ---------- test my amp: what does this amp answer to? ----------
+   Reads first, then listens while you press, then tries pause and next and asks what you heard. The report holds the raw messages.
+   Name, serial number, address and paired devices are left out. */
+const MUQ=[[2,0x0E01,[255]],[2,0x0E01,[0]],[2,0x0E01,[1]],[1,0x0E02],[1,0x0E7E],[1,0x0E80],[2,0x31C0,[0]],[2,0x31C0,[1]],[2,0x31C0,[2]],[2,0x31C0,[4]],[1,0x31C1],[2,0x31C2,[1,1]],[2,0x31C2,[1,2]],[1,0x2D40],[1,0x2D41],[1,0x2D42],[1,0x2D43],[1,0x2D44],[1,0x2D47],[1,0x0BA1],[1,0x3085],[1,0x3801],[1,0x3805],[1,0x0004],[1,0x000C]];
+const MUS=[["stem","wand-sparkles","Press the STEM AI button on the amp","Once, then once more"],["knob","rotate-cw","Turn the knob on the amp","2 clicks right, 2 clicks back"],["knobp","hand","Press the knob on the amp","Once, then once more"],["pre","library-big","Press the preset button on the amp","Then turn 1 click, and press it again"]];
+const MUASK=[["pause","pause","Did the music stop?",()=>[0x2D40,[1]]],["next","skip-forward","Did the next song start?",()=>[0x2D40,[4]]],["mute","volume-x","Is it silent now?",()=>[0x2D42,[0]]]];
+const muTestB=id=>{const b=setIcon(el("button","","Test my amp"),"activity");if(id)b.id=id;b.type="button";b.onclick=()=>muTest();return b};
+const muHex=b=>[...b].map(x=>x.toString(16).padStart(2,"0")).join(""),MUHIDE=[2,6,8,10,0x31,0x0BA2,0x0BA3,0x2C05,0x2C06];
+async function muTest(){
+  if(!link||MU.test)return;if($("mup").open)$("mup").close();const d=$("mut"),box=$("mutb"),l=link,log=[],res={},t0=Date.now();MU.test=true;let sec="read",stop=false;
+  const add=(w,b)=>{if(log.length<900)log.push([sec,w,Date.now()-t0,b])},inn=l.receive,out=l.write;
+  l.receive=function(raw){try{const c=raw[2],st=raw[8]|raw[9]<<8;if(c===2&&st===0&&raw.length<=10)add("ok","");else if(st&&(c===1||c===2))add("no",String(st));else{let o=10,h=[];while(raw[4]===1&&o+4<=raw.length){const f=raw[o]|raw[o+1]<<8,n=raw[o+2]|raw[o+3]<<8;if(!MUHIDE.includes(f))h.push(f.toString(16).padStart(4,"0")+"="+muHex(raw.slice(o+4,o+4+n)));o+=4+n}if(raw[4]>1)h.push("part"+raw[5]);if(h.length)add(c===3?"ev":"re",h.join(" "))}}catch(e){}return inn.call(this,raw)};
+  const show=(ic,t,x,...btn)=>{box.textContent="";const c=el("div","mutc");c.append(setIcon(el("div","muti"),ic),el("h3","",t),el("p","",x||""));const g=el("div","mutg");btn.forEach(b=>g.append(b));c.append(g);box.append(c)};
+  const but=(t,ic,fn,go)=>{const b=setIcon(el("button",go?"go":"",t),ic);b.type="button";b.onclick=fn;return b},ev=()=>log.filter(x=>x[0]===sec&&x[1]==="ev"&&!/^000d=/.test(x[3])).length;
+  const tx=async(c,f,v=[],ms=450,ask)=>{add(c===1?"get":"set",f.toString(16).padStart(4,"0")+(v.length?"="+muHex(v):""));const m=ask?muAck():()=>false;try{await l.request(c,f,v,f,m,ms)}catch(e){if(link!==l)throw e}};
+  d.onclose=()=>{stop=true};const alive=()=>!stop&&link===l;
+  try{
+    show("music","Start a song first","Play it to the BandBox. The test takes about one minute.",but("The song is playing","play",()=>go(true),true),but("Cancel","x",()=>d.close()));let go;const p0=new Promise(r=>go=r);if(!d.open)d.showModal();
+    await Promise.race([p0,new Promise(r=>d.addEventListener("close",r,{once:true}))]);if(!alive())return;
+    show("activity","Reading the amp","Only questions. Nothing is changed.");for(const q of MUQ){if(!alive())return;await tx(...q)}
+    for(const [k,ic,t,x] of MUS){if(!alive())return;sec=k;let nx,end=Date.now()+15000;const wait_=new Promise(r=>nx=r),n=el("b","mutn","0");show(ic,t,x,n,but("Next","arrow-right",()=>nx(),true));const iv=setInterval(()=>{n.textContent=ev()?ev()+" signals":"Waiting...";n.className="mutn"+(ev()?" on":"");if(Date.now()>end||stop)nx()},200);await wait_;clearInterval(iv);res[k]=ev()>0}
+    for(const [k,ic,q,cmd] of MUASK){if(!alive())return;sec=k;const v0=stem.music,c=cmd();show(ic,"Listen...","");await tx(2,c[0],c[1],900,true);await wait(500);if(!alive())return;let a;const an=new Promise(r=>a=r);show(ic,q,"",but("Yes","check",()=>a(true),true),but("No","x",()=>a(false)));d.addEventListener("close",()=>a(null),{once:true});const y=await an;
+      if(k==="mute"&&link===l)await tx(2,0x2D42,[v0??10],900);if(k==="pause"&&link===l)await tx(2,0x2D40,[2],900);if(y===null)return;res[k]=y}
+    if(!alive())return;opt.mu.tr=res.pause||res.next;muKeep();
+    const rep="BandBox test "+$("abver").textContent.split(",")[0]+"\n"+Object.entries(res).map(x=>x[0]+":"+(x[1]?"yes":"no")).join(" ")+"\n"+log.map(x=>x.join(" ")).join("\n");MU.report=rep;
+    const N={stem:"STEM AI button",knob:"Knob, turn",knobp:"Knob, press",pre:"Preset button",pause:"Pause",next:"Next song",mute:"Mute"},ul=el("ul","muck");for(const k in N)ul.append(setIcon(el("li",res[k]?"ok":"no",N[k]),res[k]?"check":"x"));
+    const ta=el("textarea");ta.value=rep;ta.readOnly=true;ta.setAttribute("aria-label","Report");show("check","Done","Copy the report and paste it to the one who makes the app.",but("Copy the report","copy",async()=>{let ok=false;try{await navigator.clipboard.writeText(rep);ok=true}catch(e){ta.focus();ta.select();ta.setSelectionRange(0,rep.length);try{ok=document.execCommand("copy")}catch(_){}}toast(ok?"Copied":"Hold a finger on the text and choose Copy",!ok)},true),but("Close","x",()=>d.close()));box.querySelector("p").after(ul,ta);
+  }catch(e){if(d.open)d.close();if(link===l)toast(e.message||String(e),true)}
+  finally{l.receive=inn;MU.test=false;MU.knob=null;MU.stemN=0;if(link===l){if(MU.on)await quiet(l.request(2,0x3085,[MU.stem0||0],0x3085,muAck(),1200));if(info){let id=null;await quiet(l.request(2,0x3441,[CH],0x3442,v=>{id=v[1];return v[0]===CH},1200));if(id!==null&&id!==info.id&&MU.on)await quiet(l.request(2,0x3442,[CH,info.id],0x3442,v=>v[1]===info.id,1200))}}muShow()}
+}
 /* the page */
 const muB=(id,i,name,fn,cls)=>{const b=setIcon(el("button",cls||""),i);if(id)b.id=id;b.type="button";b.setAttribute("aria-label",name);b.title=name;b.onclick=fn;return b};
-const muTr=()=>{const d=el("div","mutr");d.append(muB("","skip-back","Previous song",()=>muOp("prev")),muB("","pause","Pause",()=>muOp(MU.play===false?"play":"pause"),"mupl"),muB("","skip-forward","Next song",()=>muOp("next")));return d};
+const muTr=()=>{const d=el("div","mutr");d.append(muB("","skip-back","Previous song",()=>muOp("prev")),muB("","pause","Pause",()=>muOp(MU.play===false?"play":"pause"),"mupl"),muB("","skip-forward","Next song",()=>muOp("next")),muB("","volume-x","Mute",()=>muMuteNow(),"mumu"));return d};
 const muVols=[];const muVolBar=()=>{const b=bar("Volume",{min:0,max:32,step:1},muVol);b.classList.add("muvol");setIcon(b.querySelector("span"),"volume-2");muVols.push(b);return b};
 function muVolShow(){for(const b of muVols){b.classList.toggle("dis",stem.music===null||stem.music===undefined);if(!b.busy())b.show(stem.music??0)}}
 {const s=$("t-music"),off=el("div");off.id="muoff";const ul=el("ul");for(const[i,t]of[["sliders-vertical","Sound that fits the room"],["skip-forward","Knob and buttons change songs"],["undo-2","One tap back to normal"]])ul.append(setIcon(el("li","",t),i));
@@ -5428,12 +5461,12 @@ function muVolShow(){for(const b of muVols){b.classList.toggle("dis",stem.music=
  const rc=setIcon(el("button","","Check the room now"),"ear");rc.id="muroom";rc.type="button";rc.onclick=muRoom;dd.append(rc);
  const fi=el("div");fi.id="mufine";const fb_=el("b");fb_.id="mufb";const sel=(id,t,l)=>{const w=el("label","",t),x=el("select");x.id=id;l.forEach(([v,n])=>x.append(new Option(n,v)));w.append(x);x.onchange=()=>muFine();return w};
  fi.append(fb_,sel("mufq","Frequency",[31,40,50,63,80,100,125,160,200,250,315,400,500,630,800,1000,1250,1600,2000,2500,3150,4000,5000,6300,8000,1e4,12500,16000].map(f=>[f,f<1000?f+" Hz":f/1000+" kHz"])),sel("mufw","Width",[[.4,"Very wide"],[.7,"Wide"],[1,"Normal"],[2,"Narrow"],[4,"Very narrow"]]));
- const eq=el("div");eq.id="mueq";const msg=el("p");msg.id="mumsg";const re=setIcon(el("button","","Try again"),"rotate-ccw");re.id="mure";re.onclick=async()=>{MU.eqWhy="";MU.eq=await muReadEq();if(!MU.eq)MU.eqWhy="Still no equalizer from the amp.";muShow();muSend(muWant())};c2.append(h,why,dd,fi,eq,msg,re);
+ const eq=el("div");eq.id="mueq";const msg=el("p");msg.id="mumsg";const re=setIcon(el("button","","Try again"),"rotate-ccw");re.id="mure";re.onclick=async()=>{MU.eqWhy="";MU.eq=await muReadEq();if(!MU.eq)MU.eqWhy="Still no equalizer from the amp.";muShow();muSend(muWant())};c2.append(h,why,dd,fi,eq,msg,re,muTestB("mutest2"));
  const fold=(k,t,x,i,...kids)=>{const d=el("details","set muset"),q=el("summary"),w=el("span","stx"),b=el("div","sgrp sbd");d.id="mu-"+k;w.append(el("b","",t),el("small","",x));q.append(setIcon(el("span","stile"),i),w,el("em","sval"));b.append(...kids);d.append(q,b);d.addEventListener("toggle",()=>{if(d.open)on.querySelectorAll("details.muset").forEach(o=>{if(o!==d)o.open=false})});return d};
  const rows=Object.entries(MUK).map(([k,v])=>{const l=el("label","srow"),x=el("select");x.dataset.k=k;Object.entries(MUD).forEach(([a,m])=>x.append(new Option(m[0],a)));x.onchange=()=>{opt.mu.map[k]=x.value;muKeep()};l.append(setIcon(el("span","",v[0]),v[1]),x);return l});
  const all=setIcon(el("button","","All as from JBL"),"rotate-ccw");all.onclick=()=>{for(const k in MUK)opt.mu.map[k]="none";muKeep();muDraw()};
  const jb2=setIcon(el("button","","Back to JBL setup"),"rotate-ccw");jb2.onclick=muReset;const al=el("button","tog opt","Album art from Deezer");al.id="muartb";setIcon(al,"image");al.onclick=()=>{opt.mu.art=!opt.mu.art;muKeep();muArtK="";MU.art="";muArt();muDraw()};
- on.append(c1,c2,fold("keys","Knob and buttons","Choose what they do","hand",...rows,el("p","","Works while this app is open and connected."),all),fold("more","More","Album art, back to JBL","ellipsis",al,el("p","","Song and artist are sent to Deezer to find the picture."),jb2));s.append(off,on)}
+ on.append(c1,c2,fold("keys","Knob and buttons","Choose what they do","hand",...rows,el("p","","Works while this app is open and connected."),all),fold("more","More","Test, album art, back to JBL","ellipsis",muTestB(),al,el("p","","Song and artist are sent to Deezer to find the picture."),jb2));s.append(off,on)}
 /* pop-ups */
 {const p=$("mup"),h=el("h2","","Now playing"),tx=el("div","mutx");h.append(muB("","x","Close",()=>p.close()));tx.append(el("b"),el("span"),el("small"));const g=el("button");g.id="mugo";g.onclick=muApp;const l=el("label","srow"),x=el("select");x.id="muapps";x.append(new Option("Choose",""));for(const k in MUA)x.append(new Option(MUA[k][0],k));x.onchange=()=>{opt.mu.app=x.value;muKeep();muDraw()};l.style.marginTop="10px";l.append(setIcon(el("span","","Music app"),"smartphone"),x);p.append(h,el("div","muart"),tx,muTr(),muVolBar(),g,l);setIcon(p.querySelector(".muart"),"music");p.onclick=e=>{if(e.target===p)p.close()}
  const k=$("mupk"),q=el("h2","","Sound"),r=el("div","mugrid");q.append(muB("","x","Close",()=>k.close()));for(const[a,m]of[["auto",MUX.auto],...Object.entries(MUP),["own",MUX.own],["jbl",MUX.jbl]]){const b=setIcon(el("button",a==="auto"?"wide":"",m[0]),m[1]);b.dataset.k=a;b.onclick=()=>muPick(a);r.append(b)}k.append(q,r);k.onclick=e=>{if(e.target===k)k.close()}}
@@ -5444,12 +5477,13 @@ function muOwn(w){opt.mu.pre="own";opt.mu.fine=w;const s=[...w].sort((a,b)=>a.f-
 function muFine(){const e=MU.eq;if(!e||!e.full)return;const w=e.bands.map(b=>({f:b.f,g:b.g,q:b.q}));w[MU.sel].f=+$("mufq").value;w[MU.sel].q=+$("mufw").value;muOwn(w)}
 const muHz=f=>f<1000?String(Math.round(f)):+(f/1000).toFixed(1)+"k";let muKey="";const muFad=[];
 function muDraw(){
-  const m=opt.mu,on=MU.on,src=muSrc(),a=MUA[m.app];$("muoff").hidden=on;$("muon").hidden=!on;$("mustart").disabled=MU.busy;$("mustart").textContent=MU.busy?"Wait a moment...":"Start music mode";
+  const e0=MU.eq,m=opt.mu,on=MU.on,src=muSrc(),a=MUA[m.app];$("muoff").hidden=on;$("muon").hidden=!on;$("mustart").disabled=MU.busy;$("mustart").textContent=MU.busy?"Wait a moment...":"Start music mode";
   const b=$("mmb"),sh=on&&!!link;b.hidden=!sh;b.classList.toggle("run",MU.play===true);const em=b.querySelector("em");em.textContent=MU.song||src[0];setIcon(em,src[1]);
   const t=MU.song||(stat[0x0BA1]?"Music from "+src[0]:"Nothing is playing"),r=MU.artist||(a?a[0]:"");
   for(const x of document.querySelectorAll("#t-music .mutx,#mup .mutx")){x.children[0].textContent=t;x.children[1].textContent=r;x.children[2].textContent=src[0];setIcon(x.children[2],src[1])}
   for(const x of document.querySelectorAll(".muart")){x.classList.toggle("pic",!!MU.art);x.style.backgroundImage=MU.art?'url("'+MU.art+'")':""}
   for(const x of document.querySelectorAll(".mupl")){setIcon(x,MU.play===false?"play":"pause");x.setAttribute("aria-label",MU.play===false?"Play":"Pause")}
+  for(const x of document.querySelectorAll(".mutr"))x.classList.toggle("only",m.tr===false);for(const x of document.querySelectorAll(".mumu")){x.setAttribute("aria-pressed",stem.music===0);x.textContent=stem.music===0?"Sound on":"Mute";setIcon(x,stem.music===0?"volume-2":"volume-x")}$("mutest2").hidden=!!e0;
   const ap=$("muapp");ap.textContent=a?a[1]:"";ap.style.setProperty("--k",a?a[2]:"");if(a)delete ap.dataset.i;else setIcon(ap,"external-link");ap.title=a?"Open "+a[0]:"Choose music app";
   const g=$("mugo");g.hidden=!a;if(a){g.textContent="Open "+a[0];setIcon(g,"external-link");g.style.setProperty("--k",a[2])}$("muapps").value=m.app;
   const p=MUP[m.pre]||MUX[m.pre];$("mupre").textContent=p[0];setIcon($("mupre"),p[1]);const au=m.pre==="auto";$("muuse").hidden=!au;$("muuse").setAttribute("aria-expanded",MU.menu);$("mufi").setAttribute("aria-expanded",MU.fine);$("mufi").hidden=!MU.eq||!MU.eq.full;
