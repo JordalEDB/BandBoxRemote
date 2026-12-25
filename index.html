@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>BandBox Remote v0.9.3</title>
+<title>BandBox Remote v0.9.4</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -702,6 +702,12 @@ h1,.wm{font:400 24px/1.05 Badge,Georgia,serif!important}.who .wm{font-size:30px!
 .pgl{display:flex;align-items:center;gap:8px;color:var(--ink);font-weight:600;padding:8px 0}
 .sc .est{font-style:normal;font-size:11.5px;font-weight:600;margin-left:7px;padding:1px 7px;border-radius:8px;box-shadow:inset 0 0 0 1.5px var(--dim)}.hrows .f-guess{background:#0000;box-shadow:inset 0 0 0 1.500px var(--dim)}
 .hinfo{display:flex;gap:9px;align-items:flex-start;background:var(--track);border-radius:12px;padding:10px 12px;font-size:13.5px;font-weight:500}.hinfo::before{flex:none;width:20px;height:20px;margin:0}
+/* ---------- mixer: In, Mix and Out ---------- */
+#mseg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;flex:none}#mseg button{height:44px;min-height:0;padding:0 4px;font-size:16px;background:var(--card);color:var(--ink)}#mseg [aria-selected=true]{background:var(--fill)!important;color:#221a10!important}
+#t-mixer:not([data-v=in]):not([data-v=out]) #mio,#t-mixer:is([data-v=in],[data-v=out])>:not(#mseg):not(#mio){display:none!important}
+#mio{flex:1 1 0;min-height:0;overflow-y:auto}.iol{display:grid;gap:8px;align-content:start}.iol[hidden]{display:none}@media(min-width:700px){.iol{grid-template-columns:1fr 1fr;align-items:start}}
+.iocard{background:var(--card);color:var(--ink);border-radius:14px;padding:10px 12px;display:grid;gap:7px}.iocard[hidden],.iocard .bar[hidden]{display:none}.iocard p{margin:0;font-size:13.500px;line-height:1.4;font-weight:500}.ioh{font-size:16px;display:flex;align-items:center}
+.iocard .bar{height:44px;flex:none;background:none;padding:0 4px}.ioseg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:6px}.ioseg button{height:44px;min-height:0;padding:0 2px;font-size:14px;background:var(--track);color:var(--ink)}.ioseg [aria-pressed=true]{background:var(--fill)!important;color:#221a10!important}.ioseg button:disabled{opacity:.4;text-decoration:line-through}
 </style>
 </head>
 <body><div id="app">
@@ -709,7 +715,7 @@ h1,.wm{font:400 24px/1.05 Badge,Georgia,serif!important}.who .wm{font-size:30px!
 <header>
  <div class="logo"><img class="ai" alt="BandBox Remote" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImEiIHgxPSIwIiB5MT0iMCIgeDI9IjAiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiM0YTQ1NDEiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMxNjE0MTIiLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0ibSIgZ3JhZGllbnRVbml0cz0idXNlclNwYWNlT25Vc2UiIHgxPSIwIiB5MT0iNjYiIHgyPSIwIiB5Mj0iMTkwIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNmZjlhM2MiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNlMjU2MWEiLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0icyIgeDE9IjAiIHkxPSIwIiB4Mj0iMCIgeTI9IjEiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iI2Y0ZjFlYyIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2E5YTQ5ZCIvPjwvbGluZWFyR3JhZGllbnQ+PHJhZGlhbEdyYWRpZW50IGlkPSJvIiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSIgY3g9IjI1MCIgY3k9IjM3MiIgcj0iMTc4Ij48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNmZjlhM2MiLz48c3RvcCBvZmZzZXQ9Ii40NSIgc3RvcC1jb2xvcj0iI2UyNTYxYSIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzRhMjQxMyIvPjwvcmFkaWFsR3JhZGllbnQ+PC9kZWZzPjxyZWN0IHdpZHRoPSI1MTIiIGhlaWdodD0iNTEyIiByeD0iMTEyIiBmaWxsPSJ1cmwoI2EpIi8+CjxnIGZpbGw9Im5vbmUiIHN0cm9rZT0idXJsKCNtKSIgc3Ryb2tlLXdpZHRoPSIzMyI+PHBhdGggZD0iTTIwMyAxNzhhNzUgNzUgMCAwIDEgMTA2IDAiLz48cGF0aCBkPSJNMTU1IDEzMGExNDMgMTQzIDAgMCAxIDIwMiAwIi8+PC9nPgo8cGF0aCBkPSJNOTYgMjAySDQxNkw0NTIgMjM4VjQwNEw0MTYgNDQwSDk2TDYwIDQwNFYyMzhaIiBmaWxsPSIjMGIwYTA5IiBzdHJva2U9InVybCgjcykiIHN0cm9rZS13aWR0aD0iMTciIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KPGcgZmlsbD0idXJsKCNzKSI+PGNpcmNsZSBjeD0iMTI2IiBjeT0iMjU4IiByPSIyMiIvPjxjaXJjbGUgY3g9IjE5NCIgY3k9IjI1OCIgcj0iMjIiLz48Y2lyY2xlIGN4PSIyNjIiIGN5PSIyNTgiIHI9IjIyIi8+PC9nPjxnIHN0cm9rZT0iIzBiMGEwOSIgc3Ryb2tlLXdpZHRoPSI5Ij48cGF0aCBkPSJNMTI2IDI1OGwtMTAtMTlNMTk0IDI1OHYtMjJNMjYyIDI1OGwxMS0xOCIvPjwvZz48Y2lyY2xlIGN4PSIzODQiIGN5PSIyNTgiIHI9IjE3IiBmaWxsPSIjMjVkMzY2Ii8+CjxwYXRoIGQ9Ik04OCAyOTZINDI0IiBzdHJva2U9InVybCgjcykiIHN0cm9rZS13aWR0aD0iOSIvPgo8ZyBzdHJva2U9InVybCgjbykiIHN0cm9rZS13aWR0aD0iMjEiPjxwYXRoIGQ9Ik0xMDYgMzE4djk4TTE0MiAzMTh2OThNMTc4IDMxOHY5OE0yMTQgMzE4djk4TTI1MCAzMTh2OThNMjg2IDMxOHY5OE0zMjIgMzE4djk4TTM1OCAzMTh2OThNMzk0IDMxOHY5OCIvPjwvZz48L3N2Zz4K"></div>
  <div><h1>BandBox Remote</h1><div id="status" role="status">Not connected</div></div>
- <div id="bat" role="img" hidden><i><u></u></i><b></b></div><div class="stamp">v0.9.3<br>2026-12-25 11:25</div><button id="cview" hidden><span id="cvt">Auto</span></button><button id="infob" aria-label="Info mode" aria-pressed="false">Info</button><button id="menu" aria-label="Settings">Settings</button>
+ <div id="bat" role="img" hidden><i><u></u></i><b></b></div><div class="stamp">v0.9.4<br>2026-12-25 12:13</div><button id="cview" hidden><span id="cvt">Auto</span></button><button id="infob" aria-label="Info mode" aria-pressed="false">Info</button><button id="menu" aria-label="Settings">Settings</button>
 </header>
 <button id="mon1" aria-live="polite" title="Tap to ping the amp" hidden><i id="led"></i><span id="mtext">Tap to ping the amp</span><b id="mms"></b></button>
 <div class="pre" id="pre" hidden><button id="inb" aria-label="Choose instrument"></button><button id="prev" aria-label="Previous preset">‹</button><select id="preset" aria-label="Preset"></select><button id="next" aria-label="Next preset">›</button><button id="save">Save</button></div>
@@ -748,6 +754,7 @@ h1,.wm{font:400 24px/1.05 Badge,Georgia,serif!important}.who .wm{font-size:30px!
   <div id="qrow"><button id="qon" hidden>Search all songs online</button><button id="qpage" hidden>Settings from a web page</button></div><p id="qinfo" hidden>Your search text goes to Apple's open music search. Songs outside our library get an estimated sound.</p>
  </section>
  <section id="t-mixer" hidden>
+  <div id="mseg" role="tablist" aria-label="Mixer pages"></div><div id="mio"></div>
   <button id="mixset" aria-expanded="true"><span class="dot"></span><b></b></button><div id="mdraw">
   <div class="quick"><button class="sw" id="stem">Stem AI off</button><select id="part" aria-label="I practise"><option value="1">I practise guitar</option><option value="2">I practise vocals</option><option value="3">I practise drums</option></select></div>
   <div id="modes" role="group" aria-label="Practise mode"><button data-m="all">Full song</button><button data-m="only">Hear only this part</button><button data-m="play">Mute it, I play</button><button data-m="kar">Karaoke</button></div>
@@ -846,6 +853,7 @@ h1,.wm{font:400 24px/1.05 Badge,Georgia,serif!important}.who .wm{font-size:30px!
 <p>The name shows the gear a sound resembles. Brand names belong to their owners, who have no part in this app.</p>
 <p>Based on the open source project BandBox Studio. Stem AI commands come from Bandbox Stagehand. Both use the MIT license. Title font: DM Serif Display (SIL Open Font License). Icons: Lucide (ISC License).</p>
 <p>Part of the song search is the <a href="https://guitartoneadapt.com/guitar-tone-dataset/" target="_blank" rel="noopener noreferrer">Guitar Tone Dataset</a> by GuitarToneAdapt, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>. Changes: entries without sources are marked Estimate, texts are shortened, and the settings are converted to the models in the BandBox. GuitarToneAdapt has not approved this app.</p>
+<h3>v0.9.4, 25 Dec 2026</h3><ul><li>The Mixer has three parts: In, Mix and Out. Each control has a short explanation</li><li>New: volume for the microphone, and what is plugged in</li><li>Pickup, mic echo and reverb, and recording are now also in the Mixer</li><li>Fixed: a computer on USB-C was shown as a USB drive. Mic delay is now called Mic echo, because that is what it is</li></ul>
 <h3>v0.9.3, 25 Dec 2026</h3><ul><li>Fixed: Listen to a song kept waiting although the microphone heard the music. It now also starts with quiet sound, and there is a Start now button</li><li>Song from another device and Song on another speaker are now one choice. The app finds out if it hears only the guitar or a whole band</li><li>Listen to a song has its own, smaller and clearer button at the top of Sounds</li></ul>
 <h3>v0.9.2, 25 Dec 2026</h3><ul><li>429 more songs in the search. Their settings have no sources, so they are marked Estimate and come last</li></ul>
 <h3>v0.9.1, 25 Dec 2026</h3><ul><li>669 more songs in the search, from the open Guitar Tone Dataset by GuitarToneAdapt. Each one shows how many sources it has</li><li>Settings from a web page: paste the text or type the knobs, and the app turns them into a sound for the BandBox</li><li>Electric by Madrugada is in the library</li></ul>
@@ -1003,6 +1011,9 @@ function onFeature(f,v,hit){
   if(f===0x3445)applyReport(v);
   else if(f===0x3442&&!hit&&ready&&v[0]===CH&&info&&v[1]!==info.id)external();
   else if(f===0x3406&&v[0]===0)setFeature(f,v);
+  else if(f===0x3401&&v[0]===CH)ioJack(v,!!hit);
+  else if(f===0x3805){MX.caps=[...v];ioShow()}
+  else if(f===0x3406&&v[0]===CH&&v[1]===1&&inputType!==1)ioMic(v[2]);
   else if(f===0x3406&&v[0]===CH&&(!inputType||v[1]===inputType))showVol(v[2]);
   else if(f===0x2D42||f===0x30C1||(f>=0x3080&&f<=0x3085))mixFeature(f,v);
   else if(f===0x3140){loop.rec=v[0];showLoop()}
@@ -1160,7 +1171,7 @@ function bar(name,o,on){
 }
 const pusher=fn=>{let n=null,b=false;return async v=>{n=v;if(b)return;b=true;while(n!==null&&link){const x=n;n=null;await guard(()=>fn(x))}n=null;b=false}};
 const ordered=()=>[...presets.filter(x=>x.id>=51),...presets.filter(x=>x.id<51)];
-function setDirty(d){dirty=d;if(!d)setBase();const own=info&&info.id>=51,b=$("save");b.disabled=!ready||!info||!d;b.textContent=!d?"Saved":own?"Save":"Save as";document.title=(d?"* ":"")+"BandBox Remote v0.9.3";if(!d)savedSlots=info?slotsOf(info):null;remember()}
+function setDirty(d){dirty=d;if(!d)setBase();const own=info&&info.id>=51,b=$("save");b.disabled=!ready||!info||!d;b.textContent=!d?"Saved":own?"Save":"Save as";document.title=(d?"* ":"")+"BandBox Remote v0.9.4";if(!d)savedSlots=info?slotsOf(info):null;remember()}
 let tab="sound",tabWas=tab;
 function showTab(){document.body.dataset.tab=tab;for(const b of $("nav").children){if(!b.dataset.t)continue;const on=b.dataset.t===tab;b.setAttribute("aria-selected",on);$("t-"+b.dataset.t).hidden=!on||!link||!info||homeHold}showInfo();if(tab==="sounds"&&!$("list").children.length&&!$("q").value)showLib();
   showChain();
@@ -1417,7 +1428,7 @@ $("ton").onclick=()=>tuner(!(tool[0x3100]||tWant));
 const NOTES=["C","C#","D","D#","E","F","F#","G","G#","A","A#","B"];
 $("nav").onclick=e=>{const b=e.target.closest("button");if(!b)return;tab=b.dataset.t;showTab();
   if(tab!=="tuner"&&(tool[0x3100]||tWant))tuner(false);
-  if(tab==="mixer"){showMix();guard(readMix)}if(tab==="looper")guard(readLoop);if(tab==="rhythm")guard(readTools);if(tab==="setup")guard(readSetup);if(tab==="tuner")openTuner();
+  if(tab==="mixer"){showMix();ioShow();if(MX.v==="mix")guard(readMix);else ioRead()}if(tab==="looper")guard(readLoop);if(tab==="rhythm")guard(readTools);if(tab==="setup")guard(readSetup);if(tab==="tuner")openTuner();
 };
 
 /* presets */
@@ -1463,7 +1474,8 @@ function about(f,v){
   if(f===0x3406&&!v[0])return["Master volume "+v[2],SETF[f].c];
   if(f===0x3147)return["Loop length "+v[0]+" bars",$("lbars")];
   if(SETF[f]&&f!==0x3406)return[setText(SETF[f],v),SETF[f].c];
-  if(f===0x3406)return["Guitar out "+v[2],tab==="mixer"?strips.me.b:volBar];
+  if(f===0x3406&&v[1]===1)return["Mic volume "+v[2],MX.v==="in"?MX.m:strips.me.b];
+  if(f===0x3406)return["Guitar out "+v[2],tab==="mixer"?(MX.v==="in"?MX.g:strips.me.b):volBar];
   if(f===0x3085)return["Stem AI "+yes,$("stem")];
   if(f===0x3080)return["Karaoke "+yes,$("stem")];
   if(f===0x3081)return["Stem "+v[0]+": "+TYPES[v[1]],strips[v[0]].top];
@@ -1519,7 +1531,7 @@ async function firstRead(){
   presets=parseInventory(await link.get(0x3440));await readCurrent();render();showLoop();awake();await guard(readVol);
   resumeTodo=opt.load&&real_();
 }
-function stopped(msg){if(link&&msg)trouble(3);homeHold=false;if(!link)return;link.close();link=null;info=null;ready=false;dirty=false;pend.clear();inputType=0;for(const k in tool)delete tool[k];stemReset();clearInterval(tKeep);tWant=false;tab="sound";render();if(msg)homeState("lost")}
+function stopped(msg){if(link&&msg)trouble(3);homeHold=false;if(!link)return;link.close();link=null;info=null;ready=false;dirty=false;pend.clear();inputType=0;MX.mic=MX.jack=MX.caps=null;for(const k in tool)delete tool[k];stemReset();clearInterval(tKeep);tWant=false;tab="sound";render();if(msg)homeState("lost")}
 async function connect(){
   $("connect").disabled=true;$("status").textContent="Connecting...";homeState("pick");
   try{
@@ -1551,7 +1563,7 @@ class DemoAmp{
     const tone=(amp,cab,drive,mod,dly,rv)=>[mk("28:0",1,30,50),mk("1:0",0,50,4,30,40,50),mk("4:0",drive>60,drive,50,50),mk(amp,1,drive,50,55,60,50),mk(cab,1),mk(mod,0),mk(dly,0,25,380,30),mk("27:0",1,15,50,rv,40,28)];
     this.p=[[1,"Clean",tone("6:0","8:2",20,"11:0","20:0",45)],[2,"Crunch",tone("6:3","8:6",55,"15:0","21:0",30)],[3,"Lead",tone("6:4","8:6",75,"13:0","22:0",50)],[51,"My reverb",tone("6:1","8:11",15,"19:0","24:0",80)]].map(([id,name,slots])=>({id,genre:0,name,slots}));
     this.sel=51;this.live=structuredClone(this.p[3]);this.f={0x3000:[0],0x3001:[100],0x3002:[13],0x3040:[0],0x3041:[100],0x3042:[2],0x3100:[0],0x3140:[0],0x3143:[0,0],0x3145:[0],0x3148:[0],0x3080:[0],0x3085:[0],0x2D42:[18],0x30C1:[0],
-      0x3180:[0],0x3187:[1],0x3182:[0],0x0C09:[6],0x0C0A:[4],0x0D:[88],0x0BA1:[1],0x200A:[0],0x3101:[0],0x3102:[0],0x3103:[0x30,0x11],0x3104:[0],0x3107:[0],0x3147:[4],0x3146:[0,0]};
+      0x3180:[0],0x3187:[1],0x3182:[0],0x0C09:[6],0x0C0A:[4],0x0D:[88],0x0BA1:[1],0x3805:[1,2,3,4,5,6,9,10,11,13],0x200A:[0],0x3101:[0],0x3102:[0],0x3103:[0x30,0x11],0x3104:[0],0x3107:[0],0x3147:[4],0x3146:[0,0]};
     this.st={t:[0,1,2],l:[0,32,32,32]};this.vol=14;this.pick=0;this.master=18;
   }
   send(f,v,cmd=1){const body=[0,0,...u16(f),...u16(v.length),...v],cut=180,n=Math.ceil(body.length/cut);
@@ -1574,8 +1586,8 @@ class DemoAmp{
     else if(f===0x3442){this.sel=v[1];this.live=structuredClone(this.p.find(p=>p.id===v[1]));this.send(f,v,3)}
     else if(f===0x3443){const p=this.p.find(p=>p.id===v[0]),n=nm(p.name);this.send(0x3444,[p.id,p.genre,n.length,...n,p.slots.length,...p.slots.flatMap(s=>this.enc(s))])}
     else if(f===0x3400)this.send(0x3401,[CH,1,2]);
-    else if(f===0x3405)this.send(0x3406,[CH,2,this.vol]);
-    else if(f===0x3406){this.vol=v[2];this.send(f,v,3)}
+    else if(f===0x3405)this.send(0x3406,v[0]===CH&&v[1]===1?[CH,1,this.mic??16]:[CH,2,this.vol]);
+    else if(f===0x3406){if(v[1]===1)this.mic=v[2];else this.vol=v[2];this.send(f,v,3)}
     else if(f===0x3445){
       const s=this.live.slots.find(s=>s.slot===v[3]);
       if(v[2]===4){s.params.find(p=>p.id===v[8]).v=rf32(Uint8Array.from(v),9);this.send(f,v,3)}
@@ -1612,7 +1624,7 @@ const SETS=[
  {f:0x3180,on:"so",label:"Record to",opts:[[0,"Phone"],[1,"USB flash drive"],[2,"Computer"]]},
  {f:0x3187,on:"so",label:"Hear yourself while recording",opts:[[1,"On"],[0,"Off"]]},
  {f:0x3182,on:"so",label:"Separate tracks",opts:[[0,"Off"],[1,"On"]]},
- {f:0x0C09,on:"sm",label:"Mic delay",bar:[0,12,1]},{f:0x0C0A,on:"sm",label:"Mic reverb",bar:[0,12,1]},
+ {f:0x0C09,on:"sm",label:"Mic echo",bar:[0,12,1]},{f:0x0C0A,on:"sm",label:"Mic reverb",bar:[0,12,1]},
  {f:0x3107,on:"tu",label:"Listen for",opts:[[0,"Strings"],[1,"Any note"]]},{f:0x3101,on:"tu",label:"String",opts:[[0,"Auto"],[1,"1 (thinnest)"],[2,"2"],[3,"3"],[4,"4"],[5,"5"],[6,"6 (thickest)"]]},
  {f:0x3102,on:"tu",label:"Instrument",opts:[[0,"Guitar, 3 + 3"],[1,"Guitar, 6 in line"],[2,"Bass"],[3,"Ukulele"]]},{f:0x3104,on:"tu",label:"Tuning",opts:TUNINGS.guitar},
  {f:0x3103,on:"tb",label:"A4 (Hz)",bar:[420,460,.5],enc:v=>u16(Math.round(v*10)),dec:v=>le(v)/10}];
@@ -1627,14 +1639,15 @@ for(const s of SETS){
 const T=f=>SETF[f].val;
 function tunings(){const s=SETF[0x3104],k=T(0x3102)===2?"bass":T(0x3102)===3?"uke":"guitar";s.opts=TUNINGS[k];s.fill()}
 async function instrument(){tunings();const s=SETF[0x3104];if(!s.opts.some(o=>o[0]===s.val))await link.set(0x3104,[s.val=s.opts[0][0]]);s.fill()}
-function setFeature(f,v){const s=SETF[f],x=s.dec(v);if(x===null||x===undefined)return;s.val=x;s.c.classList.remove("dis");if(s.bar){if(!s.c.busy())s.c.show(x)}else if(f===0x3102)tunings();else s.fill()}
+function setFeature(f,v){const s=SETF[f],x=s.dec(v);if(x===null||x===undefined)return;s.val=x;s.c.classList.remove("dis");if(s.bar){if(!s.c.busy())s.c.show(x)}else if(f===0x3102)tunings();else s.fill();ioShow()}
 const askSet=s=>s.q?link.request(2,s.q[0],s.q[1],s.f,v=>s.dec(v)!==null,900):link.request(1,s.f,[],s.f,()=>true,900);
 async function readSets(...on){for(const s of SETS)if(on.includes(s.on)&&link)s.c.classList.toggle("dis",!await quiet(askSet(s))&&s.val===null&&!!s.bar)}
 const setText=(s,v)=>{const x=s.dec(v);return s.label+" "+(s.opts?(s.opts.find(o=>o[0]===x)||[0,x])[1]:x)};
 /* status line */
 const SRC={0:"None",1:"Bluetooth",2:"AUX",3:"USB drive",7:"Computer"};
 const stat={};
-function statFeature(f,v){stat[f]=v[0];const b=stat[0x0D],p=[];if(b!==undefined)p.push("Battery "+(b&127)+"%"+(b&128?", charging or on power":""));if(stat[0x0BA1]!==undefined)p.push("Music from: "+(SRC[stat[0x0BA1]]||"Other"));if(stat[0x200A]!==undefined)p.push(stat[0x200A]&128?"USB drive in":"No USB drive");$("sstat").textContent=p.join(". ")||"-";showBat()}
+const usbText=()=>{const u=stat[0x200A];return u===undefined?"":u&128?((u&127)===7?"A computer is on USB-C.":(u&127)===3?"A USB drive is in.":"Something is in USB-C."):"No USB drive or computer."};
+function statFeature(f,v){stat[f]=v[0];ioShow();const b=stat[0x0D],p=[];if(b!==undefined)p.push("Battery "+(b&127)+"%"+(b&128?", charging or on power":""));if(stat[0x0BA1]!==undefined)p.push("Music from: "+(SRC[stat[0x0BA1]]||"Other"));if(stat[0x200A]!==undefined)p.push(usbText().replace(/\.$/,""));$("sstat").textContent=p.join(". ")||"-";showBat()}
 async function readSetup(){presetUi();for(const f of [0x0D,0x0BA1,0x200A])await quiet(link.request(1,f,[],f,()=>true,900));await readSets("sv","sg","so","sm")}
 /* preset tools */
 function presetUi(){const own=info&&info.id>=51;$("pname").textContent=info?info.name+(CATS[info.genre]?" ("+CATS[info.genre]+")":""):"";$("pdis").disabled=!ready||!dirty;$("pren").disabled=$("pdel").disabled=!ready||!own;$("pres").disabled=!ready||own;$("pnew").disabled=!ready}
@@ -3391,7 +3404,7 @@ for(const [q,i] of Object.entries({"#menu":"settings","#mnux":"x","#ofx":"layers
 "#pnew":"plus","#pren":"pencil","#pdis":"undo-2","#pres":"rotate-ccw","#pdel":"trash-2","#sv h2":"speaker","#pname":"","#sg h2":"guitar","#so h2":"disc","#sm h2":"mic","#fbv":"eye","#fbs":"bell","#gear":"speaker","#full":"maximize","#disconnect":"unplug","#pkx":"x","#psx":"x","#rgx":"x","#mout":"tablet-smartphone","#min":"clipboard-paste","#volre":"rotate-ccw","#qon":"globe",
 "[data-t=sound]":"guitar","[data-t=sounds]":"music","[data-t=mixer]":"sliders-vertical","[data-t=looper]":"repeat","[data-t=rhythm]":"drum","[data-t=tuner]":"gauge","[data-t=setup]":"settings","#segS":"music","#segR":"layers","#find":"search","#undo":"undo-2","#rguse":"check"}))document.querySelectorAll(q).forEach(e=>i&&setIcon(e,i));
 {const l=$("pname").parentNode;setIcon(l,"library-big")}
-for(const [t,i] of Object.entries({"Guitar volume":"guitar","Tempo (BPM)":"timer","Song key":"piano","Master volume":"volume-2","Mic delay":"repeat","Mic reverb":"waves","A4 (Hz)":"audio-lines"}))document.querySelectorAll('.bar[aria-label="'+t+'"]>span').forEach(e=>setIcon(e,i));
+for(const [t,i] of Object.entries({"Guitar volume":"guitar","Tempo (BPM)":"timer","Song key":"piano","Master volume":"volume-2","Mic echo":"repeat","Mic reverb":"waves","A4 (Hz)":"audio-lines"}))document.querySelectorAll('.bar[aria-label="'+t+'"]>span').forEach(e=>setIcon(e,i));
 for(const [t,i] of Object.entries({"Pickup type":"guitar","Record to":"hard-drive","Hear yourself while recording":"headphones","Separate tracks":"layers","Listen for":"mic","String":"audio-lines","Instrument":"guitar","Tuning":"gauge"}))document.querySelectorAll(".srow").forEach(e=>{if(e.firstChild.textContent===t){const s=el("span","",t);e.firstChild.replaceWith(s);setIcon(s,i)}});
 const viewIcon=()=>setIcon($("view"),view==="gear"?"sliders-horizontal":"circle-dot");
 
@@ -4077,7 +4090,7 @@ function takeAll(t){
 /* ---------- info mode ---------- */
 let infoOn=false;try{infoOn=localStorage.getItem("bbr-info")==="1"}catch(e){}
 const TABINFO={sounds:["Find a sound","Tap Listen to a song to make a preset from a song you play. Search for a song or an artist, or open Setups for complete rigs by style. Tap one to see the chain, what each piece does and why it was chosen. Nothing is sent to the amp until you press Use this sound, and Undo brings back what you had. Tap Save as to keep it in the amp."],
-mixer:["Stem AI mixer","The amp splits the music into parts. Two of guitar, vocals and drums can be split at the same time, the rest is Others. Hear only this part is for learning a part, Mute it, I play is for playing it yourself."],
+mixer:["Stem AI mixer","In is what goes into the amp: guitar, microphone and music. Mix is the song and its parts. Out is where the sound goes. In the Mix, My guitar is what you play. Guitar, Vocals, Drums and Others are parts of the song, and work when Stem AI is on. Solo: only that part plays. Mute: that part is silent. Whole song is all the music. Song key moves the song up or down in half steps, so it fits your tuning. The amp splits the music into parts. Two of guitar, vocals and drums can be split at the same time, the rest is Others. Hear only this part is for learning a part, Mute it, I play is for playing it yourself."],
 looper:["Looper","Press the big button to record, press again to loop. After that it adds layers. With drums or metronome the loop follows whole bars, so it stays in time."],
 rhythm:["Drums and metronome","Pick a rhythm from the list, press Start, then change the tempo. Tap the tempo at least three times to follow a song. Under Practise faster the tempo goes up by itself while you play, and Echo in time sets your delay to the beat."],
 tuner:["Tuner","Pluck one string. Orange is too low, purple is too high, green is in tune. The stripes at the bottom run while the note is off and stand still when it is right. The tuner is chromatic, so it finds any note. The amp is silent while you tune."],
@@ -4622,7 +4635,7 @@ function showMain(){
   if(!volBar.busy()&&!mv)volBar.show(opt.mainv?mainNow():gVol);
   const any=!!inputType||opt.mainv&&musicOn();volBar.hidden=!any;$("volno").hidden=any;
   const ms=SETF[0x3406];ms.c.style.display=ms.val===null||ms.val===undefined?"none":""; // only amps that have a master level
-  $("omain").setAttribute("aria-pressed",!!opt.mainv);
+  $("omain").setAttribute("aria-pressed",!!opt.mainv);ioShow();
 }
 let musAt=0;setInterval(()=>{if(!link||!info||homeHold){musAt=0;return}showMain();if(Date.now()-musAt>12e3&&still()&&!volBar.busy()&&!tWant){musAt=Date.now();quiet(link.request(1,0x2D42,[],0x2D42,()=>true,1200))}},500);
 $("omain").onclick=()=>{opt.mainv=!opt.mainv;mvol.at=-1e9;keepOpt();showMain()};
@@ -4723,6 +4736,56 @@ function fitPick(s,list,m){
 showInst();
 
 for(const[q,k]of[["#inx","x"],["#inback","arrow-left"],["#inset","guitar"],["#oquiet","volume-x"]])setIcon($(q.slice(1)),k);
+/* ---------- mixer: In, Mix and Out ----------
+   In and Out show the same settings as the Settings page (SETS), as twins with an explanation. The microphone has its own level
+   on the same channel as the guitar: 0x3406 [1, 1, level]. Only what others have used on a BandBox is here. */
+var MX={v:"mix",jack:null,mic:null,caps:null,tw:[]};
+{const card=(...a)=>{const d=el("div","iocard");d.append(...a);return d},note=t=>el("p","",t),head=(t,i)=>setIcon(el("b","ioh",t),i);
+const seg=$("mseg"),box=$("mio");
+for(const [v,t,i] of [["in","In","guitar"],["mix","Mix","sliders-vertical"],["out","Out","speaker"]]){const b=setIcon(el("button","",t),i);b.type="button";b.dataset.v=v;b.setAttribute("role","tab");b.onclick=()=>ioView(v);seg.append(b)}
+const page={in:el("div","iol"),out:el("div","iol")};box.append(page.in,page.out);MX.page=page;
+/* a twin of a setting: the value lives in SETS, this only shows and sets it */
+const twin=(to,f,title,icon,text,opts)=>{const s=SETF[f],put=async v=>{const old=s.val;s.val=v;try{await link.set(f,s.enc(v))}catch(e){s.val=old;throw e}finally{if(s.bar){if(!s.c.busy())s.c.show(s.val??s.bar[0])}else s.fill();ioShow()}};
+  const p=note(text);let c,show;
+  if(s.bar){c=bar(title,{min:s.bar[0],max:s.bar[1],step:s.bar[2]},pusher(put));setIcon(c.querySelector("span"),icon);show=()=>{c.classList.toggle("dis",s.val===null);if(s.val!==null&&!c.busy())c.show(s.val)};to.append(card(c,p))}
+  else{c=el("div","ioseg");c.setAttribute("role","group");c.setAttribute("aria-label",title);for(const [v,t] of opts){const b=el("button","",t);b.type="button";b.dataset.v=v;b.onclick=()=>guard(()=>put(v));c.append(b)}
+    show=()=>{for(const b of c.children){b.setAttribute("aria-pressed",s.val===+b.dataset.v);if(f===0x3180)b.disabled=!!MX.caps&&!MX.caps.includes({0:5,1:6,2:13}[b.dataset.v])}};to.append(card(head(title,icon),c,p))}
+  MX.tw.push(show);return p};
+MX.jackH=head("Guitar and mic socket","unplug");MX.jackP=note("");page.in.append(card(MX.jackH,MX.jackP));
+MX.g=bar("Guitar volume",{min:0,max:32,step:1},v=>{gVol=v;pushVol(v);strips.me.b.show(v);if(!opt.mainv)volBar.show(v)});setIcon(MX.g.querySelector("span"),"guitar");MX.gc=card(MX.g,note("How loud the guitar is, after the amp sound is made. For more distortion, turn up Drive on the Tone page."));page.in.append(MX.gc);
+twin(page.in,0x3403,"Pickup type","guitar","Matches the input to your guitar. Single coil: Stratocaster type. Humbucker: Les Paul type. Active: pickups with a battery.",[[0,"Single coil"],[2,"Humbucker"],[1,"Active"]]);
+MX.m=bar("Mic volume",{min:0,max:32,step:1},v=>{if(inputType===1){gVol=v;pushVol(v);strips.me.b.show(v)}else{MX.mic=v;MX.push(v)}});MX.push=pusher(v=>link.set(0x3406,[CH,1,v]));setIcon(MX.m.querySelector("span"),"mic");MX.mp=note("");page.in.append(card(MX.m,MX.mp));
+twin(page.in,0x0C09,"Mic echo","repeat","Repeats your voice. 0 is off.");twin(page.in,0x0C0A,"Mic reverb","waves","Puts your voice in a room. 0 is off.");
+MX.src=note("");page.in.append(card(head("Music","music"),MX.src));
+MX.o=bar("Main volume",{min:0,max:32,step:1},v=>bottomVol(v));setIcon(MX.o.querySelector("span"),"volume-2");MX.op=note("");page.out.append(card(head("Speaker and headphones","speaker"),MX.o,MX.op));
+MX.usb=note("");page.out.append(card(head("USB-C","arrow-left-right"),MX.usb));
+MX.rec=twin(page.out,0x3180,"Record to","hard-drive","",[[0,"Phone"],[1,"USB drive"],[2,"Computer"]]);
+twin(page.out,0x3187,"Hear yourself while recording","headphones","On: you hear your guitar in the BandBox. Off: only the computer gets it. Sound from the computer still plays here.",[[1,"On"],[0,"Off"]]);
+twin(page.out,0x3182,"Separate tracks","layers","Off: everything is recorded together. On: each input gets its own track. The guitar is recorded with its preset both ways.",[[0,"Off"],[1,"On"]]);
+}
+function ioView(v){MX.v=v;ioShow();ioRead();if(v==="mix")showMix();else $("mio").scrollTop=0}
+async function ioRead(){if(!link||!info||tab!=="mixer"||MX.v==="mix")return;
+  await guard(async()=>{const get=f=>quiet(link.request(1,f,[],f,()=>true,900));
+    if(MX.v==="in"){await quiet(readVol());if(inputType!==1&&!await quiet(link.request(2,0x3405,[CH,1],0x3406,v=>v[0]===CH&&v[1]===1,900)))MX.mic=null;await get(0x0BA1);await readSets("sg","sm")}
+    else{await get(0x200A);if(!MX.caps)await get(0x3805);await readSets("so")}});ioShow()}
+/* a plug goes in or out, or the switch on the amp is moved */
+function ioJack(v,asked){MX.jack=[v[1],v[2]];const n=v[1]?v[2]:0;if(!asked&&n!==inputType){inputType=n;volUi();if(n)guard(()=>quiet(link.request(2,0x3405,[CH,n],0x3406,x=>x[0]===CH&&x[1]===n,900)))}ioShow()}
+function ioMic(v){MX.mic=v;ioShow()}
+function ioShow(){if(!MX||!MX.page)return;
+  const mic=inputType===1,t=mic?"My mic":"My guitar";if(strips.me.top.textContent!==t){strips.me.top.textContent=t;strips.me.b.setAttribute("aria-label",t+" volume")}
+  $("t-mixer").dataset.v=MX.v;for(const b of $("mseg").children)b.setAttribute("aria-selected",b.dataset.v===MX.v);MX.page.in.hidden=MX.v!=="in";MX.page.out.hidden=MX.v!=="out";
+  if(tab!=="mixer"||MX.v==="mix")return;
+  MX.jackP.textContent=(inputType===2?"A guitar is plugged in.":mic?"A microphone is plugged in.":inputType?"Something is plugged in.":"Nothing is plugged in.")+" The amp has one socket, for a guitar or a microphone.";
+  MX.gc.hidden=mic;MX.g.classList.toggle("dis",inputType!==2);if(!MX.g.busy())MX.g.show(inputType===2?gVol:0);
+  const m=mic?gVol:MX.mic;MX.m.classList.toggle("dis",m===null);if(!MX.m.busy())MX.m.show(m===null?0:m);
+  MX.mp.textContent=m===null?"The amp does not report a microphone now.":mic?"How loud the microphone in the socket is.":"How loud your voice is. The microphone inside the amp works only with headphones plugged in, and not when the amp is set to Guitarist.";
+  const s=stat[0x0BA1];MX.src.textContent=(s===undefined?"":s===0?"No music is playing. ":"Comes from "+({1:"Bluetooth",3:"the USB drive",7:"the computer on USB-C"}[s]||SRC[s]||"another source")+". ")+"Volume, parts of the song and key are under Mix.";
+  MX.o.hidden=!opt.mainv;if(opt.mainv&&!MX.o.busy())MX.o.show(mainNow());MX.o.classList.toggle("dis",!inputType&&!musicOn());
+  MX.op.textContent=opt.mainv?"Guitar and music together, with the balance kept. The speaker and the headphones have no volume of their own in the amp.":"The amp has no volume of its own for these. Guitar volume is under In, and Whole song is under Mix.";
+  MX.usb.textContent=usbText()+" The socket charges the amp, plays music from a phone or computer, and sends your playing to a computer.";
+  const l=MX.caps?[[5,"phone"],[6,"USB drive"],[13,"computer"]].filter(x=>!MX.caps.includes(x[0])).map(x=>x[1]):[];
+  MX.rec.textContent="Where your playing is sent. Choose Computer to record in a music program over USB-C."+(l.length?" Not in this amp: "+l.join(", ")+".":"");
+  for(const f of MX.tw)f()}
 /* ---------- settings: every part folded, with an icon, a short text and what is chosen now ---------- */
 $("abver").textContent=document.querySelector(".stamp").innerText.replace(/\s*\n\s*/g,", ");
 {const a=$("abt");[...a.children].forEach(e=>{if(e.tagName!=="FORM"&&e.tagName!=="H2"&&!e.matches("button"))$("abtext").append(e)})}
@@ -4746,7 +4809,7 @@ const SETP=[
   ["preset","This preset","library-big","Save as new, rename, reset or delete",()=>[$("pnew").parentElement],()=>$("pname").textContent.replace(/ \([^)]*\)$/,"")],
   ["guitar","Instrument and noise","guitar","Your guitar, the quiet gate, the pickup type",()=>[...opened($("inset")),...opened($("oquiet")),...kids("sg")],()=>instNow()?instNow().n:"Explore"],
   ["record","Recording","disc","Where to record, and what you hear",()=>kids("so"),()=>selOf("so")],
-  ["mic","Microphone","mic","Delay and reverb on your voice",()=>kids("sm")]]],
+  ["mic","Microphone","mic","Echo and reverb on your voice",()=>kids("sm")]]],
  ["about","About","info","Version, gear list, what is new, and the bug story",[
   ["gear","Gear list","speaker","The famous gear behind every sound",null],
   ["info","About this app","info","Version, who made it, and licences",()=>[...$("sabout").querySelectorAll(".who"),...$("abtext").querySelectorAll(":scope>p")]],

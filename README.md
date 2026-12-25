@@ -1,6 +1,6 @@
 # BandBox Remote
 
-Version: v0.9.3
+Version: v0.9.4
 
 Unofficial Bluetooth remote for the JBL BandBox Solo, by Jordal EDB. Not affiliated with JBL or Harman.
 
@@ -15,6 +15,6 @@ Part of the song search is the [Guitar Tone Dataset](https://guitartoneadapt.com
 
 ## Test version with Valeton GP-50
 
-Version: v0.10.1. Open: https://jordaledb.github.io/BandBoxRemote/test/
+Version: v0.10.2. Open: https://jordaledb.github.io/BandBoxRemote/test/
 
 Controls a Valeton GP-50 pedal over Bluetooth, together with the BandBox or alone. Tested against a simulated pedal, not yet on a real GP-50. Not affiliated with Valeton. The messages and the effect list come from [valeton-gp50](https://github.com/drewmerc302/valeton-gp50) (MIT License, Copyright (c) 2026 Andrew Mercurio) and [Editor GP-5 / GP-50](https://github.com/davidfalcaoneto/Editor_GP-5_GP-50) (MIT License, Copyright (c) 2026 David Falcão Neto). The license notices are in `test/index.html`.
