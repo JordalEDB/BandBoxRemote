@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>BandBox Remote v0.10.2</title>
+<title>BandBox Remote v0.10.3</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -729,7 +729,7 @@ h1,.wm{font:400 24px/1.05 Badge,Georgia,serif!important}.who .wm{font-size:30px!
 #chain#chain#chain button:not(.on):not([aria-pressed=true]){background:#ffffff17!important}[data-mode=light] #chain#chain#chain button:not(.on):not([aria-pressed=true]){background:#0000000d!important}
 #t-sound[data-lv="2"] #chain#chain button:not(.on)::before{content:"";position:absolute;right:max(3px,calc(50% - 21px));top:2px;width:10px;height:10px;box-sizing:border-box;border-radius:50%;background:#3a3d41;border:2px solid #b9bdc2;z-index:2}
 
-/* listen to a song */
+/* Song to Preset */
 #hrow{flex:none;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:2px 2px 10px;border-bottom:1px solid var(--line)}#hrow span{font-size:14px;font-weight:600;color:var(--dim)}#hearb{flex:none;background:var(--red);color:#fff!important;border-radius:22px;min-height:44px;padding:0 18px 0 14px;font-weight:700;box-shadow:0 2px 8px #0005}#hearb::before{width:22px;height:22px}
 #hear{width:min(560px,95vw)}#hear h2{display:flex;justify-content:space-between;align-items:center;gap:8px;position:sticky;top:-16px;background:var(--card);margin:-16px 0 0;padding:12px 0 8px;z-index:2}#hx{flex:none;width:44px;font-size:0;padding:0}#hx::before{margin:0;width:22px;height:22px}
 #hbody{display:grid;gap:10px}#hbody p{margin:0;line-height:1.4}#hbody>button,.hact button{min-height:50px}.hnote{font-size:13px;color:var(--dim)}.herr{background:#c9302518;border-left:4px solid #d4301f;padding:9px 11px;border-radius:6px;font-weight:600;font-size:14px}
@@ -807,7 +807,7 @@ h1,.wm{font:400 24px/1.05 Badge,Georgia,serif!important}.who .wm{font-size:30px!
 <header>
  <div class="logo"><img class="ai" alt="BandBox Remote" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImEiIHgxPSIwIiB5MT0iMCIgeDI9IjAiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiM0YTQ1NDEiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMxNjE0MTIiLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0ibSIgZ3JhZGllbnRVbml0cz0idXNlclNwYWNlT25Vc2UiIHgxPSIwIiB5MT0iNjYiIHgyPSIwIiB5Mj0iMTkwIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNmZjlhM2MiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNlMjU2MWEiLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0icyIgeDE9IjAiIHkxPSIwIiB4Mj0iMCIgeTI9IjEiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iI2Y0ZjFlYyIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2E5YTQ5ZCIvPjwvbGluZWFyR3JhZGllbnQ+PHJhZGlhbEdyYWRpZW50IGlkPSJvIiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSIgY3g9IjI1MCIgY3k9IjM3MiIgcj0iMTc4Ij48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNmZjlhM2MiLz48c3RvcCBvZmZzZXQ9Ii40NSIgc3RvcC1jb2xvcj0iI2UyNTYxYSIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzRhMjQxMyIvPjwvcmFkaWFsR3JhZGllbnQ+PC9kZWZzPjxyZWN0IHdpZHRoPSI1MTIiIGhlaWdodD0iNTEyIiByeD0iMTEyIiBmaWxsPSJ1cmwoI2EpIi8+CjxnIGZpbGw9Im5vbmUiIHN0cm9rZT0idXJsKCNtKSIgc3Ryb2tlLXdpZHRoPSIzMyI+PHBhdGggZD0iTTIwMyAxNzhhNzUgNzUgMCAwIDEgMTA2IDAiLz48cGF0aCBkPSJNMTU1IDEzMGExNDMgMTQzIDAgMCAxIDIwMiAwIi8+PC9nPgo8cGF0aCBkPSJNOTYgMjAySDQxNkw0NTIgMjM4VjQwNEw0MTYgNDQwSDk2TDYwIDQwNFYyMzhaIiBmaWxsPSIjMGIwYTA5IiBzdHJva2U9InVybCgjcykiIHN0cm9rZS13aWR0aD0iMTciIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KPGcgZmlsbD0idXJsKCNzKSI+PGNpcmNsZSBjeD0iMTI2IiBjeT0iMjU4IiByPSIyMiIvPjxjaXJjbGUgY3g9IjE5NCIgY3k9IjI1OCIgcj0iMjIiLz48Y2lyY2xlIGN4PSIyNjIiIGN5PSIyNTgiIHI9IjIyIi8+PC9nPjxnIHN0cm9rZT0iIzBiMGEwOSIgc3Ryb2tlLXdpZHRoPSI5Ij48cGF0aCBkPSJNMTI2IDI1OGwtMTAtMTlNMTk0IDI1OHYtMjJNMjYyIDI1OGwxMS0xOCIvPjwvZz48Y2lyY2xlIGN4PSIzODQiIGN5PSIyNTgiIHI9IjE3IiBmaWxsPSIjMjVkMzY2Ii8+CjxwYXRoIGQ9Ik04OCAyOTZINDI0IiBzdHJva2U9InVybCgjcykiIHN0cm9rZS13aWR0aD0iOSIvPgo8ZyBzdHJva2U9InVybCgjbykiIHN0cm9rZS13aWR0aD0iMjEiPjxwYXRoIGQ9Ik0xMDYgMzE4djk4TTE0MiAzMTh2OThNMTc4IDMxOHY5OE0yMTQgMzE4djk4TTI1MCAzMTh2OThNMjg2IDMxOHY5OE0zMjIgMzE4djk4TTM1OCAzMTh2OThNMzk0IDMxOHY5OCIvPjwvZz48L3N2Zz4K"></div>
  <div><h1>BandBox Remote</h1><div id="status" role="status">Not connected</div></div>
- <div id="bat" role="img" hidden><i><u></u></i><b></b></div><div class="stamp">v0.10.2<br>2026-12-25 12:15</div><button id="cview" hidden><span id="cvt">Auto</span></button><button id="infob" aria-label="Info mode" aria-pressed="false">Info</button><button id="menu" aria-label="Settings">Settings</button>
+ <div id="bat" role="img" hidden><i><u></u></i><b></b></div><div class="stamp">v0.10.3<br>2026-12-25 12:28</div><button id="cview" hidden><span id="cvt">Auto</span></button><button id="infob" aria-label="Info mode" aria-pressed="false">Info</button><button id="menu" aria-label="Settings">Settings</button>
 </header>
 <button id="mon1" aria-live="polite" title="Tap to ping the amp" hidden><i id="led"></i><span id="mtext">Tap to ping the amp</span><b id="mms"></b></button>
 <div class="pre" id="pre" hidden><button id="inb" aria-label="Choose instrument"></button><button id="prev" aria-label="Previous preset">‹</button><select id="preset" aria-label="Preset"></select><button id="next" aria-label="Next preset">›</button><button id="save">Save</button></div>
@@ -850,7 +850,7 @@ h1,.wm{font:400 24px/1.05 Badge,Georgia,serif!important}.who .wm{font-size:30px!
   </div>
  </section>
  <section id="t-sounds" hidden>
-  <div id="hrow"><span>New from a song</span><button id="hearb">Listen to a song</button></div>
+  <div id="hrow"><span>New sound</span><button id="hearb">Song to Preset</button></div>
   <div id="lbar"><button id="segS">Songs</button><button id="segR">Setups</button><label id="find"><input id="q" type="search" placeholder="Search song or artist" aria-label="Search song or artist" autocomplete="off" enterkeyhint="search"></label></div>
   <div id="fitb" hidden></div>
   <div id="chips" role="group" aria-label="Style"></div>
@@ -966,6 +966,7 @@ h1,.wm{font:400 24px/1.05 Badge,Georgia,serif!important}.who .wm{font-size:30px!
 <p>Based on the open source project BandBox Studio. Stem AI commands come from Bandbox Stagehand. Both use the MIT license. Title font: DM Serif Display (SIL Open Font License). Icons: Lucide (ISC License).</p>
 <p>Part of the song search is the <a href="https://guitartoneadapt.com/guitar-tone-dataset/" target="_blank" rel="noopener noreferrer">Guitar Tone Dataset</a> by GuitarToneAdapt, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>. Changes: entries without sources are marked Estimate, texts are shortened, and the settings are converted to the models in the BandBox. GuitarToneAdapt has not approved this app.</p>
 <p><b>Valeton GP-50:</b> the messages to the pedal and the list of its effects come from <a href="https://github.com/drewmerc302/valeton-gp50" target="_blank" rel="noopener noreferrer">valeton-gp50</a> by Andrew Mercurio and <a href="https://github.com/davidfalcaoneto/Editor_GP-5_GP-50" target="_blank" rel="noopener noreferrer">Editor GP-5 / GP-50</a> by David Falcão Neto, both under the MIT licence. Copyright (c) 2026 Andrew Mercurio, Copyright (c) 2026 David Falcão Neto. Permission is granted, free of charge, to use, copy, modify, merge, publish, distribute, sublicense and sell copies of that software, provided this notice is kept. It is provided "as is", without warranty of any kind. Not made by or linked to Valeton.</p>
+<h3>v0.10.3, 25 Dec 2026</h3><ul><li>Listen to a song has a new name: Song to Preset. It works as before</li></ul>
 <h3>v0.10.2, 25 Dec 2026</h3><ul><li>Test version: controls the Valeton GP-50 pedal over Bluetooth, together with the BandBox or alone</li><li>Eight favourites for fast preset changes. One favourite can set the pedal and the BandBox together</li><li>All effects, knobs and the order of the chain. Saving always makes a backup first, and can be undone</li><li>A question when the pedal and the BandBox both make an amp sound</li></ul>
 <h3>v0.9.4, 25 Dec 2026</h3><ul><li>The Mixer has three parts: In, Mix and Out. Each control has a short explanation</li><li>New: volume for the microphone, and what is plugged in</li><li>Pickup, mic echo and reverb, and recording are now also in the Mixer</li><li>Fixed: a computer on USB-C was shown as a USB drive. Mic delay is now called Mic echo, because that is what it is</li></ul>
 <h3>v0.9.3, 25 Dec 2026</h3><ul><li>Fixed: Listen to a song kept waiting although the microphone heard the music. It now also starts with quiet sound, and there is a Start now button</li><li>Song from another device and Song on another speaker are now one choice. The app finds out if it hears only the guitar or a whole band</li><li>Listen to a song has its own, smaller and clearer button at the top of Sounds</li></ul>
@@ -1008,7 +1009,7 @@ h1,.wm{font:400 24px/1.05 Badge,Georgia,serif!important}.who .wm{font-size:30px!
 /* MAP OF THIS SCRIPT. The parts come in this order. Search for the "---------- name" headers.
    protocol · state · edits · gear pictures (GIMG) · drawing · mixer · feedback · connection · demo amp · more settings from the open source projects ·
    sound library · guitar shapes · instruments · icons · from text to settings · the chain as pictures · library page · presets for one amp or effect ·
-   listen to a song · info mode · app settings · unsaved changes · rhythm · themes · tuner · signal chain · folding chain · living gear · fading ring ·
+   Song to Preset · info mode · app settings · unsaved changes · rhythm · themes · tuner · signal chain · folding chain · living gear · fading ring ·
    the amp and the app in step · battery · continue where you left off · main volume · quiet gate · choose the guitar · settings page · bottom bar · status line.
    How it hangs together: render() draws the page when the connection or the preset changes. Every show...() function refreshes one part, and calls
    the show...() of the parts that follow it. A function is written ONCE: add to it where it stands, and do not wrap it further down.
@@ -1285,7 +1286,7 @@ function bar(name,o,on){
 }
 const pusher=fn=>{let n=null,b=false;return async v=>{n=v;if(b)return;b=true;while(n!==null&&link){const x=n;n=null;await guard(()=>fn(x))}n=null;b=false}};
 const ordered=()=>[...presets.filter(x=>x.id>=51),...presets.filter(x=>x.id<51)];
-function setDirty(d){dirty=d;if(!d)setBase();const own=info&&info.id>=51,b=$("save");b.disabled=!ready||!info||!d;b.textContent=!d?"Saved":own?"Save":"Save as";document.title=(d?"* ":"")+"BandBox Remote v0.10.2";if(!d)savedSlots=info?slotsOf(info):null;remember()}
+function setDirty(d){dirty=d;if(!d)setBase();const own=info&&info.id>=51,b=$("save");b.disabled=!ready||!info||!d;b.textContent=!d?"Saved":own?"Save":"Save as";document.title=(d?"* ":"")+"BandBox Remote v0.10.3";if(!d)savedSlots=info?slotsOf(info):null;remember()}
 let tab="sound",tabWas=tab;
 function showTab(){document.body.dataset.tab=tab;for(const b of $("nav").children){if(!b.dataset.t)continue;const on=b.dataset.t===tab;b.setAttribute("aria-selected",on);$("t-"+b.dataset.t).hidden=!on||!link||!info||homeHold}showInfo();if(tab==="sounds"&&!$("list").children.length&&!$("q").value)showLib();
   showChain();
@@ -2010,7 +2011,7 @@ Rockabilly slap|country|BM 46,42,55,66;pe 115,8,32;rv 0,28,20|Hollow body, bridg
 Celtic pub acoustic|acoustic|AC 0,34,46,62;cp 80,4,45,20;rv 4,34,20|Acoustic with pickup|Bass down so fast strumming stays clear in a loud room.
 Ambient clouds|ambient|JC 28,46,50,60;cp 74,6,45,28;sw 640,52,24,45,40;rv 28,90,55|Any, volume swells|Delay into a huge reverb. The order makes one long cloud.`).map(r=>({name:r[0],g:r[1],tone:r[2],guitar:r[3],why:r[4]}));
 /* songs: title | artist | year | style | setup | guitar | what is known and why it is set like this */
-const SONGS=rows(`Electric|Madrugada|1999|fender|TW 34,46,52,56;ae 420,26,16;rv 4,48,32|Jazzmaster|Robert Burås played a 1966 Fender Jazzmaster through most of his years in the band, and has been seen with a Fender Twin Reverb and a Boss DD-5 delay. The rig on the record itself is not documented, so the knobs are a starting point. Use Listen to a song to get closer.
+const SONGS=rows(`Electric|Madrugada|1999|fender|TW 34,46,52,56;ae 420,26,16;rv 4,48,32|Jazzmaster|Robert Burås played a 1966 Fender Jazzmaster through most of his years in the band, and has been seen with a Fender Twin Reverb and a Boss DD-5 delay. The rig on the record itself is not documented, so the knobs are a starting point. Use Song to Preset to get closer.
 Wicked Game|Chris Isaak|1989|fender|TW 28,42,48,60;ae 520,30,24;rv 2,56,46|Strat, bridge and middle, tremolo arm|James Wilsey, Strat into an old Fender Deluxe with its spring reverb and a long soft delay. Clean amp, high reverb.
 Sultans of Swing|Dire Straits|1978|fender|TW 32,38,55,62;cp 82,3,45,20;rv 0,32,22|Strat, bridge and middle, fingers|Mark Knopfler, Strat and a Fender combo. The snap comes from fingers, so the amp stays clean.
 Money for Nothing|Dire Straits|1985|rock|PL 70,38,78,56;tw 85,6,44,46;gt 40,55|Humbucker, fingers|Known for a nasal, wah-like Mid. A wah that hardly moves gives the same hump here.
@@ -3853,7 +3854,7 @@ function hearTun(h,d,ac){
 const tunBtn=(t,cls)=>{const b=setIcon(el("button",cls||"","Tune to "+t.name.split(",")[0]),"gauge");b.type="button";b.onclick=()=>guard(async()=>{
   for(const d of document.querySelectorAll("dialog[open]"))d.close();if(T(0x3102)>1){await link.set(0x3102,[0]);SETF[0x3102].val=0;SETF[0x3102].fill()}tunings();await link.set(0x3104,[t.code]);const s=SETF[0x3104];s.val=t.code;s.fill();tab="tuner";showTab();openTuner();toast("The tuner is set to "+t.name.split(",")[0])});return b};
 
-/* ---------- listen to a song: the microphone or a file, what is heard, and a preset made from it ----------
+/* ---------- Song to Preset: the microphone or a file, what is heard, and a preset made from it ----------
    How it works: Stem AI in the amp plays only the guitar, the microphone records it, hearDSP measures it in a worker, and hearTone turns the
    numbers into gear and knobs. HW holds the weights: fitted on 420 made-up clips of a real guitar through a model amp in rooms, and checked on
    recordings of real amps. Gear names, modulation and compression can not be heard safely, so they come from our notes or from the style. */
@@ -3993,7 +3994,7 @@ const pic=s=>'<svg viewBox="0 0 120 64" fill="none" stroke="currentColor" stroke
 const hb=(text,icon,cls,fn)=>{const b=setIcon(el("button",cls||"",text),icon);b.type="button";b.onclick=fn;return b};
 function hearOpen(tune){stopMic();H.tune=tune||null;H.err="";H.step=tune?"tune":"start";H.pick="auto";H.kind=tune?tune.m.kind:"e";H.song=null;H.res=null;H.src="mic";drawHear();if(!$("hear").open)$("hear").showModal()}
 function drawHear(){
-  const b=$("hbody"),s=H.step;b.textContent="";b.dataset.s=s;$("hear").scrollTop=0;$("htt").textContent={start:"Listen to a song",tune:"Match my guitar",wait:H.tune?"Play the same riff":"Play the song now",file:"Choose the part",work:"Finding the sound",name:"Which song was it?",done:"Your new sound",tuned:"Match my guitar",cam:H.cam&&H.cam.scr?"Record the screen":"Record with the Camera"}[s];
+  const b=$("hbody"),s=H.step;b.textContent="";b.dataset.s=s;$("hear").scrollTop=0;$("htt").textContent={start:"Song to Preset",tune:"Match my guitar",wait:H.tune?"Play the same riff":"Play the song now",file:"Choose the part",work:"Finding the sound",name:"Which song was it?",done:"Your new sound",tuned:"Match my guitar",cam:H.cam&&H.cam.scr?"Record the screen":"Record with the Camera"}[s];
   if(s==="start"){
     const seg=el("div","seg2 three");for(const[k,t]of[["auto","Auto"],["e","Electric"],["a","Acoustic"]]){const x=el("button","",t);x.type="button";x.setAttribute("aria-pressed",H.pick===k);x.onclick=()=>{H.pick=k;if(k!=="auto")H.kind=k;drawHear()};seg.append(x)}b.append(seg,el("p","hnote",H.pick==="auto"?"The app finds the type of guitar, and suggests make, model, pickup and tuning.":"You chose the type. The app suggests make, model, pickup and tuning."));
     const g=el("div","hopt"),opt_=(k,t,d,fn,off)=>{const x=el("button"),p=el("span","hpic"),w=el("span","tx");x.type="button";p.innerHTML=HPIC[k];w.append(el("b","",t),el("small","",d));x.append(p,w);x.disabled=!!off;x.dataset.h=k;x.onclick=fn;g.append(x)},on=!!(link&&info);
@@ -4204,7 +4205,7 @@ function takeAll(t){
 
 /* ---------- info mode ---------- */
 let infoOn=false;try{infoOn=localStorage.getItem("bbr-info")==="1"}catch(e){}
-const TABINFO={sounds:["Find a sound","Tap Listen to a song to make a preset from a song you play. Search for a song or an artist, or open Setups for complete rigs by style. Tap one to see the chain, what each piece does and why it was chosen. Nothing is sent to the amp until you press Use this sound, and Undo brings back what you had. Tap Save as to keep it in the amp."],
+const TABINFO={sounds:["Find a sound","Tap Song to Preset to make a preset from a song you play. Search for a song or an artist, or open Setups for complete rigs by style. Tap one to see the chain, what each piece does and why it was chosen. Nothing is sent to the amp until you press Use this sound, and Undo brings back what you had. Tap Save as to keep it in the amp."],
 mixer:["Stem AI mixer","In is what goes into the amp: guitar, microphone and music. Mix is the song and its parts. Out is where the sound goes. In the Mix, My guitar is what you play. Guitar, Vocals, Drums and Others are parts of the song, and work when Stem AI is on. Solo: only that part plays. Mute: that part is silent. Whole song is all the music. Song key moves the song up or down in half steps, so it fits your tuning. The amp splits the music into parts. Two of guitar, vocals and drums can be split at the same time, the rest is Others. Hear only this part is for learning a part, Mute it, I play is for playing it yourself."],
 looper:["Looper","Press the big button to record, press again to loop. After that it adds layers. With drums or metronome the loop follows whole bars, so it stays in time."],
 rhythm:["Drums and metronome","Pick a rhythm from the list, press Start, then change the tempo. Tap the tempo at least three times to follow a song. Under Practise faster the tempo goes up by itself while you play, and Echo in time sets your delay to the beat."],
