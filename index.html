@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>BandBox Remote v0.9.15</title>
+<title>BandBox Remote v0.9.16</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -797,10 +797,23 @@ body[data-tab=music] #pre{display:none}
 #mupk h2,#mup h2,#mubk h2{display:flex;align-items:center;justify-content:space-between}#mup h2 button,#mupk h2 button{min-height:0;width:44px;height:44px;padding:0}#mup h2 button::before,#mupk h2 button::before{margin:0}
 .muck{list-style:none;padding:0;margin:0 0 14px;display:grid;gap:8px;font-weight:600}.muck li{display:flex;align-items:center;gap:4px}.muck .ok{color:#12964a}.muck .no{color:#c93325}#mubk button,#muq button{width:100%;margin-top:8px}#mubk .go,#muq .go{background:var(--red);color:#fff}
 @media(min-width:700px){#muon{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:start}#mueq{height:min(42dvh,340px)}#mueq .bar.up i::before{width:40px;margin-left:-20px}}
-#muon{display:grid;gap:8px}@media(min-width:700px){#muon>.muc:nth-child(2){grid-row:1/4;grid-column:2}}
+#muon{display:grid;gap:8px}@media(min-width:700px){#muon{grid-template-rows:auto auto 1fr}#muon>.muc:nth-child(2){grid-row:1/4;grid-column:2}}
 .muh{display:flex}#mupre{flex:1;min-width:0}.top:has(#mmb:not([hidden])) #mmb{grid-column:1/-1}
 @media(max-height:500px) and (orientation:landscape){#mmb{flex:1 1 46%}#mueq .bar.up i::before{width:30px;margin-left:-15px}.muvol{--l:112px!important}}
 [data-i="mouse-pointer-click"]{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' %3E%3Cpath d='M14 4.1 12 6' /%3E %3Cpath d='m5.1 8-2.9-.8' /%3E %3Cpath d='m6 12-1.9 2' /%3E %3Cpath d='M7.2 2.2 8 5.1' /%3E %3Cpath d='M9.037 9.69a.498.498 0 0 1 .653-.653l11 4.5a.5.5 0 0 1-.074.949l-4.349 1.041a1 1 0 0 0-.74.739l-1.04 4.35a.5.5 0 0 1-.95.074z' /%3E%3C/svg%3E")}
+/* ---------- the map of a song. The boxes and the line under the bottom bar use the golden ratio, 1.618 ---------- */
+.mb{position:absolute;top:0;bottom:0;border-right:2px solid #17120d;color:#fff;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center;overflow:hidden;white-space:nowrap;pointer-events:none;border-radius:0;padding:0;margin:0;min-height:0;min-width:0;box-sizing:border-box}
+.mpst{display:grid;gap:5px}.mpst[hidden]{display:none}.mpbar{position:relative;height:47px;border-radius:12px;overflow:hidden;background:var(--track)}.mpbar .mb{pointer-events:auto;height:100%;opacity:.75}.mpbar .mb.now{opacity:1;box-shadow:inset 0 -5px 0 #fff}.mpbar .mb::before{display:none}
+.mpbar .ph{position:absolute;top:0;bottom:0;width:3px;margin-left:-1px;background:#fff;box-shadow:0 0 5px #000;pointer-events:none;z-index:1}.mpt{display:flex;justify-content:space-between;font-size:14px;font-weight:600;color:var(--dim)}.mpt b{color:var(--ink)}
+#prall.map{height:60px}#prall .mb{opacity:.8;padding-bottom:16px}#prall .mb.now{opacity:1}#prall.map .p{display:none}#prall.map .reg{background:none;box-shadow:inset 0 0 0 3px #fff}#prall .ph,#prall .t,#prall .reg{z-index:1}
+#prmap{display:grid;grid-template-columns:repeat(auto-fill,minmax(80px,1fr));gap:8px;flex:none}#prmap .mc{aspect-ratio:1.618;width:100%;height:auto;max-height:68px;padding:0 2px;border-radius:12px;background:var(--c);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border:3px solid transparent;touch-action:manipulation}#prmap .mc b{font-size:14px;line-height:1.1;white-space:nowrap;letter-spacing:-.01em}#prmap .mc span{font-size:13px;font-weight:600}#prmap .mc.now{border-color:#fff}#prmap .mc[aria-pressed=true]{outline:3px solid var(--fill);outline-offset:1px}
+@media(min-width:700px){#prmap{grid-template-columns:repeat(auto-fill,minmax(104px,1fr))}#prmap .mc b{font-size:16px}}
+#mphead{display:flex;align-items:center;justify-content:space-between;gap:10px;flex:none}#mphead span{font-size:13.5px;color:var(--dim);font-weight:500}#mpch{height:44px;padding:0 14px;background:var(--track);color:var(--ink);margin-left:auto;flex:none;font-size:15px}#mpch[aria-expanded=true]{background:#12964a;color:#fff}
+#mped{display:grid;gap:8px;flex:none}#mped p{margin:0;font-size:14px;color:var(--dim);font-weight:500}.mppal{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.mppal button{height:52px;padding:0;letter-spacing:-.02em;background:var(--track);color:var(--ink);border:2px solid var(--c);font-size:13.5px;font-weight:700}.mpq{display:grid;grid-template-columns:1fr 1fr 52px;gap:8px}.mpq>*{height:52px;min-width:0;padding:0 8px;background:var(--track);color:var(--ink);border-radius:12px}.mpq select{border:1px solid var(--dim);font-weight:700}#mpdel::before{margin:0}#mpnew,#mpauto{height:47px;width:100%;background:var(--track);color:var(--ink)}#mpauto[aria-pressed=true]{background:var(--fill);color:#221a10}
+@media(max-height:560px) and (orientation:landscape){#prmap,#mphead,#mped{grid-column:1/-1}}
+/* the selected button in the bottom bar */
+#nav [data-t]{padding-bottom:6px}#nav:not(.edit) [aria-selected=true]:not(.hold)::after{content:"";position:absolute;left:19.1%;width:61.8%;bottom:4px;height:5px;border-radius:3px;background:#0b7a3b}
+@media(max-height:500px) and (orientation:landscape){#nav [data-t]{padding-bottom:4px}#nav:not(.edit) [aria-selected=true]:not(.hold)::after{height:3px;bottom:2px}}
 /* ---------- practise a part ---------- */
 .prgo{height:52px;min-height:0;background:var(--track);color:var(--ink)}
 #prac{width:min(860px,100vw);max-width:100vw;height:100dvh;max-height:100dvh;margin:auto;border-radius:0;padding:max(10px,env(safe-area-inset-top)) 12px max(12px,env(safe-area-inset-bottom));overflow-y:auto;overscroll-behavior:contain;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
@@ -826,7 +839,7 @@ body[data-tab=music] #pre{display:none}
 <header>
  <div class="logo"><img class="ai" alt="BandBox Remote" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImEiIHgxPSIwIiB5MT0iMCIgeDI9IjAiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiM0YTQ1NDEiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMxNjE0MTIiLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0ibSIgZ3JhZGllbnRVbml0cz0idXNlclNwYWNlT25Vc2UiIHgxPSIwIiB5MT0iNjYiIHgyPSIwIiB5Mj0iMTkwIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNmZjlhM2MiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNlMjU2MWEiLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0icyIgeDE9IjAiIHkxPSIwIiB4Mj0iMCIgeTI9IjEiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iI2Y0ZjFlYyIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2E5YTQ5ZCIvPjwvbGluZWFyR3JhZGllbnQ+PHJhZGlhbEdyYWRpZW50IGlkPSJvIiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSIgY3g9IjI1MCIgY3k9IjM3MiIgcj0iMTc4Ij48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNmZjlhM2MiLz48c3RvcCBvZmZzZXQ9Ii40NSIgc3RvcC1jb2xvcj0iI2UyNTYxYSIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzRhMjQxMyIvPjwvcmFkaWFsR3JhZGllbnQ+PC9kZWZzPjxyZWN0IHdpZHRoPSI1MTIiIGhlaWdodD0iNTEyIiByeD0iMTEyIiBmaWxsPSJ1cmwoI2EpIi8+CjxnIGZpbGw9Im5vbmUiIHN0cm9rZT0idXJsKCNtKSIgc3Ryb2tlLXdpZHRoPSIzMyI+PHBhdGggZD0iTTIwMyAxNzhhNzUgNzUgMCAwIDEgMTA2IDAiLz48cGF0aCBkPSJNMTU1IDEzMGExNDMgMTQzIDAgMCAxIDIwMiAwIi8+PC9nPgo8cGF0aCBkPSJNOTYgMjAySDQxNkw0NTIgMjM4VjQwNEw0MTYgNDQwSDk2TDYwIDQwNFYyMzhaIiBmaWxsPSIjMGIwYTA5IiBzdHJva2U9InVybCgjcykiIHN0cm9rZS13aWR0aD0iMTciIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KPGcgZmlsbD0idXJsKCNzKSI+PGNpcmNsZSBjeD0iMTI2IiBjeT0iMjU4IiByPSIyMiIvPjxjaXJjbGUgY3g9IjE5NCIgY3k9IjI1OCIgcj0iMjIiLz48Y2lyY2xlIGN4PSIyNjIiIGN5PSIyNTgiIHI9IjIyIi8+PC9nPjxnIHN0cm9rZT0iIzBiMGEwOSIgc3Ryb2tlLXdpZHRoPSI5Ij48cGF0aCBkPSJNMTI2IDI1OGwtMTAtMTlNMTk0IDI1OHYtMjJNMjYyIDI1OGwxMS0xOCIvPjwvZz48Y2lyY2xlIGN4PSIzODQiIGN5PSIyNTgiIHI9IjE3IiBmaWxsPSIjMjVkMzY2Ii8+CjxwYXRoIGQ9Ik04OCAyOTZINDI0IiBzdHJva2U9InVybCgjcykiIHN0cm9rZS13aWR0aD0iOSIvPgo8ZyBzdHJva2U9InVybCgjbykiIHN0cm9rZS13aWR0aD0iMjEiPjxwYXRoIGQ9Ik0xMDYgMzE4djk4TTE0MiAzMTh2OThNMTc4IDMxOHY5OE0yMTQgMzE4djk4TTI1MCAzMTh2OThNMjg2IDMxOHY5OE0zMjIgMzE4djk4TTM1OCAzMTh2OThNMzk0IDMxOHY5OCIvPjwvZz48L3N2Zz4K"></div>
  <div><h1>BandBox Remote</h1><div id="status" role="status">Not connected</div></div>
- <div id="bat" role="img" hidden><i><u></u></i><b></b></div><div class="stamp">v0.9.15<br>2026-12-25 17:22</div><button id="cview" hidden><span id="cvt">Auto</span></button><button id="infob" aria-label="Info mode" aria-pressed="false">Info</button><button id="menu" aria-label="Settings">Settings</button>
+ <div id="bat" role="img" hidden><i><u></u></i><b></b></div><div class="stamp">v0.9.16<br>2026-12-25 17:59</div><button id="cview" hidden><span id="cvt">Auto</span></button><button id="infob" aria-label="Info mode" aria-pressed="false">Info</button><button id="menu" aria-label="Settings">Settings</button>
 </header>
 <button id="mon1" aria-live="polite" title="Tap to ping the amp" hidden><i id="led"></i><span id="mtext">Tap to ping the amp</span><b id="mms"></b></button>
 <div id="mmb" hidden><button id="mmgo" data-i="disc-3"><span>Music mode</span><em></em></button><button id="mmx" data-i="x">Exit</button></div>
@@ -912,6 +925,7 @@ body[data-tab=music] #pre{display:none}
    <button type="button" class="tog opt" id="ofx">Amp presets also set the effects</button><p>A preset for an amp also picks the cabinet and effects that fit, with all their settings. Off: only the amp changes.</p>
    <button type="button" class="tog opt" id="oask">Ask before my changes are replaced</button><p>If you have turned a knob and not saved, you are asked to save before another preset takes over.</p>
    <button type="button" class="tog opt" id="oload">Continue where I left off</button><p>Opens the preset, the page and the piece you used last. Off: you press Load preset yourself.</p>
+   <button type="button" class="tog opt" id="ore">Connect again by itself</button><p>When the amp drops out, the app finds the same amp again for up to ten minutes. When you press Disconnect yourself, it stays off.</p>
    <button type="button" class="tog opt" id="owake">Keep the screen on</button><p id="owakep">Your phone or iPad does not go to sleep while the amp is connected.</p>
    <button type="button" class="tog opt" id="oinfo">Info mode</button><p>Explains what you see on every page.</p>
    <button type="button" class="tog opt" id="otips" data-i="sparkles">Short tips</button><p>A small moving picture the first time you open a page. Turn it on again to see all the tips once more.</p>
@@ -974,6 +988,7 @@ body[data-tab=music] #pre{display:none}
 <p>The name shows the gear a sound resembles. Brand names belong to their owners, who have no part in this app.</p>
 <p>Based on the open source project BandBox Studio. Stem AI commands come from Bandbox Stagehand. Both use the MIT license. Title font: DM Serif Display (SIL Open Font License). Icons: Lucide (ISC License).</p>
 <p>Part of the song search is the <a href="https://guitartoneadapt.com/guitar-tone-dataset/" target="_blank" rel="noopener noreferrer">Guitar Tone Dataset</a> by GuitarToneAdapt, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>. Changes: entries without sources are marked Estimate, texts are shortened, and the settings are converted to the models in the BandBox. GuitarToneAdapt has not approved this app.</p>
+<h3>v0.9.16, 25 Dec 2026</h3><ul><li>Fixed: Start a song in Spotify first. The app now wakes Spotify on the device you used last</li><li>Fixed: after Check the room the song starts again, also when you have just connected</li><li>Fixed: the volume could stay on 0 after Check the room, and then the tone was silent too. The app now checks that the volume came back</li><li>New: the app connects again by itself when the amp drops out. Settings, Amp, Connection and battery turns it off</li><li>New: a map of the song on the Music page, with intro, verse, chorus, bridge, solo and outro. Tap a part to go to it. It is a guess, so you can change it, or make your own while the song plays</li><li>A green line under the selected button in the bottom bar</li></ul>
 <h3>v0.9.15, 25 Dec 2026</h3><ul><li>New: Practise a part, on the Music page. Repeat a part of a Spotify song 2, 3 or 5 times, or until you stop it</li><li>Made for one hand: Again repeats the last seconds, and you drag on it to choose how many. Drag the two handles to set the part</li><li>Save parts for each song, such as Verse and Solo. Tap one to repeat it, or drag it to the red field to delete it</li><li>Under More: a break between the rounds, pause at the end, and the guitar in the song on or off</li></ul>
 <h3>v0.9.14, 25 Dec 2026</h3><ul><li>Check the room ends with a short, cheerful tone, and then the song goes on</li></ul>
 <h3>v0.9.13, 25 Dec 2026</h3><ul><li>Change song with one click on the knob: right and back is next, left and back is previous. The app puts the volume back to where it was</li><li>If songs change when you only want to set the volume, choose 2 clicks under Knob and buttons</li><li>Small, very quiet clicks confirm play, pause, next and previous. Settings, App, Music clicks: four sounds, one click or off</li></ul>
@@ -1304,7 +1319,7 @@ function bar(name,o,on){
 }
 const pusher=fn=>{let n=null,b=false;return async v=>{n=v;if(b)return;b=true;while(n!==null&&link){const x=n;n=null;await guard(()=>fn(x))}n=null;b=false}};
 const ordered=()=>[...presets.filter(x=>x.id>=51),...presets.filter(x=>x.id<51)];
-function setDirty(d){dirty=d;if(!d)setBase();const own=info&&info.id>=51,b=$("save");b.disabled=!ready||!info||!d;b.textContent=!d?"Saved":own?"Save":"Save as";document.title=(d?"* ":"")+"BandBox Remote v0.9.15";if(!d)savedSlots=info?slotsOf(info):null;remember()}
+function setDirty(d){dirty=d;if(!d)setBase();const own=info&&info.id>=51,b=$("save");b.disabled=!ready||!info||!d;b.textContent=!d?"Saved":own?"Save":"Save as";document.title=(d?"* ":"")+"BandBox Remote v0.9.16";if(!d)savedSlots=info?slotsOf(info):null;remember()}
 let tab="sound",tabWas=tab;
 function showTab(){document.body.dataset.tab=tab;for(const b of $("nav").children){if(!b.dataset.t)continue;const on=b.dataset.t===tab;b.setAttribute("aria-selected",on);$("t-"+b.dataset.t).hidden=!on||!link||!info||homeHold}showInfo();if(tab==="sounds"&&!$("list").children.length&&!$("q").value)showLib();
   showChain();
@@ -1638,8 +1653,8 @@ $("fbv").onclick=()=>flip("v","bbr-visual");$("fbs").onclick=()=>{flip("s","bbr-
 
 /* start screen: the lamp on the box goes from red to green */
 let homeHold=false;const wait=ms=>new Promise(r=>setTimeout(r,ms));
-const HOME={red:["Not connected",""],pick:["Choose your BandBox","in the list that opens"],amber:["Connecting","this takes a few seconds"],green:["Connected","plug in and play"],fail:["Still not connected",""],lost:["Lost the connection","connect again to go on"]};
-function homeState(s,msg){const h=$("home"),t=HOME[s];h.dataset.s=s==="amber"||s==="green"?s:"red";h.dataset.step=s;h.classList.toggle("busy",s==="pick"||s==="amber"||s==="green");$("hh").textContent=t[0];$("hp").textContent=msg||t[1]||"";$("connect").textContent=s==="fail"||s==="lost"?"Try again":"Connect my BandBox"}
+const HOME={red:["Not connected",""],pick:["Choose your BandBox","in the list that opens"],amber:["Connecting","this takes a few seconds"],green:["Connected","plug in and play"],fail:["Still not connected",""],lost:["Lost the connection","connect again to go on"],again:["Connecting again","it goes on by itself"]};
+function homeState(s,msg){const h=$("home"),t=HOME[s];h.dataset.s=s==="amber"||s==="green"?s:"red";h.dataset.step=s;h.classList.toggle("busy",s==="pick"||s==="amber"||s==="green");$("hh").textContent=t[0];$("hp").textContent=msg||t[1]||"";$("connect").textContent=s==="again"?"Try now":s==="fail"||s==="lost"?"Try again":"Connect my BandBox"}
 /* This browser has no Bluetooth: the page looks the same, and the button explains what to do. */
 function homeNone(){$("anyl").hidden=true;$("copy").hidden=!navigator.clipboard;$("connect").onclick=()=>{$("hh").textContent="This browser has no Bluetooth";$("hp").textContent="see what you can use below";$("binfo").open=true;$("binfo").scrollIntoView({behavior:"smooth",block:"center"})}}
 $("copy").onclick=()=>navigator.clipboard.writeText(location.href).then(()=>toast("Copied. Paste it in the address bar"),()=>toast("Could not copy the address",true));
@@ -1666,26 +1681,36 @@ async function firstRead(){
   resumeTodo=opt.load&&real_();
 }
 function stopped(msg){if(link&&msg)trouble(3);homeHold=false;if(!link)return;link.close();link=null;info=null;ready=false;dirty=false;pend.clear();inputType=0;MX.mic=MX.jack=MX.caps=null;for(const k in tool)delete tool[k];stemReset();clearInterval(tKeep);tWant=false;tab="sound";render();if(msg)homeState("lost")}
-async function connect(){
-  $("connect").disabled=true;$("status").textContent="Connecting...";homeState("pick");
+async function connect(auto){auto=auto===true;clearTimeout(RE.t);if(!auto)reStop(true);
+  $("connect").disabled=true;$("status").textContent=auto?"Connecting again...":"Connecting...";homeState(auto?"again":"pick");
   try{
-    if(!device)device=await navigator.bluetooth.requestDevice($("anydev")&&$("anydev").checked?{acceptAllDevices:true,optionalServices:[SVC]}:{filters:[{namePrefix:"JBL BandBox"},{namePrefix:"BandBox"}],optionalServices:[SVC]});homeState("amber");homeHold=true;
-    device.ongattserverdisconnected=()=>{if(!isDemo)stopped("The amp disconnected. Press Connect amp to try again.")};
-    const g=await device.gatt.connect(),svc=await g.getPrimaryService(SVC),tx=await svc.getCharacteristic(TX),rx=await svc.getCharacteristic(RX);
+    if(!device)device=await navigator.bluetooth.requestDevice($("anydev")&&$("anydev").checked?{acceptAllDevices:true,optionalServices:[SVC]}:{filters:[{namePrefix:"JBL BandBox"},{namePrefix:"BandBox"}],optionalServices:[SVC]});if(!auto)homeState("amber");homeHold=true;const dv=device;
+    device.ongattserverdisconnected=()=>{if(isDemo)return;const had=!!(link&&info)&&device===dv;stopped("The amp disconnected. Press Connect amp to try again.");if(had)reDrop()};
+    const g=await(auto?Promise.race([device.gatt.connect(),wait(12e3).then(()=>{throw Error("The amp did not answer")})]):device.gatt.connect()),svc=await g.getPrimaryService(SVC),tx=await svc.getCharacteristic(TX),rx=await svc.getCharacteristic(RX);
     const l=await start(b=>tx.writeValueWithResponse(b));isDemo=false;
     rx.addEventListener("characteristicvaluechanged",e=>{const d=e.target.value;l.receive(new Uint8Array(d.buffer,d.byteOffset,d.byteLength).slice())});
-    await rx.startNotifications();await firstRead();homeState("green");beep([330,.09],[415,.09],[494,.09],[659,.34]);await wait(2000);homeHold=false;render();
+    await rx.startNotifications();await firstRead();reStop(true);homeState("green");beep([330,.09],[415,.09],[494,.09],[659,.34]);await wait(2000);homeHold=false;render();
   }catch(e){
     const picked=!!device;try{device&&device.gatt.disconnect()}catch(_){}
+    if(auto){stopped();render();$("connect").disabled=false;if(!link)reNext();return}
     device=null;stopped();render();
     if(picked||e.name!=="NotFoundError")homeState("fail",e.name==="NotFoundError"?"That device is not a BandBox.":"See the help below. ("+e.message+")");
   }finally{$("connect").disabled=false}
 }
-$("connect").onclick=connect;
+/* the amp dropped out: connect to the same one again, without a new choice in the list. It waits a little longer each time, and gives up after ten minutes.
+   Four drops in a minute is most likely another app that takes the amp, so then it stops */
+const RE={t:0,n:0,at:0,drops:[],on:false};
+function reStop(keep){clearTimeout(RE.t);RE.n=0;RE.at=0;RE.on=false;if(!keep)RE.drops=[]}
+function reDrop(){if(!opt.re||!device)return;const t=Date.now();RE.drops=RE.drops.filter(x=>t-x<6e4).concat(t);if(RE.drops.length>=4){reStop();homeState("lost","Another app may use the amp. Close JBL One, then try again");return}RE.n=0;RE.at=t;RE.on=true;reNext()}
+function reNext(){clearTimeout(RE.t);if(!opt.re||!RE.on||!device||link||isDemo){RE.on=false;return}if(Date.now()-RE.at>6e5){reStop();device=null;homeState("lost");return}const s=[.5,1.5,3,5,8,12][Math.min(RE.n++,5)];homeState("again");RE.t=setTimeout(()=>{if(RE.on&&!link&&!isDemo&&device)connect(true)},s*1e3)}
+document.addEventListener("visibilitychange",()=>{if(!document.hidden&&RE.on&&!link&&!$("connect").disabled){RE.n=0;reNext()}});
+/* a new start of the page: some browsers remember the amp you have allowed. Then it connects by itself, else you tap Connect as before */
+async function reStart(){try{if(!opt.re||!navigator.bluetooth||!navigator.bluetooth.getDevices)return;const l=(await navigator.bluetooth.getDevices()).filter(d=>/BandBox/i.test(d.name||""));if(l.length!==1||link||device||isDemo||$("connect").disabled)return;device=l[0];RE.at=Date.now()-6e5+25e3;RE.on=true;reNext()}catch(e){}}
+$("connect").onclick=()=>connect(RE.on&&!!device);
 $("disconnect").onclick=async()=>{
   if(opt.ask&&edited()&&!confirm("Disconnect without saving your changes?"))return;
   if(tool[0x3100])await guard(()=>tuner(false));
-  const d=device;stopped();if(d&&!isDemo)d.gatt.disconnect();
+  reStop();const d=device;stopped();if(d&&!isDemo)d.gatt.disconnect();
 };
 $("demo").onclick=async()=>{const amp=new DemoAmp();isDemo=true;const l=await start(b=>amp.write(b));amp.notify=b=>l.receive(b);await guard(firstRead)};
 addEventListener("beforeunload",e=>{if(dirty&&!isDemo)e.preventDefault()});
@@ -4295,7 +4320,7 @@ function openSets(s,m){
 setIcon($("pssave"),"plus");
 const setName=s=>{const n=nowSlot[s.slot];if(!n||n.key!==s.alg+":"+s.cfg)return null;return n.name+(Object.entries(n.v).some(([id,v])=>{const p=s.params.find(p=>p.id===+id);return p&&Math.abs(p.v-v)>.5})?" (changed)":"")};
 /* move what is stored in the browser to another device */
-const packAll=()=>btoa(unescape(encodeURIComponent(JSON.stringify({gear:mine,mixes,heard,opt,rhy:rmine,look:{theme:look.theme,mode:look.mode},at:packPlace(),tips:[...tipSeen],parts:prParts}))));
+const packAll=()=>btoa(unescape(encodeURIComponent(JSON.stringify({gear:mine,mixes,heard,opt,rhy:rmine,look:{theme:look.theme,mode:look.mode},at:packPlace(),tips:[...tipSeen],parts:prParts,maps:mpMine()}))));
 $("mout").onclick=()=>openCont();
 $("min").onclick=()=>setTimeout(async()=>{const t=await ask("Paste the link or the text","");if(t)takeAll(t)});
 function takeAll(t){
@@ -4305,7 +4330,7 @@ function takeAll(t){
       mine[k]=(mine[k]||[]).filter(y=>y.name!==name).concat(y);n++}
     for(const x of Array.isArray(o.heard)?o.heard.slice(0,100):[]){const y=goodHeard(x);if(y){heard=[y,...heard.filter(z=>z.name!==y.name)].slice(0,100);n++}}keepHeard();showLib();
     for(const x of o.mixes||[])if(x&&x.name&&[x.type,x.lvl,x.mute,x.solo].every(Array.isArray)){mixes=mixes.filter(y=>y.name!==x.name).concat(x);n++}
-    for(const k in opt)if(o.opt&&typeof o.opt[k]==="boolean")opt[k]=o.opt[k];{const q=o.opt&&goodBar(o.opt.bar);if(q){barNow=q;opt.bar=[...q];drawBar()}}if(o.opt&&(o.opt.inst===""||INST.some(i=>i.id===o.opt.inst))){opt.inst=o.opt.inst;gateAt=null;for(const i of INST){const q=+((o.opt.qoff||{})[i.id]);if(q>=-30&&q<=40)opt.qoff[i.id]=q}showInst();showLib()}for(const x of o.rhy||[])if(x&&x.n&&(x.k==="d"||x.k==="m")&&x.b>=30&&x.b<=240&&Number.isInteger(x.p)&&x.p>=0&&x.p<16){rmine=rmine.filter(y=>y.n!==x.n||y.k!==x.k).concat({n:String(x.n).slice(0,24),k:x.k,p:x.p,b:Math.round(x.b)});n++}if(o.opt)muTake(o.opt.mu);if(o.parts)prTake(o.parts);if(o.look&&THEMES[o.look.theme])look.theme=o.look.theme;if(o.look&&["sun","light","dark"].includes(o.look.mode))look.mode=o.look.mode;keepLook();keepRhy();showRhythm();keepOpt();keepMine();keepMixes();takePlace(o.at);for(const k of Array.isArray(o.tips)?o.tips:[])if(TIPS[k])tipSeen.add(k);keepTips();toast("Your settings are here"+(n?", with "+n+" of your own sounds":""))}catch(e){toast("That text is not from this app",true)}}
+    for(const k in opt)if(o.opt&&typeof o.opt[k]==="boolean")opt[k]=o.opt[k];{const q=o.opt&&goodBar(o.opt.bar);if(q){barNow=q;opt.bar=[...q];drawBar()}}if(o.opt&&(o.opt.inst===""||INST.some(i=>i.id===o.opt.inst))){opt.inst=o.opt.inst;gateAt=null;for(const i of INST){const q=+((o.opt.qoff||{})[i.id]);if(q>=-30&&q<=40)opt.qoff[i.id]=q}showInst();showLib()}for(const x of o.rhy||[])if(x&&x.n&&(x.k==="d"||x.k==="m")&&x.b>=30&&x.b<=240&&Number.isInteger(x.p)&&x.p>=0&&x.p<16){rmine=rmine.filter(y=>y.n!==x.n||y.k!==x.k).concat({n:String(x.n).slice(0,24),k:x.k,p:x.p,b:Math.round(x.b)});n++}if(o.opt)muTake(o.opt.mu);if(o.parts)prTake(o.parts);if(o.maps)mpTake(o.maps);if(o.look&&THEMES[o.look.theme])look.theme=o.look.theme;if(o.look&&["sun","light","dark"].includes(o.look.mode))look.mode=o.look.mode;keepLook();keepRhy();showRhythm();keepOpt();keepMine();keepMixes();takePlace(o.at);for(const k of Array.isArray(o.tips)?o.tips:[])if(TIPS[k])tipSeen.add(k);keepTips();toast("Your settings are here"+(n?", with "+n+" of your own sounds":""))}catch(e){toast("That text is not from this app",true)}}
 
 /* ---------- info mode ---------- */
 let infoOn=false;try{infoOn=localStorage.getItem("bbr-info")==="1"}catch(e){}
@@ -4350,17 +4375,17 @@ function setInfo(on){
 $("infob").onclick=()=>setInfo(!infoOn);
 $("ibox").onclick=()=>setInfo(false);
 /* ---------- app settings, kept on this device ---------- */
-const opt={fx:true,ask:true,load:false,wake:false,tips:true};
+const opt={re:true,fx:true,ask:true,load:false,wake:false,tips:true};
 try{Object.assign(opt,JSON.parse(localStorage.getItem("bbr-opt")||"{}"))}catch(e){}
 const keepOpt=()=>{try{localStorage.setItem("bbr-opt",JSON.stringify(opt))}catch(e){}showOpt()};
 function showOpt(){
-  for(const k of ["fx","ask","load","wake"])$("o"+k).setAttribute("aria-pressed",!!opt[k]);
+  for(const k of ["re","fx","ask","load","wake"])$("o"+k).setAttribute("aria-pressed",!!opt[k]);
   $("oinfo").setAttribute("aria-pressed",infoOn);$("otips").setAttribute("aria-pressed",!!opt.tips);$("oviews").value=view;$("disconnect").hidden=!link;
   const fs=document.fullscreenEnabled||document.webkitFullscreenEnabled;$("full").hidden=!fs;$("full").textContent=fsOn()?"Leave full screen":"Full screen";
   $("menu").hidden=!!link;
   showChain();$("oalive").setAttribute("aria-pressed",!!opt.alive);
 }
-for(const k of ["fx","ask","load","wake"])$("o"+k).onclick=()=>{opt[k]=!opt[k];keepOpt();if(k==="wake")awake()};
+for(const k of ["re","fx","ask","load","wake"])$("o"+k).onclick=()=>{opt[k]=!opt[k];keepOpt();if(k==="wake")awake();if(k==="re"&&!opt.re){reStop();if(!link&&$("home").dataset.step==="again")homeState("lost")}};
 $("oinfo").onclick=()=>$("infob").onclick();$("oviews").onchange=e=>setView(e.target.value);
 if(!("wakeLock" in navigator))$("owake").hidden=$("owakep").hidden=true;
 let lock=null;async function awake(){
@@ -5026,7 +5051,7 @@ const SETP=[
   ["alive","Living gear","flame","Glowing tubes and moving needles",()=>[...opened($("oalive")),boxOf("callbug")],()=>opt.alive?"On":"Off"],
   ["photo","Start page picture","image","Use a photo of your own amp",()=>[$("ownpick").parentElement],()=>$("own").hidden?"":"My photo"]]],
  ["amp","Amp","speaker","Connection, instrument, mic, recording, preset and volume",[
-  ["link","Connection and battery","bluetooth","Battery, and are the amp and app in step",()=>{const p=el("p");p.id="systate";const b=setIcon(el("button","","Compare now"),"arrow-left-right");b.type="button";b.id="sycmp";b.onclick=()=>compare(true);const d=boxOf("disconnect");const g=setIcon(el("button","","Continue on another device"),"tablet-smartphone");g.type="button";g.onclick=()=>openCont();d.prepend(b,g);return[$("sstat"),p,d]},()=>($("sstat").textContent.match(/\d+%/)||[""])[0]],
+  ["link","Connection and battery","bluetooth","Battery, and are the amp and app in step",()=>{const p=el("p");p.id="systate";const b=setIcon(el("button","","Compare now"),"arrow-left-right");b.type="button";b.id="sycmp";b.onclick=()=>compare(true);const d=boxOf("disconnect");const g=setIcon(el("button","","Continue on another device"),"tablet-smartphone");g.type="button";g.onclick=()=>openCont();d.prepend(b,g);return[$("sstat"),p,...opened($("ore")),d]},()=>($("sstat").textContent.match(/\d+%/)||[""])[0]],
   ["volume","Volume out","volume-2","What the slider at the bottom controls",()=>[...opened($("omain")),el("p","","Want more character? Turn up Drive and Volume on the amp itself, and use the slider at the bottom for how loud it is in the room."),...$("sv").querySelectorAll(".bar")],()=>link&&info?String(opt.mainv?mainNow():gVol):""],
   ["preset","This preset","library-big","Save as new, rename, reset or delete",()=>[$("pnew").parentElement],()=>$("pname").textContent.replace(/ \([^)]*\)$/,"")],
   ["guitar","Instrument and noise","guitar","Your guitar, the quiet gate, the pickup type",()=>[...opened($("inset")),...opened($("oquiet")),...kids("sg")],()=>instNow()?instNow().n:"Explore"],
@@ -5107,7 +5132,7 @@ mode:"light dark lys lyst mork morkt sun sol night natt day dag mode modus",
 theme:"colour color colours colors farge farger theme tema",
 alive:"living levende gear tubes ror glow glod needles naler moth moll bug animation animasjon",
 photo:"photo picture bilde foto start page startside own eget",
-link:"connection tilkobling bluetooth battery batteri compare sammenlign disconnect koble fra continue",
+link:"reconnect again automatic auto automatisk igjen connection tilkobling bluetooth battery batteri compare sammenlign disconnect koble fra continue",
 volume:"volume volum lyd loud hoyt main master hovedvolum guitar out",
 preset:"preset save lagre rename navn reset nullstill delete slett factory fabrikk discard forkast",
 guitar:"instrument guitar gitar noise stoy gate quiet stille pickup hum brum",
@@ -5378,13 +5403,26 @@ function muPick(k){opt.mu.pre=k;muKeep();if($("mupk").open)$("mupk").close();muS
 async function muMic(){const s=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}}),c=new(window.AudioContext||window.webkitAudioContext)(),h=c.createBiquadFilter(),a=c.createAnalyser();h.type="highpass";h.frequency.value=180;a.fftSize=2048;c.createMediaStreamSource(s).connect(h);h.connect(a);try{await c.resume()}catch(e){}const b=new Float32Array(2048);
   return{db:()=>{a.getFloatTimeDomainData(b);let x=0;for(const y of b)x+=y*y;return 10*Math.log10(x/2048+1e-10)},stop:()=>{s.getTracks().forEach(t=>t.stop());c.close()}}}
 /* after the first Check the room, a pause made here is used to listen again. Nothing is started or stopped */
-async function muPause(){if(opt.mu.pre!=="auto"||!opt.mu.uses.room||MU.noise===null||MU.live||MU.busy)return;let m;try{if(window.__muRoom!==undefined)MU.noise=window.__muRoom;else{m=await muMic();const l=[];await wait(700);for(let i=0;i<23&&MU.play===false;i++){l.push(m.db());await wait(100)}if(l.length>12)MU.noise=muLow(l,.5)}if(MU.on){muShow();muSend(muWant())}}catch(e){}finally{if(m)m.stop()}}
+async function muPause(){if(IOS||opt.mu.pre!=="auto"||!opt.mu.uses.room||MU.noise===null||MU.live||MU.busy)return;let m;try{if(window.__muRoom!==undefined)MU.noise=window.__muRoom;else{m=await muMic();const l=[];await wait(700);for(let i=0;i<23&&MU.play===false;i++){l.push(m.db());await wait(100)}if(l.length>12)MU.noise=muLow(l,.5)}if(MU.on){muShow();muSend(muWant())}}catch(e){}finally{if(m)m.stop()}}
 const muLow=(l,p)=>[...l].sort((a,b)=>a-b)[Math.floor(l.length*p)];
-async function muRoom(){if(MU.busy||!link)return;MU.busy=true;const play=muSongs()&&MU.play!==false,v0=play?0:stem.music;let done=false;muShow();let m;
-  try{if(play&&!await muOp("pause",true))throw Error("The amp did not pause. Pause the music yourself and try again.");if(v0){muMine=Date.now();await quiet(link.request(2,0x2D42,[0],0x2D42,muAck(),1500))}await wait(isDemo?100:900);
+/* the volume of the music. A copy is kept while it is 0, so it comes back even if the connection is lost in the middle. The amp can take a new volume and drop it again when the sound of the iPad comes back, so look twice */
+const muVolKeep=v=>{try{v?localStorage.setItem("bbr-vol",JSON.stringify({v,t:Date.now()})):localStorage.removeItem("bbr-vol")}catch(e){}},muVolKept=()=>{try{const x=JSON.parse(localStorage.getItem("bbr-vol"));return x&&x.v>0&&x.v<=32&&Date.now()-x.t<36e5?x.v:0}catch(e){return 0}};
+async function muVolPut(v){muMine=Date.now();await quiet(link.request(2,0x2D42,[v],0x2D42,muAck(),1500));muMine=Date.now();stem.music=v;strips.song.b.show(v)}
+async function muVolBack(v){for(let i=0;i<4&&link;i++){await muVolPut(v);await wait(isDemo?20:350);let x=null;await quiet(link.request(1,0x2D42,[],0x2D42,q=>{x=q[0];return true},1200));if(x===v||x>0)break}if(link){stem.music=v;muVolKeep(0)}muVolShow()}
+async function muRoom(){if(MU.busy||!link)return;MU.busy=true;const l0=link;let m,done=false,paused=false,on=false,v0=0;muShow();
+  try{
+    if(SP.a){let j=null;for(let i=0;i<2&&!j;i++){if(i)await wait(700);j=await spApi("GET","").catch(()=>null)}on=j?!!j.is_playing:MU.play===true||Date.now()-(SP.last||0)<18e5;if(j&&j.device&&j.device.id)SP.a.d=j.device.id;
+      if(j&&j.is_playing){SP.seen++;MU.lastPause=1;await spApi("PUT","/pause");MU.play=false;paused=true}}
+    if(!paused){v0=stem.music||muVolKept();if(stem.music){muVolKeep(stem.music);await muVolPut(0);stem.music=0}}
+    muShow();await wait(isDemo?100:900);
     if(window.__muRoom!==undefined)MU.noise=window.__muRoom;else{m=await muMic();await wait(500);const l=[];for(let i=0;i<25;i++){l.push(m.db());await wait(100)}MU.noise=muLow(l,.5)}done=true
   }catch(e){toast(e.name==="NotAllowedError"?"The microphone is not allowed for this page":e.message||"Could not listen",true)}
-  finally{if(m)m.stop();if(done&&play)await muReady();if(v0&&link){muMine=Date.now();await quiet(link.request(2,0x2D42,[v0],0x2D42,muAck(),1500));stem.music=v0;if(done)await muReady()}MU.busy=false;if(link&&play&&MU.play===false)await muOp("play",true);muShow();if(MU.on&&opt.mu.pre==="auto")muSend(muWant())}}
+  finally{if(m)m.stop();if(link===l0){if(IOS&&m)await wait(500);if(v0)await muVolBack(v0);if(done)await muReady();
+      /* the microphone stops Spotify on the same iPad, so start it also when Spotify did not say that it was playing */
+      if(on&&SP.a)try{SP.seen++;await spApi("PUT","/play");MU.play=true;await wait(900);const j=await spApi("GET","").catch(()=>null);if(j&&!j.is_playing)await spApi("PUT","/play")}catch(e){if(e.s!==403)toast(e.message,true)}
+      MU.busy=false;if(SP.a)spNow();if(v0)setTimeout(()=>{if(link===l0&&!stem.music&&!MU.busy&&!muMute)muVolBack(v0)},14e3)}else MU.busy=false;muShow();if(MU.on&&opt.mu.pre==="auto")muSend(muWant())}}
+/* lost in the middle of a check: the volume comes back at the next connection */
+let muVL=null;setInterval(()=>{if(!link){muVL=null;return}if(muVL===link||isDemo||!info||homeHold||MU.busy||stem.music===null||stem.music===undefined)return;muVL=link;const v=muVolKept();if(v&&stem.music===0)muVolBack(v);else if(v)muVolKeep(0)},700);
 /* all the time: the quietest tenth of the last 20 seconds is the room, the rest is music */
 async function muLive(on){if(!on){if(MU.live){clearInterval(MU.live.t);MU.live.stop();MU.live=null}return}if(MU.live||MU.liveUp||!MU.on)return;MU.liveUp=true;
   try{const m=await muMic(),l=[];if(!MU.on||opt.mu.pre!=="auto"||!opt.mu.uses.live){m.stop();return}let n=0;m.t=setInterval(()=>{l.push(m.db());if(l.length>80)l.shift();if(l.length>=40&&++n%40===0){const x=muLow(l,.1);if(MU.noise===null||Math.abs(x-MU.noise)>3){MU.noise=x;muShow();muSend(muWant())}}},250);MU.live=m}
@@ -5401,13 +5439,18 @@ async function spLogin(){
   if(!isDemo)dirty=false;location.href="https://accounts.spotify.com/authorize?"+new URLSearchParams({client_id:SP.id,response_type:"code",redirect_uri:spBack(),state:st,scope:"user-read-playback-state user-modify-playback-state user-read-currently-playing",code_challenge_method:"S256",code_challenge:c})}
 async function spToken(o){const x=await fetch("https://accounts.spotify.com/api/token",{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:new URLSearchParams({client_id:SP.id,...o})}),j=await x.json().catch(()=>({}));
   if(!x.ok){const e=Error(j.error_description||j.error||"Spotify said no");e.no=x.status>=400&&x.status<500&&x.status!==429;throw e}
-  SP.a={t:j.access_token,r:j.refresh_token||SP.a&&SP.a.r,x:Date.now()+(j.expires_in||3600)*1e3-6e4};spKeep()}
+  SP.a={d:SP.a&&SP.a.d,t:j.access_token,r:j.refresh_token||SP.a&&SP.a.r,x:Date.now()+(j.expires_in||3600)*1e3-6e4};spKeep()}
 let spRef=null;const spFresh=()=>spRef=spRef||spToken({grant_type:"refresh_token",refresh_token:SP.a.r}).finally(()=>spRef=null);
-async function spApi(m,u,again){
+/* Spotify forgets a phone or iPad that has been quiet for a while. Find it in the list, and move the music back to it */
+async function spWake(){const l=((await spApi("GET","/devices"))||{}).devices||[],ok=l.filter(d=>d.id&&!d.is_restricted),want=PAD?"Tablet":IOS?"Smartphone":"Computer";
+  const d=ok.find(d=>d.is_active)||ok.find(d=>d.id===(SP.a&&SP.a.d))||(ok.length===1?ok[0]:null)||ok.find(d=>d.type===want);if(!d)return false;
+  await spApi("PUT","",true,{device_ids:[d.id],play:true});for(let i=0;i<6;i++){await wait(500);const j=await spApi("GET","").catch(()=>null);if(j&&j.is_playing)return true}return false}
+async function spApi(m,u,again,body){
   if(!SP.a)throw Error("Not connected to Spotify");
   try{if(!SP.a.t||Date.now()>SP.a.x)await spFresh()}catch(e){if(e.no)spOff("Log in to Spotify again");throw e}
-  const x=await fetch("https://api.spotify.com/v1/me/player"+u,{method:m,headers:{Authorization:"Bearer "+SP.a.t}});
-  if(x.status===401&&!again){SP.a.x=0;return spApi(m,u,true)}
+  const x=await fetch("https://api.spotify.com/v1/me/player"+u,{method:m,headers:{Authorization:"Bearer "+SP.a.t,...(body?{"Content-Type":"application/json"}:{})},...(body?{body:JSON.stringify(body)}:{})});
+  if(x.status===401&&!again){SP.a.x=0;return spApi(m,u,true,body)}
+  if(x.status===404&&m!=="GET"&&!body&&!again&&u!=="/pause"){if(await spWake().catch(()=>false)){if(u==="/play")return null;return spApi(m,u,true)}throw Error("Spotify is asleep. Tap the green S to open it, press play there, and come back")}
   if(x.status===429){SP.wait=Date.now()+1e3*Math.min(600,+x.headers.get("Retry-After")||10);throw Error("Spotify asks us to wait a little")}
   if(x.status===204||x.status===202)return null;const t=await x.text();let j=null;try{j=JSON.parse(t)}catch(e){}
   if(!x.ok){const k=j&&j.error||{},e=Error(x.status===404?"Start a song in Spotify first":k.reason==="PREMIUM_REQUIRED"||/premium/i.test(k.message||"")?"Spotify needs Premium for this":/Restriction/i.test(k.message||"")?"Spotify does not allow that right now":x.status===403?"Spotify refused: "+(k.message||"no access"):k.message||"Spotify did not answer");e.s=x.status;throw e}
@@ -5415,12 +5458,12 @@ async function spApi(m,u,again){
 /* what plays now */
 async function spNow(){if(!SP.a||SP.busy||Date.now()<SP.wait)return;SP.busy=1;const n=SP.seen;
   try{const t0=performance.now(),j=await spApi("GET","?additional_types=track,episode");if(n!==SP.seen||!SP.a)return;prSync(j,t0,performance.now());const i=j&&j.item,im=i&&(i.album||i).images,u=im&&im.length?(im.find(q=>q.width&&q.width<=320&&q.width>=200)||im[0]).url:"";
-    MU.play=!!(j&&j.is_playing);MU.song=i?i.name||"":"";MU.artist=i?(i.artists||[]).map(a=>a.name).join(", ")||i.show&&i.show.name||"":"";MU.art=/^https:\/\/[\w.-]+\.(scdn\.co|spotifycdn\.com)\//.test(u||"")?u:"";SP.msg="";muShow();if(prOpen()&&PR.id!==PR.seen){PR.seen=PR.id;prDraw()}}
+    MU.play=!!(j&&j.is_playing);MU.song=i?i.name||"":"";MU.artist=i?(i.artists||[]).map(a=>a.name).join(", ")||i.show&&i.show.name||"":"";MU.art=/^https:\/\/[\w.-]+\.(scdn\.co|spotifycdn\.com)\//.test(u||"")?u:"";if(j&&j.device&&j.device.id&&SP.a.d!==j.device.id){SP.a.d=j.device.id;spKeep()}if(j&&j.is_playing)SP.last=Date.now();SP.msg="";muShow();if(prOpen()&&PR.id!==PR.seen){PR.seen=PR.id;prDraw()}}
   catch(e){if(SP.a&&e.message!==SP.msg&&e.s){SP.msg=e.message;toast(e.message,true)}}finally{SP.busy=0}}
 async function spOp(k){SP.seen++;try{await spApi(k==="play"||k==="pause"?"PUT":"POST",k==="prev"?"/previous":"/"+k);MU.play=k!=="pause";muShow();setTimeout(spNow,500);setTimeout(spNow,1800);return true}catch(e){toast(e.message,true);return false}}
 /* the knob and the button follow, but only when you have not chosen yourself */
 function spMap(on){const m=opt.mu.map,off=k=>MUK[k][2],was=on?off:k=>MUON[k];if(Object.keys(MUK).every(k=>m[k]===was(k)))for(const k in MUK)m[k]=on?MUON[k]:off(k);else if(!on&&opt.mu.tr!==true)for(const k in MUK)m[k]=MUOFF[m[k]]||m[k]}
-function spOff(msg){if(!SP.a)return;PR.id="";PR.on=false;SP.a=null;SP.seen++;spKeep();spMap(false);if(opt.mu.app==="auto")opt.mu.app="spotify";Object.assign(MU,{song:"",artist:"",art:"",play:null});muKeep();muFill();muShow();if(msg)toast(msg,true)}
+function spOff(msg){if(!SP.a)return;PR.id="";PR.on=false;SP.a=null;mpDraw();SP.seen++;spKeep();spMap(false);if(opt.mu.app==="auto")opt.mu.app="spotify";Object.assign(MU,{song:"",artist:"",art:"",play:null});muKeep();muFill();muShow();if(msg)toast(msg,true)}
 async function spReturn(){const q=new URLSearchParams(location.search);if(!q.has("state")||!(q.has("code")||q.has("error")))return;const full=location.href;let k=null;try{k=JSON.parse(localStorage.getItem("bbr-spotv"))}catch(e){}
   if(!k){if(q.has("code"))alert("The login opened in another browser. Copy the address of this page, and open it in the browser where you use BandBox Remote (Bluefy).");return}
   history.replaceState(null,"",location.pathname+location.hash);try{localStorage.removeItem("bbr-spotv")}catch(e){}
@@ -5429,7 +5472,7 @@ async function spReturn(){const q=new URLSearchParams(location.search);if(!q.has
   try{await spToken({grant_type:"authorization_code",code:q.get("code"),redirect_uri:spBack(),code_verifier:k.v});spMap(true);opt.mu.app="auto";muKeep();muFill();muShow();spNow();toast("Spotify is connected. Now connect to your BandBox")}catch(e){toast("Spotify: "+e.message,true)}}
 setInterval(()=>{if(SP.a&&link&&info&&!homeHold&&!document.hidden&&(MU.on||tab==="music"))spNow()},5000);
 document.addEventListener("visibilitychange",()=>{if(!document.hidden&&SP.a&&link)spNow()});
-const muAK=()=>opt.mu.app==="auto"?SP.a&&(MU.play||MU.song)?"spotify":"":opt.mu.app;
+const muAK=()=>opt.mu.app==="auto"?SP.a?"spotify":"":opt.mu.app;
 const MUO={pause:1,play:2,prev:3,next:4};
 async function muOp(k,still_){if(!still_)muClick(k);if(SP.a){const ok=await spOp(k);if(ok&&k==="pause"&&!still_)muPause();return ok}if(!link)return false;const p=link.request(2,0x2D40,[MUO[k]],0x2D40,muAck(),1500);track(p,[{pause:"Pause",play:"Play",prev:"Previous song",next:"Next song"}[k],$("muon")]);const ok=await quiet(p);if(!ok){if(!still_)toast("The amp did not take this. Use the music app",true);return false}
   MU.play=k!=="pause";muShow();if(k==="pause"&&!still_)muPause();if(k==="next"||k==="prev")setTimeout(muNames,isDemo?60:900);return true}
@@ -5448,10 +5491,12 @@ if(![0,1,4].includes(opt.mu.clk))opt.mu.clk=4;if(![1,2,3].includes(opt.mu.clv))o
 /* a browser lets a page make sound only after a touch. "ambient" lets the music go on under the click on iPhone and iPad */
 function mucUp(){if(!opt.mu.clk||MU.live||$("hear").open)return;try{if(navigator.audioSession)navigator.audioSession.type="ambient"}catch(e){}try{mucx=mucx||new(window.AudioContext||window.webkitAudioContext)();if(mucx.state!=="running")mucx.resume()}catch(e){}}
 addEventListener("pointerdown",()=>{if(MU.on||tab==="music")mucUp()},{capture:true,passive:true});
-function muClick(k){if(!opt.mu.clk)return;mucUp();MU.lastClick=k;if(!mucx||mucx.state!=="running")return;const t0=mucx.currentTime+.005,v=[0,.018,.05,.12][opt.mu.clv]*(k==="ready"?1.7:1);
+function muClick(k){if(!opt.mu.clk)return;mucUp();MU.lastClick=k;if(!mucx||mucx.state!=="running")return;const t0=mucx.currentTime+.005,v=[0,.018,.05,.12][opt.mu.clv]*(k==="ready"?2.4:1);
   for(const [a,b,s,d] of MUC[opt.mu.clk===1&&k!=="ready"?"one":k]||MUC.one){const o=mucx.createOscillator(),g=mucx.createGain(),t=t0+s;o.type="sine";o.frequency.setValueAtTime(a,t);o.frequency.exponentialRampToValueAtTime(b,t+d);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.004);g.gain.exponentialRampToValueAtTime(v/200,t+d);o.connect(g);g.connect(mucx.destination);o.start(t);o.stop(t+d+.01)}}
 /* after the microphone the sound of the device needs a moment. Then the tone, and a pause so it is heard before the song */
-async function muReady(){if(!opt.mu.clk)return;await wait(isDemo?20:350);mucUp();for(let i=0;i<8&&mucx&&mucx.state!=="running";i++)await wait(100);muClick("ready");await wait(850)}
+async function muReady(){if(!opt.mu.clk)return;await wait(isDemo?20:IOS?700:350);mucUp();for(let i=0;i<12&&mucx&&mucx.state!=="running";i++){await wait(100);if(i===6){try{mucx.close()}catch(e){}mucx=null}if(i%3===0)mucUp()}
+  if(mucx&&mucx.state==="running"){const o=mucx.createOscillator(),g=mucx.createGain();o.frequency.value=90;g.gain.value=.0008;o.connect(g);g.connect(mucx.destination);o.start();o.stop(mucx.currentTime+.6);await wait(isDemo?20:450)}
+  muClick("ready");await wait(850)}
 function mucDemo(){mucUp();const l=opt.mu.clk===4?["play","pause","next","prev","ready"]:["one","ready"];l.forEach((k,i)=>setTimeout(()=>muClick(k),150+i*450))}
 $("muck").value=opt.mu.clk;$("mucv").value=opt.mu.clv;$("muck").onchange=()=>{opt.mu.clk=+$("muck").value;muKeep();mucDemo()};$("mucv").onchange=()=>{opt.mu.clv=+$("mucv").value;muKeep();mucDemo()};
 /* the knob and the buttons */
@@ -5561,6 +5606,7 @@ async function muTest(){
 const muB=(id,i,name,fn,cls)=>{const b=setIcon(el("button",cls||""),i);if(id)b.id=id;b.type="button";b.setAttribute("aria-label",name);b.title=name;b.onclick=fn;return b};
 const muTr=()=>{const d=el("div","mutr");d.append(muB("","skip-back","Previous song",()=>muOp("prev")),muB("","pause","Pause",()=>muOp(MU.play===false?"play":"pause"),"mupl"),muB("","skip-forward","Next song",()=>muOp("next")),muB("","volume-x","Mute",()=>muMuteNow(),"mumu"));return d};
 const spBox=()=>{const d=el("div","spbox"),b=setIcon(el("button","","Connect Spotify"),"link");b.type="button";b.onclick=spLogin;d.append(b,el("small","","Play, pause, next, song and album art. Needs Premium. Connect to the amp again afterwards."));return d};
+const mpStrips=[];const mpStrip=()=>{const d=el("div","mpst"),b=el("div","mpbar"),t=el("div","mpt");b.append(el("div","ph"));t.append(el("b"),el("span"));d.append(b,t);d.hidden=true;mpStrips.push(d);return d};
 const prBtn=()=>{const b=setIcon(el("button","prgo","Practise a part"),"repeat-2");b.type="button";b.onclick=()=>prShow();return b};
 const muVols=[];const muVolBar=()=>{const b=bar("Volume",{min:0,max:32,step:1},muVol);b.classList.add("muvol");setIcon(b.querySelector("span"),"volume-2");muVols.push(b);return b};
 function muVolShow(){for(const b of muVols){b.classList.toggle("dis",stem.music===null||stem.music===undefined);if(!b.busy())b.show(stem.music??0)}}
@@ -5568,7 +5614,7 @@ function muVolShow(){for(const b of muVols){b.classList.toggle("dis",stem.music=
  const go=setIcon(el("button","go","Start music mode"),"play");go.id="mustart";go.onclick=()=>muMode(true);off.append(setIcon(el("div","big"),"disc-3"),el("h3","","Use the BandBox as a speaker"),ul,go);
  const jb=setIcon(el("button","","Back to JBL setup"),"rotate-ccw");jb.onclick=muReset;off.append(prBtn(),jb);
  const on=el("div");on.id="muon";
- const c1=el("div","muc"),n=el("div","munow"),art=muB("muart","music","Open the player",()=>muOpen(),"muart"),tx=el("div","mutx");tx.append(el("b"),el("span"),el("small"));const ap=muB("muapp","","Open the music app",muApp,"muapp");n.append(art,tx,ap);c1.append(n,muTr(),muVolBar(),spBox(),prBtn());
+ const c1=el("div","muc"),n=el("div","munow"),art=muB("muart","music","Open the player",()=>muOpen(),"muart"),tx=el("div","mutx");tx.append(el("b"),el("span"),el("small"));const ap=muB("muapp","","Open the music app",muApp,"muapp");n.append(art,tx,ap);c1.append(n,muTr(),muVolBar(),spBox(),mpStrip(),prBtn());
  const c2=el("div","muc"),h=el("div","muh"),pre=el("button");pre.id="mupre";pre.type="button";pre.setAttribute("aria-haspopup","dialog");pre.onclick=()=>muPreset();h.append(pre,muB("muuse","ear","What Auto uses",()=>{MU.menu=!MU.menu;MU.fine=false;muDraw()},"muic"),muB("mufi","sliders-horizontal","Frequency and width",()=>{MU.fine=!MU.fine;MU.menu=false;muDraw()},"muic"));
  const why=el("div");why.id="muwhy";const dd=el("div","mudd");dd.id="muuses";dd.setAttribute("role","menu");
  for(const k in MUL){const b=setIcon(el("button"),MUL[k][1]),t=el("span","",MUL[k][0]);t.append(el("small","",MUL[k][2]));b.dataset.k=k;b.type="button";b.setAttribute("role","menuitemcheckbox");b.append(t,el("i"));b.onclick=()=>{const u=opt.mu.uses;u[k]=!u[k];muKeep();if(k==="live")muLive(u.live);if(!u.room&&!u.live)MU.noise=null;muDraw();if(MU.on)muSend(muWant())};dd.append(b)}
@@ -5584,7 +5630,7 @@ function muVolShow(){for(const b of muVols){b.classList.toggle("dis",stem.music=
  const jb2=setIcon(el("button","","Back to JBL setup"),"rotate-ccw");jb2.onclick=muReset;const al=el("button","tog opt","Album art from Deezer");al.id="muartb";setIcon(al,"image");al.onclick=()=>{opt.mu.art=!opt.mu.art;muKeep();muArtK="";MU.art="";muArt();muDraw()};
  on.append(c1,c2,fold("keys","Knob and buttons","Choose what they do","hand",...rows,el("p","","★ is the default. Works while this app is open and connected."),df,all),fold("more","More","Test, back to JBL","ellipsis",(()=>{const b=setIcon(el("button","","Disconnect Spotify"),"unplug");b.id="spoff";b.type="button";b.onclick=()=>{spOff();toast("Spotify is disconnected")};return b})(),muTestB(),al,el("p","","Song and artist are sent to Deezer to find the picture."),jb2));s.append(off,on)}
 /* pop-ups */
-{const p=$("mup"),h=el("h2","","Now playing"),tx=el("div","mutx");h.append(muB("","x","Close",()=>p.close()));tx.append(el("b"),el("span"),el("small"));const g=el("button");g.id="mugo";g.onclick=muApp;const l=el("label","srow"),x=el("select");x.id="muapps";x.append(new Option("Choose",""),new Option("Auto","auto"));for(const k in MUA)x.append(new Option(MUA[k][0],k));x.onchange=()=>{opt.mu.app=x.value;muKeep();muDraw()};l.style.marginTop="10px";l.append(setIcon(el("span","","Music app"),"smartphone"),x);p.append(h,el("div","muart"),tx,muTr(),muVolBar(),spBox(),prBtn(),g,l);setIcon(p.querySelector(".muart"),"music");p.onclick=e=>{if(e.target===p)p.close()}
+{const p=$("mup"),h=el("h2","","Now playing"),tx=el("div","mutx");h.append(muB("","x","Close",()=>p.close()));tx.append(el("b"),el("span"),el("small"));const g=el("button");g.id="mugo";g.onclick=muApp;const l=el("label","srow"),x=el("select");x.id="muapps";x.append(new Option("Choose",""),new Option("Auto","auto"));for(const k in MUA)x.append(new Option(MUA[k][0],k));x.onchange=()=>{opt.mu.app=x.value;muKeep();muDraw()};l.style.marginTop="10px";l.append(setIcon(el("span","","Music app"),"smartphone"),x);p.append(h,el("div","muart"),tx,muTr(),muVolBar(),spBox(),mpStrip(),prBtn(),g,l);setIcon(p.querySelector(".muart"),"music");p.onclick=e=>{if(e.target===p)p.close()}
  const k=$("mupk"),q=el("h2","","Sound"),r=el("div","mugrid");q.append(muB("","x","Close",()=>k.close()));for(const[a,m]of[["auto",MUX.auto],...Object.entries(MUP),["own",MUX.own],["jbl",MUX.jbl]]){const b=setIcon(el("button",a==="auto"?"wide":"",m[0]),m[1]);b.dataset.k=a;b.onclick=()=>muPick(a);r.append(b)}k.append(q,r);k.onclick=e=>{if(e.target===k)k.close()}}
 function muOpen(){muDraw();if(!$("mup").open)$("mup").showModal()}function muPreset(){for(const b of $("mupk").querySelectorAll("[data-k]"))b.setAttribute("aria-pressed",b.dataset.k===opt.mu.pre);$("mupk").showModal()}
 /* moving a fader makes it My own */
@@ -5598,7 +5644,7 @@ function muDraw(){
   for(const x of document.querySelectorAll(".spbox"))x.hidden=!!SP.a||["yt","ytm","apple","tidal","sc","deezer"].includes(opt.mu.app);$("spoff").hidden=!SP.a;
   const e0=MU.eq,m=opt.mu,on=MU.on,src=muSrc(),a=MUA[muAK()];$("muoff").hidden=on;$("muon").hidden=!on;$("mustart").disabled=MU.busy;$("mustart").textContent=MU.busy?"Wait a moment...":"Start music mode";
   const b=$("mmb"),sh=on&&!!link;b.hidden=!sh;b.classList.toggle("run",MU.play===true);const em=b.querySelector("em");em.textContent=MU.song||src[0];setIcon(em,src[1]);
-  const t=MU.song||(stat[0x0BA1]?a?a[0]:"Music":"Nothing is playing"),r=MU.artist||"";
+  const t=MU.song||(SP.a&&MU.play===false&&m.app==="auto"?"Spotify is quiet":stat[0x0BA1]?a?a[0]:"Music":"Nothing is playing"),r=MU.artist||"";
   for(const x of document.querySelectorAll("#t-music .mutx,#mup .mutx")){x.children[0].textContent=t;x.children[1].textContent=r;x.children[2].textContent=src[0];setIcon(x.children[2],src[1])}
   for(const x of document.querySelectorAll(".muart")){x.classList.toggle("pic",!!MU.art);x.style.backgroundImage=MU.art?'url("'+MU.art+'")':""}
   for(const x of document.querySelectorAll(".mupl")){setIcon(x,MU.play===false?"play":"pause");x.setAttribute("aria-label",MU.play===false?"Play":"Pause")}
@@ -5630,7 +5676,7 @@ function prGood(o){const r={};if(o&&typeof o==="object")for(const k of Object.ke
 function prTake(o){Object.assign(prParts,prGood(o));prKeep();if(prOpen())prDraw()}
 /* an answer from Spotify. t0 and t1: when it was asked for, and when it came */
 function prSync(j,t0,t1){const i=j&&j.item;if(!i||!i.duration_ms){if(prOpen()&&!PR.id)prDraw();return}
-  if(i.id!==PR.id){PR.run++;Object.assign(PR,{id:i.id,name:i.name||"",dur:i.duration_ms,a:null,b:null,on:false,hold:0,busy:false,zoom:null,undo:null,grace:0});if(prOpen())prDraw()}
+  if(i.id!==PR.id){PR.run++;Object.assign(PR,{id:i.id,name:i.name||"",dur:i.duration_ms,a:null,b:null,on:false,hold:0,busy:false,zoom:null,undo:null,grace:0});MP.id="";mpLoad(i);if(prOpen())prDraw()}
   if(PR.busy||PR.hold||t0<PR.grace)return;const p=(j.progress_ms||0)+(j.is_playing?(t1-t0)/2:0),off=Math.abs(p-prPos());
   if(PR.on&&off>3e3&&(p<PR.a-1500||p>PR.b+1500)){prStop();toast("You moved in Spotify, so the repeat stopped")}
   const was=PR.play;PR.pos=p;PR.at=t1;PR.play=!!j.is_playing;if(was!==PR.play&&prOpen())prDraw()}
@@ -5659,14 +5705,15 @@ function prSet(a,b){PR.a=prClamp(a);PR.b=prClamp(b);if(PR.b-PR.a<1e3)PR.b=Math.m
  more.append(sm,dd("prgap","timer","Break between",[[0,"\u2605 None"],[2,"2 seconds"],[4,"4 seconds"]],v=>opt.pr.gap=+v),dd("prend","flag","After the last time",[["go","\u2605 The song goes on"],["stop","Pause"]],v=>opt.pr.end=v),
   bt("prmute","guitar","Guitar in the song: on",async()=>{await setMode(modeNow()==="play"?"all":"play");prDraw()}),el("p","","With a Bluetooth pedal or a keyboard: left arrow is Again, right arrow goes on, space is pause."));
  const ps=el("div"),bin=setIcon(el("div","","Drop here to delete"),"trash-2");ps.id="prparts";bin.id="prbin";bin.hidden=true;const sb=spBox();sb.id="prsp";
- d.append(h,sb,all,z,ps,bt("prloop","repeat-2","Repeat this part",()=>PR.on?prStop():prStart()),row("four",...[2,3,5,0].map(n=>{const b=el("button","",n?n+"\u00d7":"\u221e");b.type="button";b.dataset.n=n;b.setAttribute("aria-label",n?n+" times":"Until I stop it");b.onclick=()=>{opt.pr.n=n;keepOpt();prDraw()};return b})),
+ d.append(h,sb,all,z,ps,bt("prloop","repeat-2","Repeat this part",()=>{if(PR.on){prStop();return}const k=PR.a===null&&MP.id===PR.id?mpAt(prPos()):-1;if(k>=0){PR.a=MP.s[k][1];PR.b=Math.max(PR.a+1e3,mpEnd(k));PR.zoom=null}prStart()}),row("four",...[2,3,5,0].map(n=>{const b=el("button","",n?n+"\u00d7":"\u221e");b.type="button";b.dataset.n=n;b.setAttribute("aria-label",n?n+" times":"Until I stop it");b.onclick=()=>{opt.pr.n=n;keepOpt();prDraw()};return b})),
   row("two",bt("pra","arrow-right","Starts here",()=>{const p=prPos();prSet(p,PR.b!==null&&PR.b>p+1e3?PR.b:p+1e4);PR.zoom=null;prDraw()}),bt("prb","flag","Ends here",()=>{const p=prPos();prSet(PR.a!==null&&PR.a<p-1e3?PR.a:Math.max(0,p-1e4),p);PR.zoom=null;prStart()})),
   row("three",bt("prm","rotate-ccw","5 s",()=>prSeek(prPos()-5e3)),bt("prpl","pause","",()=>prPP()),bt("prp","rotate-cw","5 s",()=>prSeek(prPos()+5e3))),ag,bin,more);
  d.addEventListener("close",()=>{if(PR.on)toast("The part still repeats. Open Practise a part to stop it");awake()});
  /* drag: a small helper. down gives the moves, or nothing */
  const drag=(e,down)=>e.addEventListener("pointerdown",ev=>{if(ev.button||!PR.id)return;const m=down(ev);if(!m)return;try{e.setPointerCapture(ev.pointerId)}catch(_){}ev.preventDefault();const mv=q=>{if(q.pointerId===ev.pointerId)m.move&&m.move(q)},up=q=>{if(q.pointerId!==ev.pointerId)return;for(const[n,f]of[["pointermove",mv],["pointerup",up],["pointercancel",up]])e.removeEventListener(n,f);PR.drag=false;m.up&&m.up(q,q.type==="pointercancel")};PR.drag=true;for(const[n,f]of[["pointermove",mv],["pointerup",up],["pointercancel",up]])e.addEventListener(n,f)});
  /* the whole song: drag to move in it */
- drag(all,ev=>{const at=q=>{const r=all.getBoundingClientRect();return prClamp((q.clientX-r.left)/r.width*PR.dur)};PR.scrub=at(ev);prPaint();return{move:q=>{PR.scrub=at(q);prPaint()},up:(q,no)=>{const p=PR.scrub;PR.scrub=null;if(no)return;if(PR.on&&(p<PR.a||p>PR.b))prStop();prSeek(p)}}});
+ drag(all,ev=>{const at=q=>{const r=all.getBoundingClientRect();return prClamp((q.clientX-r.left)/r.width*PR.dur)};const mp=MP.id===PR.id&&MP.s.length,t0=at(ev),px=PR.dur/all.clientWidth;if(mp&&MP.edit){let k=-1,d=26*px;MP.s.forEach((x,i)=>{if(i&&Math.abs(x[1]-t0)<d){d=Math.abs(x[1]-t0);k=i}});if(k<0)return null;const x=MP.s[k],o=x[1];return{move:q=>{x[1]=Math.round(Math.max(MP.s[k-1][1]+1e3,Math.min(mpEnd(k)-1e3,o+at(q)-t0)));mpFill(all,false);PR.scrub=x[1];prPaint()},up:(q,no)=>{PR.scrub=null;if(no)x[1]=o;mpCh();if(!no)prSeek(Math.max(0,x[1]-2e3))}}}
+  let far=false;if(!mp){far=true;PR.scrub=t0;prPaint()}return{move:q=>{if(!far&&Math.abs(q.clientX-ev.clientX)<10)return;far=true;PR.scrub=at(q);prPaint()},up:(q,no)=>{const p=PR.scrub;PR.scrub=null;if(no)return;if(!far){mpGo(mpAt(t0));return}if(PR.on&&(p<PR.a||p>PR.b))prStop();prSeek(p)}}});
  /* the part, close up: drag an end, drag the middle, or drag across an empty line */
  drag(z,ev=>{const[za,zb]=prWin(),r=z.getBoundingClientRect(),ms=q=>za+(q.clientX-r.left)/r.width*(zb-za),k=ev.target.closest(".h"),s0=ms(ev),a0=PR.a,b0=PR.b;PR.zoom=[za,zb];
   const end=no=>{if(no){PR.a=a0;PR.b=b0}PR.zoom=null;prDraw();if(!no&&PR.on)prStart()};
@@ -5695,22 +5742,110 @@ function prDraw(){const d=$("prac");if(!d.open)return;const ok=!!SP.a&&!!PR.id,h
   $("prsp").hidden=!!SP.a;$("prall").inert=$("przoom").inert=!ok;for(const b of d.querySelectorAll(".prrow button,#pragain"))b.disabled=!ok&&!b.dataset.n;
   if(!$("prhint")){for(const e of[$("prall"),$("przoom")])e.append(el("div","reg"),el("div","ph"),el("div","t"));const z=$("przoom"),a=el("div","h a"),b=el("div","h b"),n=el("div","","Drag across here to choose a part"),c=el("div");n.id="prhint";c.id="prcount";a.append(el("span"));b.append(el("span"));z.append(a,b,n,c)}
   $("prall").querySelectorAll(".p").forEach(e=>e.remove());for(const p of l){const e=el("div","p");e.style.left=p.a/PR.dur*100+"%";e.style.width=(p.b-p.a)/PR.dur*100+"%";$("prall").prepend(e)}
-  const L=$("prloop");L.disabled=!ok||!has;L.classList.toggle("on",PR.on);L.textContent=PR.on?"Stop repeating"+(o.n?" ("+Math.min(PR.done+1,o.n)+" of "+o.n+")":" ("+(PR.done+1)+")"):"Repeat this part";setIcon(L,PR.on?"x":"repeat-2");
+  const L=$("prloop");L.disabled=!ok||!has&&!(MP.id===PR.id&&MP.s.length);L.classList.toggle("on",PR.on);L.textContent=PR.on?"Stop repeating"+(o.n?" ("+Math.min(PR.done+1,o.n)+" of "+o.n+")":" ("+(PR.done+1)+")"):"Repeat this part";setIcon(L,PR.on?"x":"repeat-2");
   for(const b of d.querySelectorAll("[data-n]"))b.setAttribute("aria-pressed",+b.dataset.n===o.n);setIcon($("prpl"),PR.play?"pause":"play");$("prpl").setAttribute("aria-label",PR.play?"Pause":"Play");$("prgap").value=o.gap;$("prend").value=o.end;
   const mu=$("prmute"),off=modeNow()==="play"&&part===1;mu.hidden=!link;mu.textContent="Guitar in the song: "+(off?"off":"on");mu.setAttribute("aria-pressed",off);
   const P=$("prparts");P.textContent="";P.hidden=!ok;l.forEach((p,i)=>{const b=setIcon(el("button","",p.n),"repeat-2");b.type="button";b.setAttribute("aria-pressed",has&&Math.abs(p.a-PR.a)<50&&Math.abs(p.b-PR.b)<50);prChip(b,p,i);P.append(b)});
   if(PR.undo){const b=setIcon(el("button","undo","Undo"),"undo-2");b.type="button";b.onclick=()=>{const u=PR.undo;PR.undo=null;if(u.id===PR.id){(prParts[PR.id]=prParts[PR.id]||{n:PR.name,l:[]}).l.splice(u.i,0,u.p);prKeep()}prDraw()};P.append(b)}
-  if(has&&!l.some(p=>Math.abs(p.a-PR.a)<50&&Math.abs(p.b-PR.b)<50)){const s=el("select");s.setAttribute("aria-label","Save this part as");s.append(new Option("+ Save as...",""));PRN.forEach(n=>s.append(new Option(n,n)));s.onchange=()=>{if(!s.value)return;const x=prParts[PR.id]=prParts[PR.id]||{n:PR.name,l:[]},c=x.l.filter(p=>p.n.replace(/ \d+$/,"")===s.value).length;if(x.l.length>=24){toast("24 parts is the most for one song",true);return}x.l.push({n:s.value+(c?" "+(c+1):""),a:Math.round(PR.a),b:Math.round(PR.b)});x.l.sort((p,q)=>p.a-q.a);prKeep();prDraw()};P.append(s)}
-  prPaint()}
+  if(has&&!(MP.id===PR.id&&MP.s.some((x,i)=>Math.abs(x[1]-PR.a)<50&&Math.abs(mpEnd(i)-PR.b)<50))&&!l.some(p=>Math.abs(p.a-PR.a)<50&&Math.abs(p.b-PR.b)<50)){const s=el("select");s.setAttribute("aria-label","Save this part as");s.append(new Option("+ Save as...",""));PRN.forEach(n=>s.append(new Option(n,n)));s.onchange=()=>{if(!s.value)return;const x=prParts[PR.id]=prParts[PR.id]||{n:PR.name,l:[]},c=x.l.filter(p=>p.n.replace(/ \d+$/,"")===s.value).length;if(x.l.length>=24){toast("24 parts is the most for one song",true);return}x.l.push({n:s.value+(c?" "+(c+1):""),a:Math.round(PR.a),b:Math.round(PR.b)});x.l.sort((p,q)=>p.a-q.a);prKeep();prDraw()};P.append(s)}
+  mpDraw();prPaint()}
 /* a saved part: tap to repeat it, drag it to the red field to delete it */
 function prChip(b,p,i){b.addEventListener("pointerdown",ev=>{if(ev.button)return;let g=null;try{b.setPointerCapture(ev.pointerId)}catch(_){}const bin=$("prbin"),over=q=>{const r=bin.getBoundingClientRect();return q.clientY>=r.top-10&&q.clientY<=r.bottom+10};
   const mv=q=>{if(!g){if(Math.hypot(q.clientX-ev.clientX,q.clientY-ev.clientY)<12)return;g=b.cloneNode(true);g.className="ghost";g.style.cssText="height:48px;padding:0 14px;background:#2d6da8;color:#fff";$("prac").append(g);bin.hidden=false;b.style.opacity=.35}g.style.left=q.clientX+"px";g.style.top=q.clientY+"px";bin.classList.toggle("over",over(q))};
   const up=q=>{for(const[n,f]of[["pointermove",mv],["pointerup",up],["pointercancel",up]])b.removeEventListener(n,f);const no=q.type==="pointercancel",hit=g&&!no&&over(q);if(g)g.remove();bin.hidden=true;bin.classList.remove("over");b.style.opacity="";
    if(hit){const x=prParts[PR.id];x.l.splice(i,1);if(!x.l.length)delete prParts[PR.id];PR.undo={id:PR.id,p,i};const u=PR.undo;setTimeout(()=>{if(PR.undo===u){PR.undo=null;prDraw()}},8000);prKeep();prDraw()}else if(!g&&!no)go()};for(const[n,f]of[["pointermove",mv],["pointerup",up],["pointercancel",up]])b.addEventListener(n,f)});
  const go=()=>{PR.a=p.a;PR.b=Math.min(p.b,PR.dur);PR.zoom=null;prStart()};b.onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();go()}}}
+/* ---------- the map of a song ----------
+   Spotify does not give the parts of a song to new apps. The app makes a guess from the times of the lyrics at lrclib.net (free, no login):
+   lines that come back are the chorus, long times without singing are the intro, a solo or the outro. The lyrics are not shown and not kept, only the times.
+   The user can move, rename, split and join the parts, or make the map while the song plays. bbr-map: {id:{s:[[letter,start]...],e:1 when the user has changed it}} */
+const MPT={i:["Intro","#5b6b78"],v:["Verse","#2f6fb0"],p:["Pre-chorus","#3f8f9a"],c:["Chorus","#c4631a"],b:["Bridge","#7d4fa8"],s:["Solo","#b3304a"],r:["Riff","#8a6a1f"],o:["Outro","#4e5a52"]};
+function mpGuess(syn,plain,dur,title){
+  const norm=s=>s.toLowerCase().normalize("NFD").replace(/\([^)]*\)/g," ").replace(/[^\p{L}\p{N} ]/gu,"").replace(/\s+/g," ").trim();
+  let L=[];for(const r of String(syn).split("\n")){const m=[...r.matchAll(/\[(\d+):(\d+(?:\.\d+)?)\]/g)],x=norm(r.replace(/\[[^\]]*\]/g,""));for(const q of m)L.push({t:(+q[1]*60+ +q[2])*1e3,x})}
+  L=L.filter(l=>l.t<dur).sort((a,b)=>a.t-b.t);const V=[];
+  L.forEach((l,i)=>{if(!l.x)return;const n=L[i+1];V.push({t:l.t,x:l.x,gap:!!n&&!n.x,nx:n?n.t:dur})});if(V.length<6)return null;
+  const ln=V.map(v=>v.nx-v.t).sort((a,b)=>a-b),med=Math.max(1500,Math.min(8e3,ln[ln.length>>1]));V.forEach(v=>v.end=v.gap?v.nx:Math.min(v.nx,v.t+Math.max(4e3,med*1.8)));
+  /* the same words, or nearly */
+  const same=(a,b)=>{if(a===b)return true;const A=new Set(a.split(" ")),B=new Set(b.split(" "));if(Math.min(A.size,B.size)<3)return false;let n=0;for(const w of A)if(B.has(w))n++;return n/Math.max(A.size,B.size)>=.7};
+  /* cuts from the verses of the written text */
+  {const st=[];let nw=false;for(const r of String(plain||"").split("\n")){const x=norm(r);if(!x){nw=true;continue}st.push([x,nw]);nw=false}let k=0;for(const v of V){for(let q=k;q<Math.min(st.length,k+6);q++)if(st[q][0]===v.x){v.cut=st[q][1];k=q+1;break}}}
+  /* where a line comes again, at least 15 s away */
+  const N=V.length,R=V.map((v,i)=>V.map((w,j)=>Math.abs(w.t-v.t)>15e3&&same(v.x,w.x)?j:-1).filter(j=>j>=0));
+  /* runs of lines that come back in the same order. One line alone counts only when it is not a filler */
+  const rep=V.map((v,i)=>R[i].some(j=>(i+1<N&&R[i+1].includes(j+1))||(i>0&&R[i-1].includes(j-1))));
+  for(let i=1;i<N-1;i++)if(!rep[i]&&rep[i-1]&&rep[i+1]&&V[i+1].t-V[i].t<med*2.5)rep[i]=true;
+  const solo=(a,b)=>V[b].t-V[a].end;
+  let S=[];V.forEach((v,i)=>{const p=S[S.length-1],hole=i?solo(i-1,i):0;if(!p||v.cut||hole>7e3||rep[i]!==rep[i-1]||(rep[i]&&i&&!R[i].some(j=>j>0&&R[i-1].includes(j-1))&&V[i].t-V[p.f].t>8e3))S.push({f:i,l:i,h:hole});else p.l=i});
+  /* a very short piece belongs to the one before */
+  const jn=()=>{for(let i=1;i<S.length;i++){const s=S[i],q=S[i-1];if(s.h<=7e3&&(V[s.l].end-V[s.f].t<7e3||V[q.l].end-V[q.f].t<7e3)&&!(V[s.f].cut&&s.l-s.f>1&&q.l-q.f>1)){q.l=s.l;S.splice(i--,1)}}};jn();
+  const TX=norm(String(title||"")),sc=S.map(s=>{const n=s.l-s.f+1,ix=[...Array(n)].map((_,k)=>s.f+k),r=ix.filter(i=>rep[i]||R[i].length>1).length/n;return{r,ti:TX.length>3&&ix.some(i=>V[i].x.includes(TX))}});
+  const like=(a,b)=>{let n=0,m=0;for(let i=S[a].f;i<=S[a].l;i++){m++;for(let j=S[b].f;j<=S[b].l;j++)if(same(V[i].x,V[j].x)){n++;break}}return n/m};
+  /* groups of pieces that are the same. The chorus is the group that comes most often, has the title, and is sung the longest */
+  const G=[],gi=S.map(()=>-1);S.forEach((s,i)=>{if(sc[i].r<.45)return;for(let g=0;g<G.length;g++)if(G[g].some(j=>Math.max(like(i,j),like(j,i))>=.6)){G[g].push(i);gi[i]=g;return}gi[i]=G.length;G.push([i])});
+  let ch=-1,bs=0;G.forEach((g,k)=>{if(g.length<2)return;const w=g.length+(g.some(i=>sc[i].ti)?1.6:0)+Math.min(1,g.reduce((a,i)=>a+V[S[i].l].end-V[S[i].f].t,0)/g.length/3e4)+(g[0]>0?.6:0);if(w>bs){bs=w;ch=k}});
+  const K=S.map((s,i)=>gi[i]===ch&&ch>=0?"c":"v");
+  if(ch>=0){S.forEach((s,i)=>{if(K[i]==="v"&&K[i+1]==="c"&&gi[i]>=0&&G[gi[i]].length>1&&i&&S[i+1].h<7e3&&K[i-1]==="v"&&S[i].h<7e3)K[i]="p"});
+    const f=K.indexOf("c"),la=K.lastIndexOf("c"),cs=K.filter(k=>k==="c").length;if(cs>1){let bi=-1;S.forEach((s,i)=>{if(K[i]==="v"&&i>f&&i<la&&gi[i]<0&&K[i+1]==="c"&&V[s.f].t>dur*.45&&K.slice(0,i).filter((k,x)=>k==="c"&&K[x-1]!=="c").length>1)bi=i});if(bi>=0)K[bi]="b"}}
+  /* the last lines of a chorus can have other words: go on to the next pause */
+  S.forEach((s,i)=>{const n=S[i+1];if(K[i]!=="c"||V[s.l].end-V[s.f].t>18e3||V[s.l].gap||!n||n.h>7e3||K[i+1]!=="v"||V[n.f].cut)return;for(let j=n.f;j<Math.min(n.l,n.f+4);j++)if(V[j].gap||V[j+1].cut){s.l=j;n.f=j+1;return}});
+  /* pieces and the times without singing */
+  const P=[],add=(k,a)=>{const q=P[P.length-1];if(q&&q[0]===k&&k!=="s"&&k!=="r"&&(k!=="v"||a-q[1]<4e4))return;P.push([k,Math.round(Math.max(0,a))])};
+  if(V[0].t>4e3)add("i",0);S.forEach((s,i)=>{const h=i?solo(S[i-1].l,s.f):0;if(i&&h>=8e3)P.push([h>=14e3?"s":"r",Math.round(V[S[i-1].l].end)]);add(K[i],P.length?V[s.f].t-250:0)});
+  const e=V[N-1].end;if(dur-e>=5e3)P.push([dur-e>7e4?"s":"o",Math.round(e)]);
+  /* only the longest pause is the solo when it is much longer. Short ones are riffs */
+  const len=i=>(P[i+1]?P[i+1][1]:dur)-P[i][1],mx=Math.max(0,...P.map((p,i)=>p[0]==="s"?len(i):0));P.forEach((p,i)=>{if(p[0]==="s"&&len(i)<2e4&&len(i)<mx)p[0]="r"});
+  for(let i=1;i<P.length;i++)if(P[i][1]-P[i-1][1]<2500){P.splice(i--,1)}
+  return P.length>2?P.slice(0,40):null}
+
+const mpNorm=s=>String(s||"").replace(/\s+[-\u2013]\s+.*(remaster|version|edit|mix|mono|stereo|live|single|deluxe|anniversary|\d{4}).*$/i,"").replace(/\s*[([](feat|ft|with|remaster|live|\d{4}).*?[)\]]/gi,"").trim();
+const MP={id:"",st:"",s:[],e:0,edit:false,sel:-1,n:0};let mpAll={};try{const x=JSON.parse(localStorage.getItem("bbr-map"));if(x&&typeof x==="object"&&!Array.isArray(x))mpAll=x}catch(e){}
+if(typeof opt.map!=="boolean")opt.map=true;
+const mpOk=l=>Array.isArray(l)?l.filter(p=>Array.isArray(p)&&MPT[p[0]]&&isFinite(p[1])&&p[1]>=0).slice(0,40).map(p=>[p[0],Math.round(p[1])]).sort((a,b)=>a[1]-b[1]):[];
+const mpEnd=i=>MP.s[i+1]?MP.s[i+1][1]:PR.dur,mpAt=p=>{let k=-1;MP.s.forEach((x,i)=>{if(x[1]<=p+60)k=i});return k};
+/* Verse 1, Verse 2: a number only when there is more than one */
+const mpName=i=>{const k=MP.s[i][0],n=MP.s.filter(x=>x[0]===k).length;return MPT[k][0]+(n>1?" "+MP.s.slice(0,i+1).filter(x=>x[0]===k).length:"")};
+function mpKeep(){if(MP.id){if(MP.s.length||MP.e)mpAll[MP.id]={s:MP.s,...(MP.e?{e:1}:{})};const k=Object.keys(mpAll);while(k.length>300)delete mpAll[k.shift()]}try{localStorage.setItem("bbr-map",JSON.stringify(mpAll))}catch(e){}}
+const mpMine=()=>{const o={};for(const k of Object.keys(mpAll).filter(k=>mpAll[k].e).slice(-100))o[k]=mpAll[k];return o};
+function mpTake(o){if(!o||typeof o!=="object")return;for(const k of Object.keys(o).slice(0,100)){const s=/^[\w:.-]{5,60}$/.test(k)&&o[k]?mpOk(o[k].s):[];if(s.length){mpAll[k]={s,e:1};if(MP.id===k){MP.s=mpOk(s);MP.e=1;MP.st="ok";MP.sel=-1}}}mpKeep();mpDraw()}
+/* a new song: the stored map, or a guess */
+async function mpLoad(i,force){const id=i&&i.id;if(!id)return;if(!force&&MP.id===id)return;const n=++MP.n;Object.assign(MP,{id,item:i,s:[],e:0,st:"",sel:-1,edit:false});const k=mpAll[id];
+  if(k&&!force){MP.s=mpOk(k.s);MP.e=k.e?1:0;MP.st="ok";mpDraw();return}
+  if(!opt.map||!(i.artists&&i.artists.length)||isDemo&&!SP.a){MP.st="none";mpDraw();return}
+  MP.st="load";mpDraw();
+  const get=async(p,q)=>{const c=new AbortController(),t=setTimeout(()=>c.abort(),12e3);try{const x=await fetch("https://lrclib.net/api/"+p+"?"+new URLSearchParams(q),{signal:c.signal,credentials:"omit",referrerPolicy:"no-referrer"});if(x.status===404)return null;if(!x.ok)throw Error("lyrics "+x.status);return await x.json()}finally{clearTimeout(t)}};
+  try{const a=i.artists[0].name,t=mpNorm(i.name),d=i.duration_ms/1e3;let j=await get("get",{artist_name:a,track_name:t,duration:Math.round(d)});if(n!==MP.n)return;
+    if(!j||!j.syncedLyrics&&!j.instrumental){const l=await get("search",{artist_name:a,track_name:t});if(n!==MP.n)return;j=(Array.isArray(l)?l:[]).filter(x=>x&&x.syncedLyrics&&Math.abs(x.duration-d)<=4).sort((x,y)=>Math.abs(x.duration-d)-Math.abs(y.duration-d))[0]||j}
+    const s=j&&j.syncedLyrics?mpGuess(j.syncedLyrics,j.plainLyrics,i.duration_ms,t):null;MP.s=s||[];MP.st=s?"ok":"none";if(s)mpKeep()}
+  catch(e){if(n!==MP.n)return;MP.st="err"}mpDraw()}
+/* go to a part. When a part repeats, the new one repeats instead */
+async function mpGo(i){const p=MP.s[i];if(!p||MP.id!==PR.id)return;PR.a=p[1];PR.b=Math.max(p[1]+1e3,mpEnd(i));PR.zoom=null;if(PR.on){prStart();return}prDraw();if(await prSeek(PR.a)&&!PR.play)await prPP(true)}
+function mpCh(){MP.e=1;MP.st="ok";MP.s.sort((a,b)=>a[1]-b[1]);mpKeep();mpDraw()}
+/* tap when it starts. A new part close to an old border moves that border */
+function mpAdd(k){if(!PR.id)return;const t=Math.max(0,Math.round(prPos()-(PR.play?200:0)));if(MP.s.length>=40){toast("40 parts is the most for one song",true);return}const o=MP.s.findIndex(x=>Math.abs(x[1]-t)<3e3);if(o>=0)MP.s.splice(o,1);if(!MP.s.length&&t>3e3&&k!=="i")MP.s.push(["i",0]);const x=[k,t<1500?0:t];MP.s.push(x);MP.s.sort((a,b)=>a[1]-b[1]);MP.sel=MP.s.indexOf(x);mpCh()}
+/* the coloured line. In Practise a part a border can be dragged while Change the map is open */
+function mpFill(e,tap){e.querySelectorAll(".mb").forEach(x=>x.remove());const D=PR.dur||1,w=e.clientWidth||340;MP.s.forEach((p,i)=>{const b=el(tap?"button":"div","mb"),l=(mpEnd(i)-p[1])/D;b.style.cssText="left:"+p[1]/D*100+"%;width:"+l*100+"%;background:"+MPT[p[0]][1];b.dataset.x=i;const n=mpName(i);b.textContent=l*w>n.length*8.4+6?n:l*w>13?MPT[p[0]][0][0]:"";if(tap){b.type="button";b.setAttribute("aria-label",n+", "+prT(p[1]));b.onclick=()=>mpGo(i)}e.prepend(b)})}
+const MPMSG={load:"Looking for the parts...",none:"No map for this song yet. Make it while you listen",err:"No answer from lrclib.net. Try again under Change the map"};
+function mpDraw(){const ok=!!SP.a&&!!PR.id&&MP.id===PR.id,has=ok&&MP.s.length>0;for(const d of mpStrips){d.hidden=!has;if(has)mpFill(d.firstChild,true)}
+  const all=$("prall"),g=$("prmap"),ed=$("mped");if(!g)return;if(prOpen()){mpFill(all,false);if(!has)all.querySelectorAll(".mb").forEach(x=>x.remove())}all.classList.toggle("map",has);
+  g.textContent="";g.hidden=!has;if(has)MP.s.forEach((p,i)=>{const b=el("button","mc");b.type="button";b.dataset.x=i;b.style.setProperty("--c",MPT[p[0]][1]);b.append(el("b","",mpName(i)),el("span","",prT(p[1])));b.onclick=()=>{if(MP.edit){MP.sel=MP.sel===i?-1:i;mpDraw()}else mpGo(i)};b.setAttribute("aria-pressed",MP.edit&&MP.sel===i);g.append(b)});
+  const c=$("mpch"),m=$("mpmsg");c.hidden=!ok;c.setAttribute("aria-expanded",MP.edit);c.textContent=MP.edit?"Done":has?"Change the map":"Make the map";setIcon(c,MP.edit?"check":has?"pencil":"plus");m.textContent=ok?has?MP.edit?"":MP.e?"":"A guess from the times of the lyrics":MPMSG[MP.st]||"":"";m.hidden=!m.textContent||MP.edit;
+  ed.hidden=!ok||!MP.edit;if(!ed.hidden){const s=MP.s[MP.sel],q=$("mpsel");q.hidden=!s;$("mphint").textContent=s?"":has?"Tap a type when that part starts. Tap a part above to change it, or drag a border in the line":"Let the song play, and tap a type each time that part starts";$("mphint").hidden=!!s;if(s){$("mpk").value=s[0];$("mpdel").disabled=MP.s.length<2}$("mpnew").hidden=!opt.map}
+  $("mpauto").textContent="Find the parts of songs: "+(opt.map?"on":"off");$("mpauto").setAttribute("aria-pressed",opt.map);MP.now=-2;mpTick()}
+/* the place in the song */
+function mpTick(){const ok=MP.s.length&&MP.id===PR.id,p=PR.scrub??prPos(),i=ok?mpAt(p):-1;for(const d of mpStrips)if(!d.hidden){d.querySelector(".ph").style.left=p/(PR.dur||1)*100+"%";d.querySelector(".mpt span").textContent=prT(p)+" / "+prT(PR.dur)}
+  if(i===MP.now)return;MP.now=i;for(const d of mpStrips){d.querySelector(".mpt b").textContent=i>=0?mpName(i):"";d.querySelectorAll(".mb").forEach(b=>b.classList.toggle("now",+b.dataset.x===i))}for(const b of document.querySelectorAll("#prmap .mc,#prall .mb"))b.classList.toggle("now",+b.dataset.x===i)}
+setInterval(()=>{if(!document.hidden&&(prOpen()||tab==="music"))mpTick()},200);
+{const bt=(id,i,t,f)=>{const b=setIcon(el("button","",t),i);b.id=id;b.type="button";b.onclick=f;return b},g=el("div"),h=el("div","mph"),m=el("span"),ed=el("div"),pal=el("div","mppal"),q=el("div","mpq"),s=el("select"),hint=el("p");g.id="prmap";h.id="mphead";m.id="mpmsg";ed.id="mped";hint.id="mphint";q.id="mpsel";s.id="mpk";s.setAttribute("aria-label","Type of part");
+ h.append(m,bt("mpch","pencil","Change the map",()=>{MP.edit=!MP.edit;MP.sel=-1;mpDraw()}));for(const k in MPT){const b=el("button","",MPT[k][0]);b.type="button";b.dataset.k=k;b.style.setProperty("--c",MPT[k][1]);b.onclick=()=>{mpAdd(k);MP.sel=-1;mpDraw()};pal.append(b);s.append(new Option(MPT[k][0],k))}
+ s.onchange=()=>{const x=MP.s[MP.sel];if(x){x[0]=s.value;mpCh()}};
+ q.append(s,bt("mphere","arrow-right","Starts here",()=>{const x=MP.s[MP.sel],i=MP.sel;if(!x)return;const lo=i?MP.s[i-1][1]+1e3:0,hi=mpEnd(i)-1e3,p=Math.round(prPos());if(p<lo||p>hi){toast("Go to a place near this part first",true);return}x[1]=p;mpCh()}),bt("mpdel","trash-2","",()=>{if(MP.s.length<2||!MP.s[MP.sel])return;MP.s.splice(MP.sel,1);MP.sel=-1;mpCh()}));q.lastChild.setAttribute("aria-label","Remove it. The part before goes on");
+ ed.append(hint,pal,q,bt("mpnew","wand-sparkles","Find the parts again",()=>{if(MP.e&&MP.s.length&&!confirm("Replace your changes with a new guess?"))return;delete mpAll[MP.id];MP.s=[];MP.e=0;mpKeep();mpLoad(MP.item,true)}));
+ $("prall").after(g,h,ed);
+ const au=bt("mpauto","wand-sparkles","",()=>{opt.map=!opt.map;keepOpt();mpDraw();if(opt.map&&MP.item&&!MP.s.length)mpLoad(MP.item,true)});$("prmore").append(au,el("p","","Song, artist and length are sent to lrclib.net, a free and open lyrics service. The app uses only the times, and does not show or store the lyrics. Parts you change yourself follow when you continue on another device."))}
 function prShow(){if($("mup").open)$("mup").close();const d=$("prac");if(!d.open)d.showModal();d.scrollTop=0;prDraw();if(SP.a)spNow();awake()}
 {const f=()=>{if(prOpen()&&!PR.drag)prPaint();requestAnimationFrame(f)};requestAnimationFrame(f)}
-spReturn();
+spReturn();setTimeout(reStart,400);
 /* start screen */
 homeState("red");if(!(navigator.bluetooth&&isSecureContext))homeNone();
 setView(view);render();showFb();showOpt();
