@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>BandBox Remote v0.9.10</title>
+<title>BandBox Remote v0.9.11</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -800,6 +800,7 @@ body[data-tab=music] #pre{display:none}
 #muon{display:grid;gap:8px}@media(min-width:700px){#muon>.muc:nth-child(2){grid-row:1/4;grid-column:2}}
 .muh{display:flex}#mupre{flex:1;min-width:0}.top:has(#mmb:not([hidden])) #mmb{grid-column:1/-1}
 @media(max-height:500px) and (orientation:landscape){#mmb{flex:1 1 46%}#mueq .bar.up i::before{width:30px;margin-left:-15px}.muvol{--l:112px!important}}
+[data-i="mouse-pointer-click"]{--i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' %3E%3Cpath d='M14 4.1 12 6' /%3E %3Cpath d='m5.1 8-2.9-.8' /%3E %3Cpath d='m6 12-1.9 2' /%3E %3Cpath d='M7.2 2.2 8 5.1' /%3E %3Cpath d='M9.037 9.69a.498.498 0 0 1 .653-.653l11 4.5a.5.5 0 0 1-.074.949l-4.349 1.041a1 1 0 0 0-.74.739l-1.04 4.35a.5.5 0 0 1-.95.074z' /%3E%3C/svg%3E")}
 </style>
 </head>
 <body><div id="app">
@@ -807,7 +808,7 @@ body[data-tab=music] #pre{display:none}
 <header>
  <div class="logo"><img class="ai" alt="BandBox Remote" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImEiIHgxPSIwIiB5MT0iMCIgeDI9IjAiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiM0YTQ1NDEiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMxNjE0MTIiLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0ibSIgZ3JhZGllbnRVbml0cz0idXNlclNwYWNlT25Vc2UiIHgxPSIwIiB5MT0iNjYiIHgyPSIwIiB5Mj0iMTkwIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNmZjlhM2MiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNlMjU2MWEiLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0icyIgeDE9IjAiIHkxPSIwIiB4Mj0iMCIgeTI9IjEiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iI2Y0ZjFlYyIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2E5YTQ5ZCIvPjwvbGluZWFyR3JhZGllbnQ+PHJhZGlhbEdyYWRpZW50IGlkPSJvIiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSIgY3g9IjI1MCIgY3k9IjM3MiIgcj0iMTc4Ij48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNmZjlhM2MiLz48c3RvcCBvZmZzZXQ9Ii40NSIgc3RvcC1jb2xvcj0iI2UyNTYxYSIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzRhMjQxMyIvPjwvcmFkaWFsR3JhZGllbnQ+PC9kZWZzPjxyZWN0IHdpZHRoPSI1MTIiIGhlaWdodD0iNTEyIiByeD0iMTEyIiBmaWxsPSJ1cmwoI2EpIi8+CjxnIGZpbGw9Im5vbmUiIHN0cm9rZT0idXJsKCNtKSIgc3Ryb2tlLXdpZHRoPSIzMyI+PHBhdGggZD0iTTIwMyAxNzhhNzUgNzUgMCAwIDEgMTA2IDAiLz48cGF0aCBkPSJNMTU1IDEzMGExNDMgMTQzIDAgMCAxIDIwMiAwIi8+PC9nPgo8cGF0aCBkPSJNOTYgMjAySDQxNkw0NTIgMjM4VjQwNEw0MTYgNDQwSDk2TDYwIDQwNFYyMzhaIiBmaWxsPSIjMGIwYTA5IiBzdHJva2U9InVybCgjcykiIHN0cm9rZS13aWR0aD0iMTciIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KPGcgZmlsbD0idXJsKCNzKSI+PGNpcmNsZSBjeD0iMTI2IiBjeT0iMjU4IiByPSIyMiIvPjxjaXJjbGUgY3g9IjE5NCIgY3k9IjI1OCIgcj0iMjIiLz48Y2lyY2xlIGN4PSIyNjIiIGN5PSIyNTgiIHI9IjIyIi8+PC9nPjxnIHN0cm9rZT0iIzBiMGEwOSIgc3Ryb2tlLXdpZHRoPSI5Ij48cGF0aCBkPSJNMTI2IDI1OGwtMTAtMTlNMTk0IDI1OHYtMjJNMjYyIDI1OGwxMS0xOCIvPjwvZz48Y2lyY2xlIGN4PSIzODQiIGN5PSIyNTgiIHI9IjE3IiBmaWxsPSIjMjVkMzY2Ii8+CjxwYXRoIGQ9Ik04OCAyOTZINDI0IiBzdHJva2U9InVybCgjcykiIHN0cm9rZS13aWR0aD0iOSIvPgo8ZyBzdHJva2U9InVybCgjbykiIHN0cm9rZS13aWR0aD0iMjEiPjxwYXRoIGQ9Ik0xMDYgMzE4djk4TTE0MiAzMTh2OThNMTc4IDMxOHY5OE0yMTQgMzE4djk4TTI1MCAzMTh2OThNMjg2IDMxOHY5OE0zMjIgMzE4djk4TTM1OCAzMTh2OThNMzk0IDMxOHY5OCIvPjwvZz48L3N2Zz4K"></div>
  <div><h1>BandBox Remote</h1><div id="status" role="status">Not connected</div></div>
- <div id="bat" role="img" hidden><i><u></u></i><b></b></div><div class="stamp">v0.9.10<br>2026-12-25 16:09</div><button id="cview" hidden><span id="cvt">Auto</span></button><button id="infob" aria-label="Info mode" aria-pressed="false">Info</button><button id="menu" aria-label="Settings">Settings</button>
+ <div id="bat" role="img" hidden><i><u></u></i><b></b></div><div class="stamp">v0.9.11<br>2026-12-25 16:17</div><button id="cview" hidden><span id="cvt">Auto</span></button><button id="infob" aria-label="Info mode" aria-pressed="false">Info</button><button id="menu" aria-label="Settings">Settings</button>
 </header>
 <button id="mon1" aria-live="polite" title="Tap to ping the amp" hidden><i id="led"></i><span id="mtext">Tap to ping the amp</span><b id="mms"></b></button>
 <div id="mmb" hidden><button id="mmgo" data-i="disc-3"><span>Music mode</span><em></em></button><button id="mmx" data-i="x">Exit</button></div>
@@ -954,6 +955,7 @@ body[data-tab=music] #pre{display:none}
 <p>The name shows the gear a sound resembles. Brand names belong to their owners, who have no part in this app.</p>
 <p>Based on the open source project BandBox Studio. Stem AI commands come from Bandbox Stagehand. Both use the MIT license. Title font: DM Serif Display (SIL Open Font License). Icons: Lucide (ISC License).</p>
 <p>Part of the song search is the <a href="https://guitartoneadapt.com/guitar-tone-dataset/" target="_blank" rel="noopener noreferrer">Guitar Tone Dataset</a> by GuitarToneAdapt, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>. Changes: entries without sources are marked Estimate, texts are shortened, and the settings are converted to the models in the BandBox. GuitarToneAdapt has not approved this app.</p>
+<h3>v0.9.11, 25 Dec 2026</h3><ul><li>The equalizer is confirmed on a real BandBox Solo</li><li>The button with three lines on the amp is now yours to program. It mutes the music until you choose something else</li><li>The STEM AI button is gone from the list, because the amp does not tell the app when you press it</li><li>Turning the knob and back is easier to get right</li></ul>
 <h3>v0.9.10, 25 Dec 2026</h3><ul><li>Fixed: the equalizer. The BandBox Solo did answer, but the app did not understand it. It has seven bands</li><li>Reset to default for the knob and buttons, with Undo. A star marks the default in each list</li><li>Test my amp shows a drawing of the top of the amp, with the button to press in orange, and waits for you</li><li>The amp can not pause or change songs in your music app. The player shows Mute, and the knob and buttons change the sound</li></ul>
 <h3>v0.9.9, 25 Dec 2026</h3><ul><li>Music: new Test my amp. It finds out which buttons and commands your amp answers to, and makes a report you can copy</li><li>If the amp can not control the songs, the player shows Mute, not buttons that do nothing</li><li>YouTube is a choice under Music app</li></ul>
 <h3>v0.9.8, 25 Dec 2026</h3><ul><li>New page, Music: use the BandBox as a speaker. A green line on every page shows that the mode is on, and Exit puts the amp back</li><li>Equalizer with eight sounds, Auto and your own. Gain, frequency and width for every band the amp has</li><li>Auto follows volume, time of day and the noise in the room</li><li>The knob and the STEM AI button can play, pause and change songs, or do what you choose</li><li>Player with album art, source and a button to your music app</li><li>Not yet tried on a real BandBox Solo. The app reads the equalizer first and keeps a copy</li></ul>
@@ -1279,7 +1281,7 @@ function bar(name,o,on){
 }
 const pusher=fn=>{let n=null,b=false;return async v=>{n=v;if(b)return;b=true;while(n!==null&&link){const x=n;n=null;await guard(()=>fn(x))}n=null;b=false}};
 const ordered=()=>[...presets.filter(x=>x.id>=51),...presets.filter(x=>x.id<51)];
-function setDirty(d){dirty=d;if(!d)setBase();const own=info&&info.id>=51,b=$("save");b.disabled=!ready||!info||!d;b.textContent=!d?"Saved":own?"Save":"Save as";document.title=(d?"* ":"")+"BandBox Remote v0.9.10";if(!d)savedSlots=info?slotsOf(info):null;remember()}
+function setDirty(d){dirty=d;if(!d)setBase();const own=info&&info.id>=51,b=$("save");b.disabled=!ready||!info||!d;b.textContent=!d?"Saved":own?"Save":"Save as";document.title=(d?"* ":"")+"BandBox Remote v0.9.11";if(!d)savedSlots=info?slotsOf(info):null;remember()}
 let tab="sound",tabWas=tab;
 function showTab(){document.body.dataset.tab=tab;for(const b of $("nav").children){if(!b.dataset.t)continue;const on=b.dataset.t===tab;b.setAttribute("aria-selected",on);$("t-"+b.dataset.t).hidden=!on||!link||!info||homeHold}showInfo();if(tab==="sounds"&&!$("list").children.length&&!$("q").value)showLib();
   showChain();
@@ -5284,11 +5286,11 @@ const MUX={auto:["Auto","wand-sparkles"],own:["My own","user"],jbl:["Original JB
 /* own tiles with a letter. The real logos are trademarks */
 const MUA={spotify:["Spotify","S","#178a43","spotify:","https://open.spotify.com/"],apple:["Apple Music","A","#d92c4c","music://","https://music.apple.com/"],yt:["YouTube","Y","#c4170c","youtube://","https://www.youtube.com/"],ytm:["YouTube Music","M","#b3170f","youtubemusic://","https://music.youtube.com/"],tidal:["TIDAL","T","#22262b","tidal://","https://listen.tidal.com/"],sc:["SoundCloud","C","#d95a09","soundcloud://","https://soundcloud.com/"],deezer:["Deezer","D","#7b2fd0","deezer://","https://www.deezer.com/"]};
 const MUD={play:["Play or pause","play"],next:["Next song","skip-forward"],prev:["Previous song","skip-back"],eq:["Next sound","sliders-vertical"],eqp:["Previous sound","sliders-vertical"],auto:["Auto on or off","wand-sparkles"],mute:["Mute","volume-x"],open:["Show the player","disc-3"],exit:["Exit music mode","log-out"],none:["As from JBL","minus"]};
-const MUK={stem:["STEM AI, one press","wand-sparkles","mute"],stem2:["STEM AI, two presses","wand-sparkles","auto"],kr:["Knob: right 2 clicks and back","rotate-cw","eq"],kl:["Knob: left 2 clicks and back","rotate-ccw","eqp"],pn:["\u2630 button, then knob right","rotate-cw","none"],pp:["\u2630 button, then knob left","rotate-ccw","none"]};
+const MUK={menu:["\u2630 button, two presses","mouse-pointer-click","mute"],kr:["Knob: right 2 clicks and back","rotate-cw","eq"],kl:["Knob: left 2 clicks and back","rotate-ccw","eqp"]}; // STEM AI and a press on the knob send nothing (real Solo, 25 Dec 2026)
 const muSongs=()=>opt.mu.tr===true,MUOFF={play:"mute",next:"eq",prev:"eqp"}; // the Solo takes pause and next, but nothing happens in the music app (tried on a real amp 25 Dec 2026)
 const MUL={vol:["Volume","volume-2","More bass and treble when it plays quietly"],room:["Room check","ear","Check the room: silent for 3 seconds, and listens"],live:["Listen all the time","mic","Only when the music comes from another device than this one"],eve:["Time of day","moon-star","Less bass between 21 and 07"]};
 {const d=opt.mu&&typeof opt.mu==="object"?opt.mu:{};opt.mu={pre:"office",app:"",art:true,...d,own:Array.isArray(d.own)&&d.own.length===9?d.own:MUF.map(()=>0),uses:{vol:true,room:true,live:false,eve:true,...d.uses},map:{...Object.fromEntries(Object.entries(MUK).map(([k,v])=>[k,v[2]])),...d.map}}}
-if(opt.mu.tr!==true)for(const k in MUK)opt.mu.map[k]=MUOFF[opt.mu.map[k]]||opt.mu.map[k];
+for(const k in opt.mu.map)if(!MUK[k])delete opt.mu.map[k];if(opt.mu.tr!==true)for(const k in MUK)opt.mu.map[k]=MUOFF[opt.mu.map[k]]||opt.mu.map[k];
 const muKeep=()=>keepOpt(),muShow=()=>{if($("t-music"))muDraw()};
 /* settings that came from another device */
 function muTake(o){if(!o||typeof o!=="object")return;const m=opt.mu;if(MUP[o.pre]||MUX[o.pre])m.pre=o.pre;if(MUA[o.app]||o.app==="")m.app=o.app;if(typeof o.art==="boolean")m.art=o.art;if(Array.isArray(o.own)&&o.own.length===9&&o.own.every(x=>isFinite(x)))m.own=o.own.map(x=>Math.max(-6,Math.min(6,+x)));for(const k in MUL)if(o.uses&&typeof o.uses[k]==="boolean")m.uses[k]=o.uses[k];m.uses.live=false;for(const k in MUK)if(o.map&&MUD[o.map[k]])m.map[k]=muSongs()?o.map[k]:MUOFF[o.map[k]]||o.map[k];muShow()}
@@ -5386,14 +5388,13 @@ function muHear(f,v,hit){
   if(f===0x2D43||f===0x2D44){const t=muText(v),k=f===0x2D43?"song":"artist";if(f===0x2D43)MU.names=true;if(MU[k]!==t){MU[k]=t;muArt();muShow()}return true}
   if(f===0x2D40){if(v[0]<=4){MU.play=v[0]>=2;muShow()}return true}
   if(f===0x0BA1)setTimeout(muShow);if(MU.test)return MU.on&&(f===0x3085||f===0x3442);if(!MU.on)return false;
-  if(f===0x2D42){const x=v[0],t=Date.now();if(!hit&&t-muMine>700){let k=MU.knob;if(!k||t-k.t>1300)k=MU.knob={b:stem.music??x,m:0,t0:t};k.t=t;const d=x-k.b;if(Math.abs(d)>Math.abs(k.m))k.m=d;if(d===0&&Math.abs(k.m)>=2&&Math.abs(k.m)<=4&&t-k.t0<2200){const r=k.m>0;MU.knob=null;setTimeout(()=>muDo(r?"kr":"kl"))}}setTimeout(()=>{muVolShow();muLater()});return false}
-  if(f===0x3085&&hit)MU.stem0=v[0]; // changed in the app itself
-  if(f===0x3085&&!hit&&!MU.busy){const m=opt.mu.map;if(m.stem==="none"&&m.stem2==="none"){MU.stem0=v[0];return false}const base=MU.stem0;
-    if(v[0]===base&&!MU.stemB)return true; // the answer to our own change back
-    MU.stemN++;if(!MU.stemB){MU.stemB=true;setTimeout(async()=>{MU.stemB=false;if(link&&MU.on)await quiet(link.request(2,0x3085,[base],0x3085,muAck(),1500));stem.on=base},180)}
-    clearTimeout(MU.stemT);MU.stemT=setTimeout(()=>{const n=MU.stemN;MU.stemN=0;muDo(n>1&&m.stem2!=="none"?"stem2":"stem")},m.stem2==="none"?60:750);return true}
-  if(f===0x3442&&!hit&&v[0]===CH&&info&&v[1]!==info.id){const m=opt.mu.map;if(m.pn==="none"&&m.pp==="none")return true;const l=presets.map(p=>p.id),n=l.length,a=l.indexOf(info.id),b=l.indexOf(v[1]),d=(b-a+n)%n;
-    clearTimeout(MU.preT);MU.preT=setTimeout(async()=>{if(link)await quiet(link.request(2,0x3442,[CH,info.id],0x3442,r=>r[1]===info.id,1500));muDo(d<=n/2?"pn":"pp")},350);return true}
+  if(f===0x2D42){const x=v[0],t=Date.now();if(!hit&&t-muMine>700){let k=MU.knob;if(!k||t-k.t>1900)k=MU.knob={b:stem.music??x,m:0,t0:t};k.t=t;const d=x-k.b;if(Math.abs(d)>Math.abs(k.m))k.m=d;if(d===0&&Math.abs(k.m)>=2&&Math.abs(k.m)<=4&&t-k.t0<3600){const r=k.m>0;MU.knob=null;setTimeout(()=>muDo(r?"kr":"kl"))}}setTimeout(()=>{muVolShow();muLater()});return false}
+  if(f===0x3085&&!MU.busy)MU.stem0=v[0];
+  /* the button with three lines opens the presets, and the amp then reports a preset. The second press closes them, without a message.
+     A turn of the knob in between reports another preset: that is not a press. The guitar preset is put back */
+  if(f===0x3442&&!hit&&v[0]===CH&&info){const t=Date.now();if(t-(MU.preMine||0)<700&&v[1]===info.id)return true;const turn=MU.preT0&&t-MU.preT0<2500&&v[1]!==MU.preId;MU.preT0=t;MU.preId=v[1];
+    if(v[1]!==info.id){clearTimeout(MU.preT);MU.preT=setTimeout(async()=>{if(!link||!MU.on)return;MU.preMine=Date.now();await quiet(link.request(2,0x3442,[CH,info.id],0x3442,r=>r[1]===info.id,1500));MU.preMine=Date.now()},900)}
+    if(!turn)muDo("menu");return true}
   if(f===0x3401&&v[0]===CH&&v[1]===1&&MU.jack===0){MU.jack=1;setTimeout(()=>muMode(false,"Guitar plugged in. Music mode is off"),300)}
   if(f===0x3401&&v[0]===CH)MU.jack=v[1];
   return false}
@@ -5409,7 +5410,7 @@ async function muMode(on,msg){if(MU.busy||!link||on===MU.on)return;
     finally{MU.busy=false}if(!link)return;MU.on=true;MU.stemN=0;MU.knob=null;muShow();if(opt.mu.pre!=="jbl")muSend(muWant());if(opt.mu.pre==="auto"&&opt.mu.uses.live)muLive(true);toast("Music mode is on")}
   else{const r=await muBack();toast(msg||(r.every(x=>x[1])?"The amp is back to normal":"Something did not go back. See Back to JBL setup"),!r.every(x=>x[1]))}}
 /* put back what was there before, and check each part */
-async function muBack(){muLive(false);MU.busy=true;MU.on=false;clearTimeout(MU.stemT);clearTimeout(MU.preT);clearTimeout(muLT);muShow();const s=MU.save||(isDemo?null:muSaved()),r=[["Knob and buttons",true]];MU.save=s;
+async function muBack(){muLive(false);MU.busy=true;MU.on=false;clearTimeout(MU.preT);clearTimeout(muLT);muShow();const s=MU.save||(isDemo?null:muSaved()),r=[["Knob and buttons",true]];MU.save=s;
   try{if(s&&link){if(s.eq)r.push(["Equalizer",await muEqBack()===true]);if(!link)return[["Not connected",false]];
       if(s.stem&&!stem.on)await mixDo(()=>stemPower(true));r.push(["Stem AI",(stem.on||0)===(s.stem||0)]);
       let id=null;const ask=()=>quiet(link.request(2,0x3441,[CH],0x3442,v=>{id=v[1];return v[0]===CH},1500));await ask();if(id!==null&&info&&id!==info.id){await quiet(link.request(2,0x3442,[CH,info.id],0x3442,v=>v[1]===info.id,1500));await ask();if(id===info.id&&ready&&dirty)await useApp(info.id,slotsOf(info))}r.push(["Guitar preset",!!info&&id===info.id])}
@@ -5424,7 +5425,7 @@ let muAsk=null;setInterval(()=>{if(!link||isDemo||!ready||homeHold||muAsk===link
    Reads first, then listens while you press, then tries pause and next and asks what you heard. The report holds the raw messages.
    Name, serial number, address and paired devices are left out. */
 const MUQ=[[2,0x0E01,[255]],[2,0x0E01,[0]],[2,0x0E01,[1]],[1,0x0E02],[1,0x0E7E],[1,0x0E80],[2,0x31C0,[0]],[2,0x31C0,[1]],[2,0x31C0,[2]],[2,0x31C0,[4]],[1,0x31C1],[2,0x31C2,[1,1]],[2,0x31C2,[1,2]],[1,0x2D40],[1,0x2D41],[1,0x2D42],[1,0x2D43],[1,0x2D44],[1,0x2D47],[1,0x0BA1],[1,0x3085],[1,0x3801],[1,0x3805],[1,0x0004],[1,0x000C]];
-const MUS=[["stem1","stem","press","Press STEM AI once","The display shows G, V and O","G  V  O"],["stem2","stem","press","Press STEM AI once more","","G  V  O"],["hold","knob","hold","Hold the big knob down","Until the display shows a volume","\u266a \u25ae\u25ae\u25ae"],["right","knob","right","Turn the big knob right","2 clicks","\u266a \u25ae\u25ae\u25ae\u25ae"],["left","knob","left","Turn the big knob left","2 clicks","\u266a \u25ae\u25ae\u25ae"],["knobp","knob","press","Press the big knob once","",""],["menu","menu","press","Press the button with three lines","Once, short. The display shows a preset","PRESET"],["menut","knob","right","Turn the big knob right","1 click","PRESET"],["menu2","menu","press","Press the button with three lines","Once more, short",""]];
+const MUS=[["hold","knob","hold","Hold the big knob down","Until the display shows a volume","\u266a \u25ae\u25ae\u25ae"],["right","knob","right","Turn the big knob right","2 clicks","\u266a \u25ae\u25ae\u25ae\u25ae"],["left","knob","left","Turn the big knob left","2 clicks","\u266a \u25ae\u25ae\u25ae"],["menu","menu","press","Press the button with three lines","Two times","PRESET"]];
 /* our own drawing of the top of the amp: the places and symbols are as on the BandBox Solo */
 function muPanel(on,act,txt){
   const h=k=>k===on?' class="pt"':"",f=k=>k===on?"#ff7a1a":"#2b2f33",c=k=>k===on?"#1a1206":"#e9ecee";
@@ -5459,7 +5460,7 @@ async function muTest(){
     for(const [k,part,act,t,x,scr] of MUS){if(!alive())return;sec=k;let iv;const y=await tap(ok=>{const n=el("b","mutn","Waiting for the amp");show([part,act,scr],t,x,n,but("Done","check",()=>ok("done"),true),but("Skip","arrow-right",()=>ok("skip")));iv=setInterval(()=>{const c=ev();n.textContent=c?"The amp answered":"Waiting for the amp";n.className="mutn"+(c?" on":"")},200)});clearInterval(iv);if(y===null)return;if(y==="done"&&!ev())await wait(500);res[k]=ev()>0;if(y==="skip")res[k]=null}
     const way=heardEq==="main"||heardEq===null?undefined:heardEq;if(heardEq!==null&&way!==opt.mu.eqch&&MU.save&&MU.save.eq)await muEqBack();if(heardEq==="main")delete opt.mu.eqch;else if(heardEq!==null)opt.mu.eqch=heardEq;muKeep();
     const rep="BandBox test "+$("abver").textContent.split(",")[0]+"\n"+Object.entries(res).map(x=>x[0]+":"+(x[1]===null?"skip":x[1]?"yes":"no")).join(" ")+" way:"+heardEq+"\n"+log.map(x=>x.join(" ")).join("\n");MU.report=rep;
-    const N=[["Equalizer",res.eq],["STEM AI",res.stem1||res.stem2],["Knob, turn",res.right||res.left],["Knob, press",res.knobp],["\u2630 button",res.menu||res.menut||res.menu2]],ul=el("ul","muck");for(const[t,y]of N)ul.append(setIcon(el("li",y?"ok":"no",t),y?"check":"x"));
+    const N=[["Equalizer",res.eq],["Knob, turn",res.right||res.left],["\u2630 button",res.menu]],ul=el("ul","muck");for(const[t,y]of N)ul.append(setIcon(el("li",y?"ok":"no",t),y?"check":"x"));
     const ta=el("textarea");ta.value=rep;ta.readOnly=true;ta.setAttribute("aria-label","Report");show("check","Done","Copy the report and paste it to the one who makes the app.",but("Copy the report","copy",async()=>{let ok=false;try{await navigator.clipboard.writeText(rep);ok=true}catch(e){ta.focus();ta.select();ta.setSelectionRange(0,rep.length);try{ok=document.execCommand("copy")}catch(_){}}toast(ok?"Copied":"Hold a finger on the text and choose Copy",!ok)},true),but("Close","x",()=>d.close()));box.querySelector("p").after(ul,ta);
   }catch(e){if(d.open)d.close();if(link===l)toast(e.message||String(e),true)}
   finally{if(link===l&&eqUndo)await quiet(eqUndo());l.receive=inn;MU.test=false;MU.knob=null;MU.stemN=0;if(link===l){if(MU.on)await quiet(l.request(2,0x3085,[MU.stem0||0],0x3085,muAck(),1200));if(info&&MU.on){let id=null;await quiet(l.request(2,0x3441,[CH],0x3442,v=>{id=v[1];return v[0]===CH},1200));if(id!==null&&id!==info.id)await quiet(l.request(2,0x3442,[CH,info.id],0x3442,v=>v[1]===info.id,1200))}
