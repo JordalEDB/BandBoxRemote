@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>BandBox Remote v0.9.0</title>
+<title>BandBox Remote v0.9.1</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -696,6 +696,10 @@ h1,.wm{font:400 24px/1.05 Badge,Georgia,serif!important}.who .wm{font-size:30px!
 @media(max-height:500px) and (orientation:landscape){#hearb{min-height:38px;padding:4px 12px}#hearb small{display:none}.hring{width:120px;height:120px}}
 #hbody[data-s=done] .hact{display:contents}#hbody[data-s=done] .hact .go{position:sticky;bottom:-4px;z-index:2;box-shadow:0 12px 0 8px var(--card)}
 .hrows button{margin:10px 0 2px;min-height:46px}.hchain .pic svg{display:block}.hrows .f-tip{background:#0000;box-shadow:inset 0 0 0 1.500px var(--dim)}
+#qrow{display:grid;grid-template-columns:1fr 1fr;gap:8px;flex:none}#qrow:not(:has(button:not([hidden]))){display:none}#qpage[hidden]{display:none}#qrow button{white-space:normal;font-size:14px;line-height:1.2;min-height:48px;padding:4px 10px}
+#pg{width:min(520px,95vw)}#pg h2{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:0 0 6px}#pgx{flex:none;width:44px;font-size:0;padding:0}#pgx::before{margin:0;width:22px;height:22px}#pgbody{display:grid;gap:10px}#pgbody p{margin:0}
+#pgbody input,#pgbody textarea{width:100%;box-sizing:border-box;border:2px solid var(--line);border-radius:10px;font:600 16px/1.3 inherit;font-family:inherit;background:var(--card);color:var(--ink);margin:0;padding:9px 10px}#pgbody input:focus,#pgbody textarea:focus{border-color:var(--fill)}.pgg{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}.pgn{display:grid;gap:3px;font-size:12.5px;font-weight:600;min-width:0}.pgn input{padding:9px 4px!important;text-align:center}#pgbody .go{color:#fff!important;min-height:50px}
+.pgl{display:flex;align-items:center;gap:8px;color:var(--ink);font-weight:600;padding:8px 0}
 </style>
 </head>
 <body><div id="app">
@@ -703,7 +707,7 @@ h1,.wm{font:400 24px/1.05 Badge,Georgia,serif!important}.who .wm{font-size:30px!
 <header>
  <div class="logo"><img class="ai" alt="BandBox Remote" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImEiIHgxPSIwIiB5MT0iMCIgeDI9IjAiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiM0YTQ1NDEiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMxNjE0MTIiLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0ibSIgZ3JhZGllbnRVbml0cz0idXNlclNwYWNlT25Vc2UiIHgxPSIwIiB5MT0iNjYiIHgyPSIwIiB5Mj0iMTkwIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNmZjlhM2MiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNlMjU2MWEiLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0icyIgeDE9IjAiIHkxPSIwIiB4Mj0iMCIgeTI9IjEiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iI2Y0ZjFlYyIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2E5YTQ5ZCIvPjwvbGluZWFyR3JhZGllbnQ+PHJhZGlhbEdyYWRpZW50IGlkPSJvIiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSIgY3g9IjI1MCIgY3k9IjM3MiIgcj0iMTc4Ij48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNmZjlhM2MiLz48c3RvcCBvZmZzZXQ9Ii40NSIgc3RvcC1jb2xvcj0iI2UyNTYxYSIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzRhMjQxMyIvPjwvcmFkaWFsR3JhZGllbnQ+PC9kZWZzPjxyZWN0IHdpZHRoPSI1MTIiIGhlaWdodD0iNTEyIiByeD0iMTEyIiBmaWxsPSJ1cmwoI2EpIi8+CjxnIGZpbGw9Im5vbmUiIHN0cm9rZT0idXJsKCNtKSIgc3Ryb2tlLXdpZHRoPSIzMyI+PHBhdGggZD0iTTIwMyAxNzhhNzUgNzUgMCAwIDEgMTA2IDAiLz48cGF0aCBkPSJNMTU1IDEzMGExNDMgMTQzIDAgMCAxIDIwMiAwIi8+PC9nPgo8cGF0aCBkPSJNOTYgMjAySDQxNkw0NTIgMjM4VjQwNEw0MTYgNDQwSDk2TDYwIDQwNFYyMzhaIiBmaWxsPSIjMGIwYTA5IiBzdHJva2U9InVybCgjcykiIHN0cm9rZS13aWR0aD0iMTciIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KPGcgZmlsbD0idXJsKCNzKSI+PGNpcmNsZSBjeD0iMTI2IiBjeT0iMjU4IiByPSIyMiIvPjxjaXJjbGUgY3g9IjE5NCIgY3k9IjI1OCIgcj0iMjIiLz48Y2lyY2xlIGN4PSIyNjIiIGN5PSIyNTgiIHI9IjIyIi8+PC9nPjxnIHN0cm9rZT0iIzBiMGEwOSIgc3Ryb2tlLXdpZHRoPSI5Ij48cGF0aCBkPSJNMTI2IDI1OGwtMTAtMTlNMTk0IDI1OHYtMjJNMjYyIDI1OGwxMS0xOCIvPjwvZz48Y2lyY2xlIGN4PSIzODQiIGN5PSIyNTgiIHI9IjE3IiBmaWxsPSIjMjVkMzY2Ii8+CjxwYXRoIGQ9Ik04OCAyOTZINDI0IiBzdHJva2U9InVybCgjcykiIHN0cm9rZS13aWR0aD0iOSIvPgo8ZyBzdHJva2U9InVybCgjbykiIHN0cm9rZS13aWR0aD0iMjEiPjxwYXRoIGQ9Ik0xMDYgMzE4djk4TTE0MiAzMTh2OThNMTc4IDMxOHY5OE0yMTQgMzE4djk4TTI1MCAzMTh2OThNMjg2IDMxOHY5OE0zMjIgMzE4djk4TTM1OCAzMTh2OThNMzk0IDMxOHY5OCIvPjwvZz48L3N2Zz4K"></div>
  <div><h1>BandBox Remote</h1><div id="status" role="status">Not connected</div></div>
- <div id="bat" role="img" hidden><i><u></u></i><b></b></div><div class="stamp">v0.9.0<br>2026-12-25 01:22</div><button id="cview" hidden><span id="cvt">Auto</span></button><button id="infob" aria-label="Info mode" aria-pressed="false">Info</button><button id="menu" aria-label="Settings">Settings</button>
+ <div id="bat" role="img" hidden><i><u></u></i><b></b></div><div class="stamp">v0.9.1<br>2026-12-25 01:41</div><button id="cview" hidden><span id="cvt">Auto</span></button><button id="infob" aria-label="Info mode" aria-pressed="false">Info</button><button id="menu" aria-label="Settings">Settings</button>
 </header>
 <button id="mon1" aria-live="polite" title="Tap to ping the amp" hidden><i id="led"></i><span id="mtext">Tap to ping the amp</span><b id="mms"></b></button>
 <div class="pre" id="pre" hidden><button id="inb" aria-label="Choose instrument"></button><button id="prev" aria-label="Previous preset">‹</button><select id="preset" aria-label="Preset"></select><button id="next" aria-label="Next preset">›</button><button id="save">Save</button></div>
@@ -739,7 +743,7 @@ h1,.wm{font:400 24px/1.05 Badge,Georgia,serif!important}.who .wm{font-size:30px!
   <div id="chips" role="group" aria-label="Style"></div>
   <p id="qnone" role="status" hidden></p>
   <div id="list"></div>
-  <button id="qon" hidden>Search all songs online</button><p id="qinfo" hidden>Your search text goes to Apple's open music search. Songs outside our library get an estimated sound.</p>
+  <div id="qrow"><button id="qon" hidden>Search all songs online</button><button id="qpage" hidden>Settings from a web page</button></div><p id="qinfo" hidden>Your search text goes to Apple's open music search. Songs outside our library get an estimated sound.</p>
  </section>
  <section id="t-mixer" hidden>
   <button id="mixset" aria-expanded="true"><span class="dot"></span><b></b></button><div id="mdraw">
@@ -832,12 +836,15 @@ h1,.wm{font:400 24px/1.05 Badge,Georgia,serif!important}.who .wm{font-size:30px!
 <div class="why"><p><b>Why it is set like this:</b> <span id="rgw"></span></p><p><b>On your guitar:</b> <span id="rgg"></span></p><p id="rgfit"></p></div>
 <div id="rgc" role="group" aria-label="Signal chain, in order"></div><div id="rgd"></div><p id="rge"></p><button class="go" id="rguse">Use this sound</button><div id="rgh" hidden><button id="rgmatch">Match my guitar to the song</button><button id="rgdel">Delete it</button></div></dialog>
 <dialog id="hear"><h2><span id="htt"></span><button id="hx" aria-label="Close">Close</button></h2><div id="hbody"></div><input type="file" id="hfile" accept="audio/*,video/*" hidden></dialog>
+<dialog id="pg"><h2><span>Settings from a web page</span><button id="pgx" aria-label="Close">Close</button></h2><div id="pgbody"></div></dialog>
 <dialog id="ps"><h2><span id="pst"></span><button id="psx" aria-label="Close">Close</button></h2><div id="psl"></div><button id="pssave">Save my settings now</button></dialog>
 <dialog id="abt"><h2>About BandBox Remote</h2>
 <p>Controls the sound of a JBL BandBox Solo over Bluetooth. Made by Jordal EDB. Unofficial, not affiliated with JBL.</p>
 <p>Presets are saved in the amp, so you can start on one device and continue on another.</p>
 <p>The name shows the gear a sound resembles. Brand names belong to their owners, who have no part in this app.</p>
 <p>Based on the open source project BandBox Studio. Stem AI commands come from Bandbox Stagehand. Both use the MIT license. Title font: DM Serif Display (SIL Open Font License). Icons: Lucide (ISC License).</p>
+<p>Part of the song search is the <a href="https://guitartoneadapt.com/guitar-tone-dataset/" target="_blank" rel="noopener noreferrer">Guitar Tone Dataset</a> by GuitarToneAdapt, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>. Changes: only entries with sources are used, texts are shortened, and the settings are converted to the models in the BandBox. GuitarToneAdapt has not approved this app.</p>
+<h3>v0.9.1, 25 Dec 2026</h3><ul><li>669 more songs in the search, from the open Guitar Tone Dataset by GuitarToneAdapt. Each one shows how many sources it has</li><li>Settings from a web page: paste the text or type the knobs, and the app turns them into a sound for the BandBox</li><li>Electric by Madrugada is in the library</li></ul>
 <h3>v0.9.0, 25 Dec 2026</h3><ul><li>Listen to a song is automatic: the app hears if the guitar is electric or acoustic. You can still choose, and correct it afterwards</li><li>The result suggests the guitar, the model, the pickup and the tuning. Each line shows if it was heard, is from our notes on the song or the artist, or is a suggestion</li><li>One tap sets the tuner in the amp to the tuning of the song</li><li>Songs in the library show the same facts</li></ul>
 <h3>v0.8.4, 25 Dec 2026</h3><ul><li>Listen to a song on iPhone and iPad: Song from this phone also takes a screen recording. The sound is clean, but the whole band is in it</li><li>Listen to a song on a PC: new choice, Song on this PC. The browser records 20 seconds straight from a tab, without a microphone</li><li>The app lets go of every recording when the sound is measured</li></ul>
 <h3>v0.8.3, 25 Dec 2026</h3><ul><li>Start page: when you use your own photo, a button on the picture brings back the original one. Tap again within 10 seconds to undo</li></ul>
@@ -1149,7 +1156,7 @@ function bar(name,o,on){
 }
 const pusher=fn=>{let n=null,b=false;return async v=>{n=v;if(b)return;b=true;while(n!==null&&link){const x=n;n=null;await guard(()=>fn(x))}n=null;b=false}};
 const ordered=()=>[...presets.filter(x=>x.id>=51),...presets.filter(x=>x.id<51)];
-function setDirty(d){dirty=d;if(!d)setBase();const own=info&&info.id>=51,b=$("save");b.disabled=!ready||!info||!d;b.textContent=!d?"Saved":own?"Save":"Save as";document.title=(d?"* ":"")+"BandBox Remote v0.9.0";if(!d)savedSlots=info?slotsOf(info):null;remember()}
+function setDirty(d){dirty=d;if(!d)setBase();const own=info&&info.id>=51,b=$("save");b.disabled=!ready||!info||!d;b.textContent=!d?"Saved":own?"Save":"Save as";document.title=(d?"* ":"")+"BandBox Remote v0.9.1";if(!d)savedSlots=info?slotsOf(info):null;remember()}
 let tab="sound",tabWas=tab;
 function showTab(){document.body.dataset.tab=tab;for(const b of $("nav").children){if(!b.dataset.t)continue;const on=b.dataset.t===tab;b.setAttribute("aria-selected",on);$("t-"+b.dataset.t).hidden=!on||!link||!info||homeHold}showInfo();if(tab==="sounds"&&!$("list").children.length&&!$("q").value)showLib();
   showChain();
@@ -1872,7 +1879,8 @@ Rockabilly slap|country|BM 46,42,55,66;pe 115,8,32;rv 0,28,20|Hollow body, bridg
 Celtic pub acoustic|acoustic|AC 0,34,46,62;cp 80,4,45,20;rv 4,34,20|Acoustic with pickup|Bass down so fast strumming stays clear in a loud room.
 Ambient clouds|ambient|JC 28,46,50,60;cp 74,6,45,28;sw 640,52,24,45,40;rv 28,90,55|Any, volume swells|Delay into a huge reverb. The order makes one long cloud.`).map(r=>({name:r[0],g:r[1],tone:r[2],guitar:r[3],why:r[4]}));
 /* songs: title | artist | year | style | setup | guitar | what is known and why it is set like this */
-const SONGS=rows(`Wicked Game|Chris Isaak|1989|fender|TW 28,42,48,60;ae 520,30,24;rv 2,56,46|Strat, bridge and middle, tremolo arm|James Wilsey, Strat into an old Fender Deluxe with its spring reverb and a long soft delay. Clean amp, high reverb.
+const SONGS=rows(`Electric|Madrugada|1999|fender|TW 34,46,52,56;ae 420,26,16;rv 4,48,32|Jazzmaster|Robert Burås played a 1966 Fender Jazzmaster through most of his years in the band, and has been seen with a Fender Twin Reverb and a Boss DD-5 delay. The rig on the record itself is not documented, so the knobs are a starting point. Use Listen to a song to get closer.
+Wicked Game|Chris Isaak|1989|fender|TW 28,42,48,60;ae 520,30,24;rv 2,56,46|Strat, bridge and middle, tremolo arm|James Wilsey, Strat into an old Fender Deluxe with its spring reverb and a long soft delay. Clean amp, high reverb.
 Sultans of Swing|Dire Straits|1978|fender|TW 32,38,55,62;cp 82,3,45,20;rv 0,32,22|Strat, bridge and middle, fingers|Mark Knopfler, Strat and a Fender combo. The snap comes from fingers, so the amp stays clean.
 Money for Nothing|Dire Straits|1985|rock|PL 70,38,78,56;tw 85,6,44,46;gt 40,55|Humbucker, fingers|Known for a nasal, wah-like Mid. A wah that hardly moves gives the same hump here.
 Brothers in Arms|Dire Straits|1985|rock|PL 60,48,64,42;pe 460,28,18;rv 12,64,30|Neck humbucker, volume swells|Low Treble and a volume pedal feel. Long reverb carries the notes.
@@ -2029,6 +2037,679 @@ Under Pressure (bass)|Queen and David Bowie|1981|bass|SB 0,56,56,50;cp 78,4,38,2
 Come Together (bass)|The Beatles|1969|bass|BA 36,66,58,30|Bass, fingers or soft pick|Dark and muted.
 Seven Nation Army (bass line)|The White Stripes|2003|bass|BA 62,64,56,48;pd 40,40,78|Bass|For a bass player. The record used guitar with an octave pedal.
 Billie Jean (bass)|Michael Jackson|1982|bass|SB 0,58,58,46;cp 74,6,34,26|Bass, both pickups|Even and tight, never stopping.`).map(r=>({name:r[0],artist:r[1],year:r[2],g:r[3],tone:r[4],guitar:r[5],why:r[6],song:true}));
+/* ---------- open data: Guitar Tone Dataset by GuitarToneAdapt (https://guitartoneadapt.com/guitar-tone-dataset/), CC BY 4.0 ----------
+   Changed: entries without sources and songs we already have are left out, texts are shortened, and amp, knobs and effects are converted to this amp.
+   name | artist | decade | style | our tone | guitar | pickup | amp on the record | effects | how well sourced in % | number of sources */
+const OPEN=rows(`Down|311|1990s|rock|RC 70,60,60,70;rv 0,30,8|PRS CE24 (early 90s, alder body, maple neck, rosewood board)|Bridge pickup|Mesa/Boogie Dual Rectifier (early 90s, rackmount version)||80|2
+Off the Heezay|A Trust Unclean|2010s|metal|RC 90,60,45,70;gt 56,74;rv 0,27,5||Bridge pickup||noise gate|56|2
+Flick of the Switch|AC/DC|1980s|rock|PL 60,60,70,70|Gretsch G6131MY Malcolm Young Signature|Bridge pickup|Marshall Super Bass 100 (model 1992, late 60s/early 70s, cranked, no master volume)||80|2
+Hells Bells|AC/DC|1980s|rock|J8 55,55,65,60;cp 78,5,45,25;pd 16,50,86;rv 0,27,5|1970 Gibson SG Standard|Bridge pickup|Late-’70s Marshall 2203 JMP 100-watt head with Marshall 4x12 cabinet loaded with|boost, compression|80|3
+Rock 'N' Roll Damnation|AC/DC|1970s|rock|PL 60,60,70,70|Gibson SG Standard (circa mid-1970s, likely 1968-1971 model)|Bridge pickup|Marshall Super Lead 1959 100-watt head with Marshall 4x12 cabinet||80|1
+T.N.T. (solo)|AC/DC|1970s|rock|PL 65,45,55,55|Gibson SG Standard (early 1970s, likely 1970-1973 model)|Bridge pickup|Marshall Super Lead 1959 (100-watt, non-master volume, late 60s/early 70s Plexi)||60|3
+Dr. Seuss Is Dead|Acid Bath|1990s|metal|J8 70,60,50,55;rv 0,30,8||bridge humbucker (EMG 81, active)|Marshall JCM900 Dual Reverb 100W OR Randall head (era sources conflict)|distortion, wah|65|3
+Graveflower|Acid Bath|1990s|metal|J8 70,60,50,55;rv 0,30,8||bridge humbucker (EMG 81, active)|Marshall JCM900 Dual Reverb 100W OR Randall head (era sources conflict)|distortion, wah|65|3
+Scream of the Butterfly|Acid Bath|1990s|metal|J8 25,55,55,60;rv 0,37,15||bridge humbucker (EMG 81, active)|Marshall JCM900 Dual Reverb 100W OR Randall head (era sources conflict)|reverb|65|3
+The Blue|Acid Bath|1990s|metal|PL 85,65,45,70;rv 0,27,5|Kramer Voyager|Bridge pickup|Marshall 1960B 4x12 Cabinet|distortion, reverb|80|3
+Dream On|Aerosmith|1970s|rock|PL 40,50,60,60;rv 0,37,15||bridge humbucker / P-90|Cranked vintage Marshall Plexi / Super Lead|distortion|78|3
+Sweet Emotion|Aerosmith|1970s|rock|PL 50,50,65,60;rv 0,32,10||bridge humbucker / P-90|Cranked vintage Marshall Plexi / Super Lead|talk-box, distortion|78|3
+Walk This Way|Aerosmith|1970s|rock|PL 50,40,75,60;rv 0,27,5||bridge humbucker / P-90|Cranked vintage Marshall Plexi / Super Lead|distortion|78|3
+Atba'a Al-Namrood|Al-Namrood|2010s|metal|RC 85,55,45,70;rv 0,27,5||Bridge pickup|||56|2
+I'm In a Hurry (And Don't Know Why)|Alabama|1990s|country|TW 12,65,50,55||Unknown|||90|2
+Dirt|Alice in Chains|1990s|metal|J8 55,50,65,65;rv 0,24,4|G&L Rampage|Bridge pickup|Marshall JCM800 2203 (Bogner-modded), Mesa/Boogie Dual Rectifier (prototype), Bogner Fish||80|4
+I Stay Away|Alice in Chains|1990s|rock|RC 65,55,75,70;ch 24,30,30;rv 0,34,12|G&L Rampage|Bridge pickup|Bogner Fish Preamp into power amp (likely VHT or Marshall), possibly layered with|chorus, reverb|80|3
+I Stay Away (solo)|Alice in Chains|1990s|rock|PL 65,55,70,70;rv 0,34,12|Gibson Les Paul Custom (early 90s, likely black finish)|Bridge pickup|Marshall Super Lead 100/50-watt convertible (1988, 6L6 tubes, modded by Mike Moran)|wah, reverb (amp/plate)|56|3
+Love, Hate, Love|Alice in Chains|1990s|rock|RC 40,60,65,65;ch 24,30,30;rv 0,32,10|G&L Rampage (Jerry Cantrell's original, maple neck, single humbucker)|Bridge pickup|Bogner Fish preamp into a VHT Classic power amp|chorus, reverb|56|3
+Man in TheBox (solo)|Alice in Chains|1990s|rock|J8 70,50,75,65;rv 0,32,10|Gibson Les Paul Studio|Bridge pickup|Marshall JCM800 2203 (Bogner-modded), possibly blended with Bogner Fish preamp and|wah, reverb|60|3
+Nutshell|Alice in Chains|1990s|rock|AC 0,55,55,60;rv 0,40,18|Guild JF-55 acoustic|Piezo (acoustic under-saddle pickup)|Likely direct-in or acoustic preamp (studio); no evidence of electric amp used for studio|reverb|80|2
+Nutshell (solo)|Alice in Chains|1990s|rock|J8 35,55,60,60;rv 0,37,15|Gibson Les Paul Studio|Neck pickup|Marshall JCM800 2203 (Bogner-modded, studio recording)|reverb|80|3
+Rooster (solo)|Alice in Chains|1990s|rock|RC 70,60,65,60;pe 360,24,20;rv 0,37,15|G&L Rampage|Neck pickup|Bogner Ecstasy (primary studio amp for Dirt-era solos, as per multiple sources)|wah, delay, reverb|56|3
+Sunshine|Alice in Chains|1990s|metal|PL 12,65,55,50||Unknown|Ampeg SVT2 (live/studio era) — exact model for 'Sunshine' unknown||80|6
+We Die Young|Alice in Chains|1990s|metal|J8 80,60,60,70;rv 0,27,5|1985 G&L Rampage|Bridge pickup|Marshall JCM800 (modified by Bogner), possibly blended with Bogner Fish preamp and Scholz||80|4
+Dear Maria, Count Me In|All Time Low|2000s|punk|J8 75,60,60,70;rv 0,30,8|Gibson SG Standard|Bridge pickup|Budda Superdrive Series II 30W Combo Amp||80|1
+Never Meant|American Football|1990s|rock|TW 15,45,55,70;rv 0,37,15||neck/middle (bright, chimey clean)|Clean amp (bright, sparkling) — the tuning does the work|reverb|77|3
+CAFO|Animals as Leaders|2000s|metal|RC 75,35,55,60;rv 0,30,8||bridge (8-string, tight & articulate)|Fractal Axe-FX (Friedman BE model) into a Port City power section — 8-string|distortion|79|3
+Animals|Architects|2020|metal|RC 75,50,60,65;gt 56,74;pd 16,50,86;rv 0,32,10||Active/high-output humbuckers|Peavey 5150 Block Letter (Mesa Dual Rectifier / Kemper live)|Maxon OD808 overdrive, High-gain amp: Peavey 5150, Boss NS-2 noise gate, Strymon Big Sky 'Cloud'|85|2
+505 (solo)|Arctic Monkeys|2000s|rock|AC 0,60,70,65;pe 360,24,20;rv 2,47,25|Fender Bronco|Neck pickup|Selmer Zodiac (crocodile-skin) and/or 1960s Magnatone|delay, reverb|80|5
+Body Paint (solo)|Arctic Monkeys|2010s|rock|TW 45,55,65,60;pd 62,48,78;rv 2,44,22|Gibson Les Paul Deluxe|Neck pickup|Fender 'Silverface' Twin Reverb (1972-1976)|distortion, boost, reverb|80|4
+Igra s ognyom|Aria|1980s|metal|PL 65,50,60,65;ep 18;rv 0,30,8||bridge (humbucker, mid-forward)|Marshall-style crunch (classic heavy metal) — Vladimir Holstinin|distortion, phaser|63|2
+Ulitsa Roz|Aria|1980s|metal|PL 65,50,60,65;ep 18;rv 0,30,8||bridge (humbucker, mid-forward)|Marshall-style crunch (classic heavy metal) — with an MXR Phase 9|distortion, phaser|65|2
+Dangerous Woman|Ariana Grande|2010s|rock|PL 45,60,65,65;ch 24,30,30;rv 0,40,18||Bridge pickup||chorus, reverb|80|3
+In Dying Days|As Blood Runs Black|2000s|metal|J8 90,60,45,70|Kiesel Crescent 7|Bridge pickup|Marshall JVM410H||80|2
+Rewrite|Asian Kung-Fu Generation|2000s|rock|TW 55,50,60,65;pd 62,48,78;rv 0,30,8||bridge (bright, driving)|Fender Supersonic (distortion channel) / ’65 Twin Reverb (cleans), boosted|distortion, overdrive|76|3
+Cochise|Audioslave|2000s|rock|J8 85,80,80,70;pe 360,24,20;rv 0,32,10||bridge humbucker (Seymour Duncan Hot Rails)|Marshall JCM800 2205 (50W, overdrive channel) into a Peavey 4x12|distortion, delay, pitch-shifter|80|3
+Like a Stone (solo)|Audioslave|2000s|rock|J8 70,70,75,70;rv 0,37,15||bridge humbucker (Seymour Duncan Hot Rails)|Marshall JCM800 2205 (50W, overdrive channel) into a Peavey 4x12|distortion, pitch-shifter, reverb|80|3
+Show Me How to Live|Audioslave|2000s|rock|J8 85,80,80,70;rv 0,30,8||bridge humbucker (Seymour Duncan Hot Rails)|Marshall JCM800 2205 (50W, overdrive channel) into a Peavey 4x12|distortion, pitch-shifter|80|3
+Buried Alive|Avenged Sevenfold|2010s|metal|RC 12,55,50,70;rv 0,34,12|Schecter Synyster Gates Custom|Neck pickup|EVH 5150 III (clean channel, as used by Synyster Gates in studio for Nightmare album era)|reverb|80|3
+Chapter Four|Avenged Sevenfold|2000s|metal|RC 75,65,65,70;gt 56,74;rv 0,24,4|Schecter Synyster Gates Custom (likely for Synyster) or Schecter|Bridge pickup|Mesa/Boogie Dual Rectifier (highly likely for studio recording on 'Waking the Fallen' era)|noise gate, reverb|80|4
+Clairvoyant Disease (solo)|Avenged Sevenfold|2000s|metal|RC 80,60,50,70;gt 56,74;pe 360,24,20;rv 0,30,8|Schecter Synyster Gates Custom|Bridge pickup|Mesa/Boogie Dual Rectifier|delay, noise gate, reverb|56|2
+Dancing Dead (solo)|Avenged Sevenfold|2000s|metal|RC 75,60,55,65;pe 360,24,20;rv 0,30,8|Schecter Synyster Gates Custom|Bridge pickup|Mesa/Boogie Dual Rectifier|delay, reverb|56|3
+hail to the king|Avenged Sevenfold|2010s|metal|RC 75,60,50,70;rv 0,30,8|Schecter Synyster Gates Custom|Bridge pickup|Bogner Uberschall 120-Watt Tube Guitar Amp Head||80|1
+I Won't See You Tonight, Pt. 1 (solo)|Avenged Sevenfold|2000s|metal|RC 80,55,60,65;pe 360,24,20;rv 0,34,12|Schecter Synyster Gates Custom (likely 2003-2004 model)|Neck pickup|Mesa/Boogie Dual Rectifier (studio recording era)|delay, reverb|56|2
+Second Heartbeat|Avenged Sevenfold|2000s|metal|RC 80,60,60,70;gt 56,74;pd 16,50,86;rv 0,27,5|Schecter Synyster Gates Custom|Bridge pickup|Mesa/Boogie Dual Rectifier Solo Head|overdrive, noise gate, reverb|80|3
+Shattered By Broken Dreams|Avenged Sevenfold|2000s|metal|RC 80,60,55,70;rv 0,30,8|Schecter C-1 Classic (early 2000s, likely stock pickups)|Bridge pickup|Peavey 5150 (studio recording, early 2000s era)||56|2
+Unholy Confessions|Avenged Sevenfold|2000s|metal|RC 85,60,65,70;rv 0,27,5|Gibson Les Paul Custom|Bridge pickup|Bogner Uberschall 120-Watt Tube Guitar Amp Head||80|3
+Welcome to the Family (solo)|Avenged Sevenfold|2010s|metal|RC 85,60,55,70;pd 16,50,86;rv 0,30,8|Schecter Synyster Gates Custom|Bridge pickup|Peavey 5150 head into Orange 4x12 cabinet|overdrive, reverb|80|2
+¿Quién Podrá? (Live) (solo)|Averly Morillo|2010s|rock|PL 60,65,60,70;pe 360,24,20;rv 0,42,20||Bridge pickup||delay, reverb|80|1
+Everybody Talks|Ax and the Hatchetmen|2010s|rock|BM 50,60,65,70;cp 78,5,45,25;ch 24,30,30;pe 360,24,20;rv 0,42,20|Fender Stratocaster Electric Guitar|Position 4 (neck + middle)|Supro Keeley Custom 1x12 Combo|compression, delay, reverb, chorus|80|1
+The Thrill Is Gone (solo)|B.B. King|1960s|blues|TW 30,30,60,60;rv 0,34,12||neck/bridge blend (warm, vocal)|Clean amp with light natural breakup (B.B. used Gibson LP-1/LP-2; a clean Fender works)|reverb|78|3
+Feel Like Makin Love|Bad Company|1970s|rock|VD 50,50,60,60;pd 62,48,78;rv 0,32,10||bridge (Les Paul, warm)|Ampeg V-4 / Vox AC30 — warm clean verse into a big crunchy chorus|distortion|72|2
+Just Pretend|Bad Omens|2022|metal|RC 70,50,55,65;gt 56,74;pd 16,50,86;ch 24,30,30;pe 360,24,20;rv 0,37,15||Active humbuckers|Mesa/Boogie Dual Rectifier|High-gain amp: Mesa Dual, Overdrive boost to tighten, Boss NS-2 noise gate, Clean/ambient patch with|85|2
+The Death of Peace of Mind|Bad Omens|2022|metal|RC 75,50,55,65;gt 56,74;pd 16,50,86;pe 360,24,20;rv 0,37,15||Active humbuckers|Mesa/Boogie Dual Rectifier|Mesa Dual Rectifier-style, Overdrive boost, Boss NS-2 noise gate, Subtle delay (~4) & reverb|85|2
+Thrill|BAND-MAID|2010s|metal|MK 75,45,60,65;pd 16,50,86;rv 0,30,8||bridge (PRS humbucker)|Mesa/Boogie Triple Rectifier (Channel 2, Modern mode) — tight high-gain|distortion, overdrive|79|3
+All I Did Was Dream of You (feat. The Marías)|beabadoobee|2010s|rock|TW 40,60,65,65;ch 24,30,30;rv 2,47,25|Squier J Mascis Jazzmaster|Neck pickup||reverb, chorus|80|2
+No Longer Slaves|Bethel Music|2010s|rock|TW 20,45,50,65;pe 360,24,20;rv 2,50,28||neck (bright, clean, ambient)|Clean amp, low gain — dotted-eighth delay + big reverb (Bethel ambient build)|delay, reverb|70|2
+Raise a Hallelujah (Live)|Bethel Music, Jonathan David Helser & Melissa|2010s|rock|TW 40,55,65,65;cp 78,5,45,25;pe 360,24,20;rv 2,47,25|Fender Telecaster|Bridge pickup|Morgan AC-20 Deluxe 2x12 Alnico Blue|delay, reverb, compression|64|2
+Rust (solo)|Black Label Society|2000s|metal|J8 80,60,55,70;pd 16,50,86;pe 360,24,20;rv 0,30,8|Gibson Les Paul Custom|Bridge pickup (EMG 81)|Marshall JCM800 2203 100W head|wah, overdrive, delay, reverb|56|3
+Suicide Messiah|Black Label Society|2000s|metal|J8 85,60,50,70;rv 0,27,5|Sandoval Custom Polka Dot Flying V|Bridge pickup|Wylde Audio Master 100 (Marshall JCM800 circuit, likely 2203ZW signature head) into||80|2
+Black Sabbath|Black Sabbath|1970s|metal|J8 75,40,85,75;pd 16,50,86|1964 Gibson SG Special (nicknamed 'Monkey')|Neck pickup|Laney LA100BL Supergroup head with Laney 4x12 cabinet|boost|80|2
+Planet Caravan|Black Sabbath|1970s|rock|J8 12,65,65,50;rv 2,50,28|Gibson SG Special|Neck pickup|Laney Supergroup LA100BL (early 1970s, as used by Iommi on Paranoid album)|reverb|80|3
+Rat Salad|Black Sabbath|1970s|metal|J8 75,70,70,65;pd 16,50,86|1965 Gibson SG Special ('Monkey')|Bridge pickup|Laney LA100BL (100-watt tube head, early model)|boost|80|4
+War Pigs|Black Sabbath|1970s|metal|J8 55,50,60,65;pd 16,50,86;rv 0,30,8||bridge (SG humbucker)|Modified Laney LA100 BL + Dallas Rangemaster treble booster|treble booster|78|3
+Dammit|blink-182|1990s|punk|J8 85,55,65,70|Gibson Les Paul Standard (studio recording, 1997)|Bridge pickup|Marshall JCM900 (clean channel, gain at 10) blended with Mesa Boogie Dual Rectifier||80|2
+First Date|blink-182|2000s|punk|MK 75,60,60,70;rv 0,30,8|Gibson Tom DeLonge Signature ES-333|Bridge pickup|Mesa Boogie Triple Rectifier (blended with Marshall JCM900 4100 in studio)||80|4
+Stay Together for the Kids|blink-182|2000s|punk|MK 12,60,55,70;rv 0,32,10|Gibson ES-333 Tom DeLonge Signature|Bridge pickup|Mesa/Boogie Triple Rectifier|reverb|56|3
+Call Me|Blondie|1980s|rock|J8 50,60,70,70;rv 0,32,10|Fender Stratocaster|Bridge pickup|Marshall JMP 2203 (likely studio amp for 'Call Me' era, late 1970s/1980)||80|1
+Knockin' On Heaven's Door|Bob Dylan|1970s|rock|AC 0,30,30,30;rv 0,30,8|Martin D-28 Acoustic|N/A (acoustic guitar, no pickup)|None (recorded mic'd acoustic guitar, no amp used)||56|2
+Till It Shines|Bob Seger & The Silver Bullet Band|1970s|rock|TW 35,60,65,65;rv 0,37,15|Gibson Les Paul Standard|Neck pickup|Fender Twin Reverb|reverb|50|2
+Bad Medicine|Bon Jovi|1980s|rock|J8 70,60,65,55;rv 0,34,12||bridge (humbucker, thick)|Marshall JCM800 — fatter, focused 80s arena-rock crunch (Sambora)|distortion, reverb|74|2
+Bed of Roses|Bon Jovi|1990s|rock|J8 65,60,70,65;rv 0,34,12|Ampeg Dan Armstrong Plexi Electric Guitar|Bridge pickup|Marshall JCM2000 Dual Super Lead|reverb|80|3
+Have a Nice Day|Bon Jovi|2000s|rock|RC 70,55,60,60;rv 0,32,10||bridge (humbucker, tight & modern)|Two Diezel Herbert heads (stereo) into Marshall cabs — modern arena high-gain|distortion|72|2
+It's My Life|Bon Jovi|2000s|rock|PL 55,50,60,65;rv 0,32,10||bridge (humbucker)|Marshall crunch + a TALK BOX on the main riff|talk box, distortion|77|3
+Runaway|Bon Jovi|1980s|rock|J8 70,60,65,75;rv 0,34,12|Yamaha SG2000|Bridge pickup|Marshall JCM800 2203||56|2
+Wanted Dead or Alive|Bon Jovi|1980s|rock|J8 25,50,55,65;ch 24,30,30;pe 360,24,20;rv 0,37,15||neck/12-string (clean, ringing)|Clean amp (sparkling American clean) + chorus & delay; electric solo into Marshall JCM800|chorus, delay, reverb|78|3
+You Give Love a Bad Name|Bon Jovi|1980s|rock|J8 60,50,60,65;rv 0,30,8||bridge (humbucker/Super Strat)|Marshall JCM800 (overdriven crunch)|distortion, wah|77|3
+Green Onions|Booker T & the M.G.'s|1960s|blues|BM 30,45,55,70;rv 0,37,15||bridge (bright Tele twang)|Small tweed Fender Harvard, turned up to the edge of breakup|reverb|76|3
+Lounge|Boredline|2010s|rock|TW 30,30,30,35;rv 0,27,5||Unknown|||68|5
+More Than a Feeling|Boston|1970s|rock|PL 60,50,60,65;cp 78,5,45,25;pe 360,24,20;rv 0,34,12||bridge (DiMarzio Super Distortion)|Modified 100W Marshall Super Lead Plexi + Echoplex EP-3 (later Tom Scholz Rockman)|distortion, delay, compression|78|3
+Peace of Mind|Boston|1970s|rock|PL 65,50,60,70;cp 78,5,45,25;pe 360,24,20;rv 0,30,8||bridge (high-output Les Paul)|Marshall (into the power amp, preamp bypassed) — Tom Scholz’s layered "Boston" wall|distortion, compression, delay|75|3
+The Quiet Things That No One Ever Knows|Brand New|2000s|rock|PL 65,60,55,70;pd 16,50,86;rv 0,32,10|Epiphone ES-339 Pro|Bridge pickup|Marshall JMP MKII Super Lead into Matchless ES412 cabinet|overdrive, reverb|60|2
+Can You Feel My Heart|Bring Me the Horizon|2013|metal|J8 65,50,65,65;gt 56,74;pd 16,50,86;pe 360,24,20;rv 0,32,10||Humbuckers (Gibson/Epiphone Les Paul) with|Marshall JCM800 (modded) into Marshall 1960A cabs|Klon Centaur overdrive, Marshall JCM800 amp, Noise gate for tight, Reverb/delay + synth layers|85|2
+Throne|Bring Me The Horizon|2010s|metal|J8 70,50,60,65;rv 0,30,8||bridge (Les Paul humbucker, low-tuned)|Two modded Marshall JCM800s into 1960A 4x12s — low-tuned Les Paul (C / Bb)|distortion|75|2
+On My Soul|Bruno Mars|2010s|rock|TW 35,60,65,65;rv 0,40,18||||reverb|68|1
+Why You Wanna Fight? (solo)|Bruno Mars|2010s|rock|PL 50,65,65,65;rv 2,47,25||||reverb|80|3
+Hand Of Blood|Bullet for My Valentine|2000s|metal|J8 85,60,50,75;rv 0,27,5|ESP LTD EC-1000|Bridge pickup|Marshall JCM2000 TSL 100 Triple Super Lead 3-Channel 100-Watt Guitar Amp Head||80|2
+Waking the Demon|Bullet for My Valentine|2000s|metal|RC 75,45,55,65;gt 56,74;pd 16,50,86|ESP LTD MH-350NT|Bridge pickup|Peavey 5150 (Block Letter) into Mesa Boogie Oversized Cab|overdrive, noise gate|80|3
+Who Was in My Room Last Night?|Butthole Surfers|1990s|rock|PL 75,60,70,70;pd 84,44,74;rv 0,30,8|Gibson Les Paul Standard|Bridge pickup|Marshall amplifier|fuzz, reverb|80|2
+Ingrata|Cafe Tacvba|1990s|rock|PL 45,50,60,65;pe 360,24,20;rv 0,32,10||bridge (bright, driving)|Bright driving amp, medium crunch (band uses modulation + analog delay)|distortion, delay, modulation|63|2
+La Celula Que Explota|Caifanes|1990s|rock|TW 45,50,60,60;pd 62,48,78;pe 360,24,20;rv 0,37,15||bridge/neck (warm, atmospheric)|Fender 65 Deluxe Reverb / Vox AC30 — warm, atmospheric, with delay|distortion, delay|75|2
+Midnight Rendezvous (solo)|Casiopea|1980s|jazz|JC 50,60,70,70;ch 24,30,30;pe 360,24,20;rv 0,40,18|Yamaha SG2000|Bridge pickup|Roland JC-120 Jazz Chorus|chorus, delay, reverb|56|3
+So os Loucos Sabem|Charlie Brown Jr|2000s|rock|PL 40,50,60,65;rv 0,34,12||bridge/neck (bright, warm)|Bright amp, medium crunch (exact rig not documented)|distortion, reverb|60|2
+So Por Uma Noite (solo)|Charlie Brown Jr.|2000s|rock|J8 70,60,70,65;pd 16,50,86;pe 360,24,20;rv 0,37,15|Fender Stratocaster|Bridge pickup|Marshall JCM900 (most commonly used by Marcão in studio and live during early 2000s)|overdrive, delay, reverb|80|1
+Everytime I Die (solo)|Children of Bodom|2000s|metal|J8 80,55,60,75;pd 16,50,86;ch 24,30,30|ESP Alexi Laiho Signature|Bridge pickup|Lee Jackson Perfect Connection GP-1000 preamp into Marshall JCM800 power amp|chorus, boost|60|2
+Speaking With a Ghost|Citizen|2010s|rock|J8 12,60,65,65;rv 0,34,12|Fender Telecaster MIM|Bridge pickup|Marshall JCM800 2210|reverb|80|2
+Feed the Fire|coldrain|2010s|metal|PL 75,50,55,65;gt 56,74;ch 24,30,30;rv 0,30,8||bridge (EMG active, baritone/low)|Orange Rockerverb 100 — ESP Viper baritone with EMG pickups, tight metalcore|distortion, noise gate, chorus|72|2
+Heavy|Collective Soul|1990s|rock|MK 75,65,65,70;tr 0,48,50,32;rv 0,32,10|PRS McCarty Archtop|Bridge pickup|Mesa/Boogie Triple Rectifier 150W Solo Head|tremolo, distortion|80|3
+Shine|Collective Soul|1990s|rock|TW 60,60,60,65;rv 0,40,18|Rickenbacker|Bridge pickup|Fender Twin Reverb (likely silverface, studio recording)|reverb|80|2
+Annalise|Computer|2010s|rock|TW 30,30,30,35;rv 0,27,5|||||80|10
+Reckless Love|Cory Asbury|2010s|rock|TW 15,40,50,65;pe 360,24,20;rv 2,52,30||neck (bright, clean, ambient)|Clean amp (bright) — ambient delay & reverb driven|delay, reverb|76|3
+Mr. Jones|Counting Crows|1990s|rock|TW 35,60,60,65;rv 0,34,12|Epiphone Casino|Neck pickup|Fender 'Narrow Panel Tweed' Champ 5F1 (1956-1958)|reverb|80|1
+White Room|Cream|1960s|rock|PL 60,60,70,50;rv 0,30,8||neck (tone rolled to 0 — "woman tone")|Marshall 50W head + 4x12 (25W Greenbacks) — all controls on 10|wah|78|3
+Bad Moon Rising|Creedence Clearwater Revival|1960s|rock|TW 25,45,55,70;tr 0,48,50,32;rv 0,37,15||bridge (bright jangle)|Kustom 200A4 (built-in vibrato + fuzz circuit) — modern stand-in: Fender Twin Reverb|tremolo, reverb|76|3
+Have You Ever Seen the Rain|Creedence Clearwater Revival|1960s|rock|TW 20,50,60,65;tr 0,48,50,32;rv 0,37,15||bridge (bright jangle)|Kustom 200A4 (built-in vibrato + fuzz circuit) — modern stand-in: Fender Twin Reverb|reverb, tremolo|76|3
+Cold (solo)|Crossfade|2000s|rock|RC 75,60,55,70;pe 360,24,20;rv 0,34,12||Bridge pickup|Mesa/Boogie Dual Rectifier, ENGL Powerball, or Line 6 Vetta II|delay, reverb|60|2
+Omen|Crossfaith|2010s|metal|RC 75,50,55,65;gt 56,74;rv 0,30,8||bridge (high-output, downtuned)|Blackstar high-gain (Zemaitis guitars) — tight metalcore + electronic|distortion, noise gate|62|2
+Repulsive In It's Splendid Beauty (solo)|Crowbar|1990s|metal|RC 85,75,50,60;rv 0,27,5||Bridge pickup|Randall RG100 solid state amplifier|distortion, reverb|56|1
+Live and Learn|Crush 40|2000s|metal|PL 65,50,60,65;rv 0,32,10||bridge (ESP GL "SONIC", bright & tight)|Line 6 POD Pro (amp sim), fed via a VHT Valvulator I tube buffer|distortion, whammy|78|3
+Unfamiliar|Currents|2010s|metal|RC 90,60,45,70;gt 56,74;rv 0,27,5|Ibanez RGD71AL 7-string|Bridge pickup|JST Toneforge Guilty Pleasure (amp modeler plugin)|noise gate, reverb|80|2
+Falsos Sentimientos (solo)|DannyLux|2010s|rock|AC 0,55,60,65;rv 2,47,25||Piezo pickup (acoustic bridge)||reverb|80|1
+Heroes|David Bowie|1970s|rock|PL 60,50,60,60;pd 84,44,74;rv 0,37,15||neck/bridge (sustained feedback)|Hiwatt (with Hiwatt cabs) — feedback-driven sustain|fuzz, reverb|74|3
+Suffragette City|David Bowie|1970s|rock|PL 60,50,70,65;rv 0,30,8||bridge (Les Paul Custom)|Marshall Major "The Pig" (200W) — cranked|wah|74|3
+Ziggy Stardust|David Bowie|1970s|rock|PL 55,50,70,60;rv 0,30,8||bridge (Les Paul Custom)|Marshall Major "The Pig" (200W) — cranked|wah|76|3
+Comfortably Numb (Live at Pompeii 2016) (solo)|David Gilmour|2010s|rock|PL 60,65,75,70;cp 78,5,45,25;pd 84,44,74;pe 360,24,20;rv 0,37,15|Fender Custom Shop David Gilmour Signature Stratocaster (Black Strat)|Bridge pickup|Hiwatt DR504 Custom 50 Head with WEM 4x12 cabinet (Live at Pompeii 2016)|compression, boost, fuzz, delay, reverb|80|3
+Titanium (feat. Sia)|David Guetta|2010s|rock|TW 30,25,25,35;cp 78,5,45,25;pe 360,24,20;rv 0,27,5|No guitar used; riff is a synth/sample|N/A|No amp used; processed via software plugins|compression, digital delay, digital reverb, sidechain|80|3
+Riverboat Fantasy|David Wilcox|1970s|blues|TW 12,60,60,70;rv 0,42,20|Gibson ES-335|Neck pickup|Fender Twin Reverb (estimated, based on genre, era, and typical Wilcox setups)|reverb|80|1
+Congratulations|DAY6|2010s|rock|TW 45,50,60,65;pd 62,48,78;rv 0,32,10||bridge (Strat bright + LP warm)|Bright pop-rock (Line 6 Helix) — Fender Strat + Gibson Les Paul twin guitars|distortion|66|2
+Time of Our Life|DAY6|2010s|rock|TW 45,50,60,65;pd 62,48,78;rv 0,32,10||bridge (Strat bright + Les Paul warm)|Bright pop-rock (Line 6 Helix) — twin guitars: Fender Strat + Gibson Les Paul|distortion, reverb|68|2
+You Were Beautiful|DAY6|2010s|rock|TW 40,50,60,65;pd 62,48,78;rv 0,34,12||neck/bridge (Strat chime + LP warmth)|Bright pop-rock (Line 6 Helix) — Fender Strat + Gibson Les Paul twin guitars|distortion, reverb|66|2
+Chto Takoe Osen|DDT|1990s|rock|TW 35,50,60,65;pd 62,48,78;rv 0,34,12||neck/bridge (warm, dynamic)|Bright, warm amp, light-medium crunch (exact rig not documented)|distortion, reverb|55|2
+degreeds centigrade|deadman|2000s|rock|TW 35,30,25,35;rv 0,27,5|||||56|2
+dorisu karano tegami|deadman|2000s|metal|J8 70,55,60,70;rv 0,32,10||Bridge pickup||reverb|56|1
+100|Dean Blunt|2010s|rock|AC 0,55,60,60;rv 2,47,25|Vintage V300 Folk (black, with red pickguard)|Piezo pickup||reverb|80|3
+Story to Tell|Death|1990s|metal|PL 85,60,40,75|Stealth B.C. Rich Chuck Schuldiner Custom|Bridge pickup|Marshall Valvestate 8100||56|2
+Spheres of Madness|Decapitated|2000s|metal|RC 85,55,35,70;gt 56,74;pd 16,50,86|Ibanez RG7620|Bridge pickup|Mesa/Boogie Dual Rectifier|overdrive, noise gate|60|2
+Highway Star|Deep Purple|1970s|metal|PL 55,80,50,70;pd 16,50,86;pe 360,24,20;rv 0,32,10||bridge/neck (Strat single-coils)|Marshall Major (with Vox AC30-style character) + treble booster + tape echo|treble booster, delay|77|3
+Battle-Axe|Deftones|2000s|metal|RC 85,60,45,65;gt 56,74;rv 0,27,5|ESP Stef B-7|Bridge pickup|Fractal Axe-Fx II (amp modeling), Engl Tube Poweramp E850/100, Orange 4x12 cabinets|noise gate, reverb|80|2
+Change (In the House of Flies)|Deftones|2000s|rock|VD 12,60,60,65;pe 360,24,20;rv 0,34,12|ESP Viper VP-200|Bridge pickup|Vox AC30 Guitar Combo Amp|delay, reverb|80|2
+Diamond Eyes|Deftones|2010s|metal|RC 80,60,50,65;rv 0,27,5|ESP LTD SC-608B Stephen Carpenter Signature 8-string Baritone|Bridge pickup|Fractal Audio Axe-Fx II||80|3
+Digital Bath|Deftones|2000s|metal|PL 70,60,55,65;pe 360,24,20;rv 0,34,12|ESP Stef B-7|Bridge pickup|Marshall JMP-1 Preamp into Marshall 9200 Power Amp (studio recording era setup)|delay, modulation, reverb|80|4
+Entombed|Deftones|1990s|metal|PL 80,60,50,65;pd 84,44,74;rv 0,24,4|ESP Stephen Carpenter Signature 7-string|Bridge pickup|Marshall JMP-1 MIDI Preamp into Marshall EL34 100/100 Power Amp|fuzz|80|2
+Hole In the Earth|Deftones|2000s|metal|PL 80,60,50,65;ch 24,30,30;rv 0,30,8|Fender Stratocaster|Bridge pickup|Orange Thunderverb 50 or Orange Dual Terror|chorus, reverb|80|3
+Kimdracula|Deftones|2000s|metal|RC 85,60,45,65;gt 56,74;rv 0,27,5|ESP Stef B-7|Bridge pickup|Peavey 5150 (original block letter, high-gain tube head, likely with matching 4x12 cab)|noise gate, spring reverb (amp)|56|1
+Minerva|Deftones|2000s|metal|J8 85,60,60,65;rv 0,30,8|ESP Stef B-7|Bridge pickup (EMG 81-7 active humbucker)|Marshall JCM800 (hot-rodded, studio recording)||56|4
+My Own Summer (Shove It)|Deftones|1990s|metal|RC 80,65,35,60|ESP Stef B-7|Bridge pickup|Mesa/Boogie Dual Rectifier (Rackmount, Rev F or G, late 1990s studio model)||80|4
+Passenger|Deftones|2000s|metal|PL 85,60,45,65;pd 16,50,86|ESP Stef B-7|Bridge pickup|Marshall JMP-1 Preamp into Marshall power amp (studio, White Pony era)|boost|72|5
+Pink Maggit|Deftones|2000s|metal|RC 85,60,45,65;gt 56,74;pe 360,24,20;rv 0,27,5|ESP Stef B-7|Bridge pickup|Bogner Uberschall (original EL34 model, studio version, not MK2/KT88 live variant)|delay, noise gate, reverb|80|3
+Sleep Walk|Deftones|2010s|metal|RC 85,65,30,60;rv 0,24,4|ESP Stef B-8 8-string|Bridge pickup|Fractal Axe-Fx II (amp modeling), Engl Tube Poweramp E850/100, Orange 4x12 cabinets||80|2
+Manner sind Schweine|Die Arzte|1990s|rock|PL 50,50,60,65;rv 0,30,8||bridge (bright, punchy)|Marshall JMP-1 preamp — bright, bouncy pop-punk crunch|distortion|68|2
+Schrei nach Liebe|Die Arzte|1990s|rock|PL 55,50,60,65;rv 0,30,8||bridge (bright, driving)|Marshall JMP-1 preamp (also ADA MP-1) — bright driving German punk crunch|distortion|72|2
+Hier kommt Alex|Die Toten Hosen|1980s|rock|RC 60,50,60,65;rv 0,30,8||bridge (Les Paul, punchy)|Marshall/Engl-style crunch — faster, harder punk than their anthems|distortion|68|2
+Tage wie diese|Die Toten Hosen|2010s|rock|RC 50,50,60,65;rv 0,32,10||bridge (Les Paul, punchy)|Engl (Powerball / Blackmore / Artist Edition) — edge-of-breakup punk-rock crunch|distortion|72|2
+Noah's Highlight Reel|Dijon|2010s|rock|TW 30,60,65,65;rv 2,44,22||Neck pickup||reverb|56|2
+Freak Scene (Live, Brixton Academy, London, 8 October 1994) (solo)|Dinosaur Jr.|1990s|rock|TW 65,60,65,70;pd 84,44,74;jf 14,40,50,28;rv 0,37,15|Fender Jazzmaster|Bridge pickup|Fender Twin Reverb (early 1970s Silverface, possibly with blackface mod)|fuzz, flanger, reverb|68|5
+Holy Diver|Dio|1980s|metal|J8 75,60,60,70;rv 0,30,8|Gibson Les Paul|Bridge pickup|Marshall JCM800 2203 (likely 100W head, 1982-83 era, with 4x12 cabinet)||80|3
+Brothers in Arms (solo)|Dire Straits|1980s|rock|PL 35,55,65,55;rv 0,42,20||neck/bridge (Les Paul, warm & singing)|Marshall JTM45 into a Laney 4x12 — Gibson Les Paul, fingerstyle, lush ambience|distortion, reverb|75|2
+Heavy Fuel (Live Album Version)|Dire Straits|1990s|rock|J8 55,60,70,65;rv 0,34,12|Pensa-Suhr MK1|Bridge humbucker|Soldano SLO-100 Super Lead Overdrive (live rig, early 1990s)|reverb|56|2
+Sultans of Swing (solo)|Dire Straits|1970s|rock|TW 12,60,45,75;rv 0,37,15|1978 Fender Stratocaster|Position 2 (bridge + middle)|Fender Silverface Vibrolux Reverb|reverb|80|3
+Down with the Sickness|Disturbed|2000s|metal|MK 80,60,30,65;rv 0,27,5||bridge (humbucker, tight)|Mesa/Boogie Triple Rectifier (scooped, high gain)|distortion, wah|79|3
+End of Beginning|Djo|2010s|rock|PL 45,60,65,65;rv 0,42,20|Gibson ES-335|Neck pickup||reverb|80|1
+Agora Hills (solo)|Doja Cat|2010s|rock|PL 40,55,60,65;pe 360,24,20;rv 2,44,22||Likely neck or middle position||delay, reverb|56|2
+In My Dreams|Dokken|1980s|metal|J8 75,60,55,70;pd 16,50,86;rv 0,30,8|ESP Kamikaze (George Lynch signature, custom shop, 1985-86 era)|Bridge pickup|Marshall JCM800 2203 (100W, likely modded, 1980s)|overdrive, reverb|80|3
+In My Dreams (solo)|Dokken|1980s|metal|J8 75,50,50,60;pd 16,50,86;pe 360,24,20;rv 0,32,10|ESP Kamikaze|Bridge pickup|Marshall JCM800 2203 (modded, 100-watt head, Marshall 4x12 cab, 1985-86 studio recording)|overdrive, delay, reverb|80|2
+Dilerim Ki|Dolu Kadehi Ters Tut|2010s|rock|PL 55,60,65,70;rv 0,40,18||Bridge pickup||reverb|80|3
+Babydoll (solo)|Dominic Fike|2010s|rock|TW 40,55,60,70;ch 24,30,30;rv 0,40,18|Fender Stratocaster|Neck pickup||chorus, reverb|80|3
+Heavy Metal (Takin' a Ride) (solo)|Don Felder|1980s|rock|JC 50,60,65,70;jf 14,40,50,28;rv 0,40,18|Fender Stratocaster (likely late 1970s, stock single coils)|Bridge pickup|Roland JC-120 Jazz Chorus|flanger, reverb|80|3
+Night Terror (solo)|Dream Theater|2010s|metal|MK 75,60,55,70;pd 16,50,86;pe 360,24,20;rv 0,32,10|Ernie Ball Music Man John Petrucci Majesty 7|Bridge pickup|Mesa/Boogie JP-2C John Petrucci Signature Head|wah, modulation, delay, boost, reverb|80|3
+Pull Me Under|Dream Theater|1990s|metal|MK 75,55,60,70;pe 360,24,20;rv 0,32,10|Ernie Ball Music Man John Petrucci Signature|Bridge pickup|Mesa/Boogie Mark IIC+|delay, reverb|80|2
+Stream of Consciousness|Dream Theater|2000s|metal|MK 80,60,55,70;pd 16,50,86;ep 18;pe 360,24,20;rv 0,32,10|Music Man John Petrucci Signature Model|Bridge pickup|Mesa/Boogie Mark II C+|overdrive, delay, phaser, reverb|56|2
+The Best of Times (solo)|Dream Theater|2000s|metal|MK 75,60,60,70;pd 16,50,86;ch 24,30,30;pe 360,24,20;rv 0,32,10|Ernie Ball Music Man John Petrucci Signature|Neck pickup (DiMarzio LiquiFire)|Mesa/Boogie Mark IV (studio recording era, 2009)|overdrive, delay, chorus, reverb|80|3
+Ah|Duman|2000s|rock|RC 60,60,70,65;pd 16,50,86;rv 0,34,12|Fender Standard Stratocaster 2-Knob (1983-1984)|Bridge pickup|Peavey Classic 50 Head|overdrive, reverb|80|2
+Senden Daha Guzel|Duman|2000s|rock|PL 45,50,60,65;rv 0,34,12||bridge/neck (warm, dynamic)|Bright alt-rock amp, medium crunch (grunge-influenced; exact rig not documented)|distortion, reverb|58|2
+Enhjørning|Dumdum Boys|2010s|rock|PL 60,60,70,65;rv 0,37,15||Bridge pickup||reverb|56|1
+Epidemic of Hate|Dying Fetus|2000s|metal|RC 90,60,45,70;gt 56,74|ESP Eclipse (early 2000s, likely custom or Standard Series)|Bridge pickup|Peavey 5150 (block letter, original version, studio recording)|noise gate|56|2
+Homicidal Retribution|Dying Fetus|2000s|metal|RC 90,60,45,70;gt 56,74;pd 16,50,86|ESP E-II M-II Neck Thru BLK|Bridge pickup|EVH 5150 III 100-Watt Tube Head|distortion, overdrive, noise gate|80|1
+Praise the Lord (Opium of the Masses)|Dying Fetus|2000s|metal|RC 90,60,45,70;gt 56,74|ESP Eclipse (likely custom, as used by John Gallagher in this era)|Bridge pickup|Peavey 5150 (original block letter, likely studio head)|noise gate|68|2
+Your Treachery Will Die With You|Dying Fetus|2000s|metal|RC 90,60,45,70;gt 56,74|ESP LTD Viper-400|Bridge pickup|Peavey 3120 120W Tube Guitar Amp Head|noise gate|80|2
+Hotel California (solo)|Eagles|1970s|rock|TW 50,55,70,65;ep 18;pe 360,24,20;rv 2,44,22|Fender Telecaster|Bridge pickup|Fender 'Black Panel' Deluxe Amp|delay, phaser, reverb|80|5
+Life in the Fast Lane|Eagles|1970s|rock|BM 50,50,65,65;pd 62,48,78;rv 0,32,10||bridge+middle (Strat #2, bright & gritty)|Tweed Fender Deluxe (5E3), cranked — gritty|distortion|77|3
+So Goes the Story (solo)|Eddie Hazel|1970s|rock|PL 70,65,70,65;pd 84,44,74;pe 360,24,20;rv 0,37,15|Gibson Les Paul Custom (early 1970s, black finish)|Neck pickup|Marshall Super Lead (Plexi, 100-watt, full stack, early 1970s)|fuzz, wah, delay, reverb|80|5
+Do It Again|Elevation Worship|2010s|rock|TW 25,45,50,65;pe 360,24,20;rv 2,50,28||neck (bright, clean, ambient)|Clean amp, low gain (Fender Jazzmaster) — dotted-eighth delay + big reverb|delay, reverb, overdrive|79|3
+Lamento Boliviano|Enanitos Verdes|1990s|rock|TW 40,50,60,65;pd 62,48,78;rv 0,37,15||bridge/neck (bright, warm)|Fender Blackface Deluxe — bright, warm, medium crunch|distortion, reverb|70|2
+Visita|Enjambre|2010s|rock|TW 55,60,70,70;pd 62,48,78;ep 18;pe 360,24,20;rv 0,37,15|Fender Telecaster|Bridge pickup|Fender Super-Sonic 100 Head with Fender Super-Sonic 2x12 Cabinet|overdrive, boost, phaser (occasional), delay (possible, subtle), spring reverb (amp)|80|1
+Cocaine|Eric Clapton|1970s|blues|TW 45,55,60,60;pd 62,48,78;rv 0,32,10||Stratocaster bridge/middle single-coil|Fender / clean-headroom amp, light breakup|overdrive|80|3
+Layla|Eric Clapton|1970s|rock|BM 65,60,70,65;rv 0,27,5|1960 Fender Stratocaster 'Brownie'|Bridge pickup|Fender Champ (1957, tweed, combo, 5W tube amp)||80|4
+Sunshine of Your Love|Eric Clapton|1960s|rock|PL 70,80,80,70;rv 0,27,5||neck humbucker (woman tone)|1966 Marshall Super 100 (JTM45/100, KT66 tubes), normal channel, amp run near its|distortion|80|3
+White Room|Eric Clapton|1960s|rock|PL 70,70,75,70;rv 0,27,5||neck humbucker (woman tone)|1966 Marshall Super 100 (JTM45/100, KT66 tubes), normal channel, amp run near its|wah, distortion|80|3
+Cliffs of Dover (Live)|Eric Johnson|1980s|rock|PL 30,55,50,35;pe 360,24,20;rv 0,32,10|1954 Fender Stratocaster|Bridge pickup|1969 Marshall Model 1959 Super Lead 100-watt head|delay|80|2
+Desert Rose|Eric Johnson|1990s|rock|PL 45,55,60,40;rv 0,32,10|1954 Fender Stratocaster|Position 4 (neck + middle)|100-watt Marshall head (likely Marshall JMP or Super Lead, vintage spec)||80|2
+Manhattan|Eric Johnson|1990s|rock|TW 25,55,50,55;pe 360,24,20;rv 0,37,15||Stratocaster neck/middle single-coil|Fender Twin Reverb (clean rhythm side of his rig)|delay, reverb|78|3
+Trademark|Eric Johnson|1990s|rock|PL 70,50,40,45;pd 16,50,86;pe 360,24,20;rv 0,32,10||neck pickup (smooth violin lead)|1969 Marshall Super Lead 100W (Plexi), both volumes on 10; clean side uses a Fender Twin|overdrive, delay|78|3
+Zap|Eric Johnson|1990s|rock|PL 70,50,45,50;pd 16,50,86;pe 360,24,20;rv 0,32,10||neck pickup (smooth violin lead)|1969 Marshall Super Lead 100W (Plexi), both volumes on 10; clean side uses a Fender Twin|overdrive, delay|78|3
+Not Good Enough for Truth in Cliche'|Escape the Fate|2000s|metal|RC 85,60,45,70;rv 0,30,8|Jackson Pro Series RRT-3 Rhoads|Bridge pickup|Bogner Uberschall 120-Watt Tube Guitar Amp Head||80|1
+Kaikai Kitan|Eve|2020s|rock|RC 60,50,60,65;rv 0,30,8||bridge (bright, tight)|Bright, tight high-gain crunch (exact rig not documented)|distortion|68|2
+Santa Monica|Everclear|1990s|rock|RC 65,60,65,70;rv 0,32,10|Gibson 1960 Les Paul Standard Reissue|Bridge pickup|Mesa/Boogie Dual Rectifier|reverb|80|2
+Santa Monica (solo)|Everclear|1990s|rock|RC 65,60,65,70;rv 0,37,15|Gibson 1960 Les Paul Standard Reissue|Bridge pickup|Mesa/Boogie Dual Rectifier|reverb|80|1
+Decadence Dance|EXTREME|1990s|rock|PL 75,60,70,70;pd 16,50,86;rv 0,30,8|Washburn N3|Bridge pickup (Bill Lawrence L500)|Marshall 1959 Super Lead|overdrive, reverb|80|2
+Popular Monster|Falling in Reverse|2020s|metal|RC 75,55,55,60;gt 56,74;rv 0,27,5||bridge (PRS/active, downtuned)|EVH 5150 III / Mesa Dual Rectifier — PRS Custom 24, tight downtuned|distortion, noise gate|70|2
+Watch the World Burn|Falling in Reverse|2020s|metal|RC 75,55,50,60;gt 56,74;rv 0,27,5||bridge (active/high-output, very low)|Mesa Dual Rectifier / Helix (Treadplate) — DROP G# (very low)|distortion, noise gate|72|2
+I Hope You're Unhappy|Farside|1990s|punk|J8 65,60,65,70;rv 0,30,8|Gibson Les Paul Standard|Bridge pickup|Marshall JCM800||56|2
+All She Wrote|FireHouse|1990s|rock|J8 75,60,55,70;rv 0,32,10|Gibson Les Paul Standard|Bridge pickup|Marshall JCM800 2203 (studio recording, typical for FireHouse's debut album era)|reverb|80|1
+Two Towers|Fit for An Autopsy|2010s|metal|RC 90,60,45,65;gt 56,74;pd 16,50,86|ESP E-II Horizon NT-7B|Bridge pickup|Peavey 6505+|overdrive, noise gate|57|2
+Gone Away|Five Finger Death Punch|2010s|metal|RC 12,55,50,65;rv 0,34,12|Gibson Jason Hook Signature M-4 Sherman Explorer|Neck pickup|Kemper Profiler Rack (profiled from EVH 5150III EL34 or similar high-gain amp)|reverb|80|3
+Surreal (solo)|Flawed Mangoes|2010s|rock|PL 60,60,65,70;pe 360,24,20;rv 2,47,25||Unknown||delay, reverb, modulation|56|3
+Go Your Own Way|Fleetwood Mac|1970s|rock|PL 35,45,55,70;cp 78,5,45,25;pd 16,50,86;pe 360,24,20;rv 0,32,10||bridge/middle (bright Strat)|Hiwatt Custom 100 (clean, mid-rich) / any clean-headroom amp|overdrive, compression, delay|76|3
+GO|FLOW|2000s|rock|RC 65,50,60,65;rv 0,30,8||bridge (high-output, driving)|High-gain, driving (heavily distorted J-rock/punk) — exact rig not documented|distortion|63|2
+Starburster|Fontaines D.C.|2020s|rock|TW 35,50,55,70;pd 62,48,78;pe 360,24,20;rv 0,32,10||single-coil|Fender 68 Custom Twin Reverb (bright switch ON) — Mustang (Hot Rails) / Jazzmaster|distortion, delay, reverb|74|2
+Monkey Wrench|Foo Fighters|1990s|rock|RC 80,60,65,70;rv 0,27,5|Gibson Explorer|Bridge pickup|Mesa/Boogie Dual Rectifier|distortion, reverb|80|3
+The Pretender (solo)|Foo Fighters|2000s|rock|RC 70,45,65,65;rv 0,32,10|Gibson Trini Lopez|Bridge pickup|Mesa/Boogie Dual Rectifier 100W 3-channel Solo Head||80|2
+Times Like These|Foo Fighters|2000s|rock|VD 12,60,65,65;rv 0,34,12|Gibson Trini Lopez (1966, red finish)|Bridge pickup|Vox AC30 (handwired, studio recording)|reverb|80|2
+Cosmik Debris|Frank Zappa|1970s|rock|PL 60,60,70,65;pd 84,44,74;rv 0,32,10|Gibson SG Special (heavily modified, mid-70s spec)|Bridge pickup|Marshall Super Lead (likely 100W, late 60s/early 70s, modded by Zappa's techs)|fuzz, reverb|56|3
+Going Down (solo)|Freddie King|1970s|blues|TW 55,50,65,65;rv 2,50,28|Gibson ES-335|Bridge pickup|Fender Quad Reverb (mid-1970s, silverface, non-drip edge)|reverb|80|3
+All Right Now|Free|1970s|rock|PL 45,50,70,60;rv 0,32,10||bridge/neck (PAF humbuckers, woody mids)|Marshall head + (homemade) cabinet — cranked for natural breakup||77|3
+Parisienne Walkways (solo)|Gary Moore|1970s|blues|PL 65,70,75,65;pd 16,50,86;pe 360,24,20;rv 0,37,15|1959 Gibson Les Paul Standard (ex-Peter Green, aka 'Greeny')|Bridge pickup|Marshall JTM45 head into Marshall 4x12 basketweave cabinet|overdrive, delay, reverb|80|4
+Still Got the Blues (solo)|Gary Moore|1990s|blues|PL 60,50,75,55;pd 16,50,86;rv 0,34,12||neck (PAF humbucker, thick & singing)|Marshall JTM45 Reissue + 1960B cab, boosted by a Marshall Guv’nor (mid boost)|overdrive, reverb|79|3
+Cirice|Ghost|2010s|metal|PL 60,40,65,65;rv 0,30,8||bridge (humbucker, mid-forward)|Marshall + Orange (tube-amp driven) — Gibson RD Artist humbuckers|distortion|75|2
+Mary on a Cross|Ghost|2010s|rock|PL 45,45,65,65;rv 0,32,10||bridge/neck (warm, jangly)|Marshall/Orange, warm medium crunch — Eb STANDARD tuning|distortion, reverb|72|2
+Flying Whales|Gojira|2000s|metal|RC 90,60,45,65|Gibson Les Paul Custom|Bridge pickup|EVH 5150 III (red channel, no boost)||80|2
+L'Enfant Sauvage|Gojira|2010s|metal|RC 75,50,60,65;gt 56,74;pe 360,24,20;rv 0,27,5||bridge humbucker (DiMarzio D Activator)|EVH 5150 III "Stealth" 100W into Mesa/Boogie Rectifier 4x12|distortion, pitch-shifter, delay, noise-gate|78|3
+Silvera|Gojira|2010s|metal|RC 75,50,55,65;gt 56,74;pe 360,24,20;rv 0,30,8||bridge humbucker (DiMarzio D Activator)|EVH 5150 III "Stealth" 100W into Mesa/Boogie Rectifier 4x12|distortion, pitch-shifter, delay, noise-gate|78|3
+Stranded|Gojira|2010s|metal|RC 75,50,55,65;gt 56,74;pe 360,24,20;rv 0,27,5||bridge humbucker (DiMarzio D Activator)|EVH 5150 III "Stealth" 100W into Mesa/Boogie Rectifier 4x12|distortion, pitch-shifter, delay, noise-gate|78|3
+Iris|Goo Goo Dolls|1990s|rock|TW 30,50,55,65;rv 0,37,15||neck/middle (ringing, open)|Matchless HC-30 (loud, chimey) — droning open tuning|reverb|77|3
+Soulshine (solo)|Gov't Mule|1990s|rock|J8 30,65,70,60;rv 0,37,15|Gibson Les Paul Standard|Neck pickup|Soldano SLO-100 Super Lead Overdrive|reverb|68|3
+Whatsername|Green Day|2000s|punk|J8 75,55,75,80;rv 0,34,12|Gibson Les Paul Junior|Bridge pickup|Marshall JCM800 2203 (studio, borrowed from Rob Cavallo for American Idiot sessions)||80|3
+When I Come Around|Green Day|1990s|punk|J8 70,55,70,75;rv 0,24,4|Fender Stratocaster 'Blue'|Bridge pickup|Marshall JCM800 2203 (modded, 'Dookie' mod, studio recording)||80|4
+Highway Tune|Greta Van Fleet|2010s|rock|PL 65,60,70,70;pd 16,50,86;rv 0,32,10|Gibson SG Standard|Bridge pickup|Marshall JMP (likely 1970s model, as used by Jake Kiszka in this era)|boost, reverb|80|2
+Sacred The Thread|Greta Van Fleet|2010s|rock|BM 65,75,75,50;rv 0,30,8|Gibson Les Paul Standard|Bridge pickup|Sears Silvertone 1484 Twin Twelve||80|2
+Safari Song|Greta Van Fleet|2010s|rock|J8 60,60,70,70;rv 0,34,12|1961 Gibson Les Paul SG Standard|Bridge pickup|Marshall DSL100H|reverb|80|4
+The Weight of Dreams|Greta Van Fleet|2010s|rock|PL 70,60,70,70;pd 16,50,86;rv 0,32,10|Gibson Les Paul Standard|Bridge pickup|Marshall Super Lead 1959|boost, reverb|80|2
+When the Curtain Falls|Greta Van Fleet|2010s|rock|PL 60,65,70,70;rv 0,34,12|Gibson Les Paul (SG) Standard with Sideways Vibrola 1961|Bridge pickup|Marshall 1962HW 30W 2x12 Handwired Tube Guitar Combo Amp|reverb|72|3
+Knockin' On Heaven's Door|Guns N' Roses|1990s|rock|J8 60,60,70,65;rv 0,34,12|1959 Gibson Korina Flying V|Bridge pickup|Marshall JCM25/50 2555 Silver Jubilee 100W Head into Marshall 1960BV 4x12 cabinet|reverb|80|4
+Mr. Brownstone (Live)|Guns N' Roses|1980s|rock|J8 70,60,70,65;rv 0,32,10|Gibson Les Paul Standard (Slash, live 1987-1993 era)|Bridge pickup|Marshall JCM2555 Silver Jubilee head with Marshall 1960BV 4x12 cabinet|wah, reverb|80|3
+November Rain (solo)|Guns N' Roses|1990s|rock|J8 75,55,80,70;pe 360,24,20;rv 0,34,12|Kris Derrig '59 Les Paul Standard replica|Neck pickup|Marshall Silver Jubilee 2555 100W Head (studio), Marshall 1960 4x12 with Celestion|delay, reverb|80|4
+Paradise City|Guns N' Roses|1980s|rock|J8 75,55,65,75;rv 0,32,10|1986 Gibson Les Paul Standard|Bridge pickup|Marshall JCM800 2203 head (100W, likely with Marshall 4x12 cabinet, studio recording)||80|3
+Sweet Child O' Mine (solo)|Guns N' Roses|1980s|rock|PL 85,55,75,70;pe 360,24,20;rv 0,27,5|Mid-'80s Kris Derrig '59 Les Paul Standard replica|Bridge pickup|1977 Marshall Super Lead model 1959 (modded 'Superkill')|wah, delay|80|4
+Welcome To The Jungle (solo)|Guns N' Roses|1980s|rock|PL 70,55,75,70;pd 16,50,86;pe 360,24,20;rv 0,27,5|Mid-'80s Kris Derrig '59 Les Paul Standard replica|Bridge pickup|1977 100-watt Marshall Super Lead model 1959 with 'Superkill' modification by Frank Levi|delay, boost|80|5
+Honor Never Dies|Hatebreed|2010s|metal|RC 85,60,50,70;gt 56,74;pd 16,50,86|Gibson Les Paul Standard|Bridge pickup|Mesa/Boogie Dual Rectifier|overdrive, noise gate|72|2
+Pens And Needles|Hawthorne Heights|2000s|rock|J8 80,55,55,70;rv 0,30,8|Gibson SG Standard|Bridge pickup|Electro-Harmonix Sovtek MIG-100||80|3
+Barracuda|Heart|1970s|rock|TW 55,50,60,65;pd 62,48,78;jf 14,40,50,28;rv 0,30,8||bridge (bright)|Music Man head (cranked) with a slow flanger on the gallop|flanger, distortion|77|3
+Crazy On You|Heart|1970s|rock|AC 0,55,65,70;rv 0,34,12|1970s Ovation Legend 1617 Acoustic-Electric|Piezo undersaddle pickup|Direct to console (studio), possible light EQ/comp in mix; no electric amp used for riff|reverb|80|2
+One More Song (Imposter Syndrome)|Heart Attack Man|2010s|punk|J8 75,60,55,70;pd 16,50,86;jf 14,40,50,28;rv 0,32,10||Bridge pickup||overdrive, flanger, reverb|80|1
+Altars of Apostasy|Heaven Pierce Her|2010s|metal|RC 90,60,45,70;gt 56,74;rv 0,27,5||Bridge pickup||noise gate, distortion, reverb|56|3
+Dumb Summer|Helen 55|2010s|rock|TW 35,30,30,35;rv 0,27,5|||||80|10
+Sir This Is A Cutthroat Fashion|Her Words Kill|2000s|metal|RC 85,55,45,70;gt 56,74;rv 0,27,5||Bridge pickup||distortion, noise gate|56|1
+Oceans (Where Feet May Fail)|Hillsong UNITED|2010s|rock|TW 15,40,50,65;pe 360,24,20;rv 2,52,30||neck (bright, clean, ambient)|Clean amp (bright) — the delay & reverb do the work|delay, reverb|79|3
+Hosanna|Hillsong UNITED & Brooke Ligertwood|2000s|rock|TW 35,60,65,65;cp 78,5,45,25;pe 360,24,20;rv 2,47,25|Fender Telecaster|Bridge pickup (Telecaster)||compression, delay, reverb|80|2
+One Way (Live)|Hillsong Worship|2000s|rock|PL 50,60,65,70;pd 16,50,86;pe 360,24,20;rv 0,40,18|TMG Scarlett Nigel Hendroff Signature|Bridge pickup|Quilter Tone Block 200|overdrive, modulation, delay, reverb, volume pedal|80|3
+What A Beautiful Name|Hillsong Worship|2010s|rock|TW 20,45,35,65;pe 360,24,20;rv 2,52,30||neck/bridge (clean, ambient-to-lead)|Clean amp, low drive, ample headroom — big lead with lots of reverb|delay, reverb|78|3
+Singing!|Ho - Kago Tea Time||rock|J8 70,50,60,70;rv 0,37,15|Gibson Les Paul Standard|Bridge pickup|Marshall JCM800||90|4
+Celebrity Skin|Hole|1990s|rock|RC 12,55,65,70;rv 0,32,10|Rickenbacker 360|Bridge pickup|Randall Commander II RG-120 212|reverb|80|1
+Plump|Hole|1990s|rock|J8 75,60,70,65;rv 0,30,8|Fender Stratocaster|Bridge pickup|Marshall JCM900||56|2
+Bckyrd|Hot Mulligan|2010s|punk|TW 12,55,60,70;cp 78,5,45,25;pe 360,24,20;rv 2,44,22|Fender Jazzmaster|Neck pickup|Fender Hot Rod Deluxe|compression, delay, reverb|80|3
+Bckyrd (solo)|Hot Mulligan|2010s|punk|PL 70,60,65,70;ch 24,30,30;rv 0,40,18||Bridge pickup||distortion, chorus, reverb|56|1
+Gans Media Retro Games|Hot Mulligan|2010s|punk|PL 60,60,65,70;cp 78,5,45,25;pd 16,50,86;ch 24,30,30;rv 0,40,18|Reverend Chris Freeman Signature Guitar|Bridge pickup (Railhammer Nuevo 90), bass||overdrive, chorus, compression, reverb|80|4
+It Smells Like Fudge Axe in Here|Hot Mulligan|2010s|punk|TW 70,60,60,70;pd 62,48,78;rv 0,34,12||Bridge pickup||distortion, reverb|56|1
+Take Me to Church|Hozier|2010s|rock|VD 40,50,65,55;pd 62,48,78;pe 360,24,20;rv 0,42,20||neck (humbucker, warm & dark)|Hand-wired Vox AC15 — Eastwood Airline (neck humbucker), ProCo Rat + Memory Man + Holy|distortion, reverb, delay|76|2
+Too Sweet|Hozier|2020s|rock|TW 30,50,70,50;pe 360,24,20;rv 0,37,15||neck/bridge (humbucker, warm)|Fender 65 Deluxe Reverb — semi-hollow / humbucker, clean with subtle breakup|reverb, delay, overdrive|75|2
+I Hate It Too|Hum|1990s|rock|PL 12,60,55,65;rv 0,30,8|Fender Jazzmaster|Neck pickup|Orange OR120 head into Orange 4x12 cabinet (studio recording, 1995)|reverb|56|3
+Spoiler|Hyper|2010s|rock|J8 75,55,50,70;cp 78,5,45,25;ch 24,30,30;rv 0,32,10||||distortion, chorus, compression, reverb|56|2
+Entre Dos Tierras|Héroes del Silencio|1990s|rock|J8 60,50,60,60;rv 0,32,10||bridge (Les Paul humbucker)|Marshall JCM 900 Hi Gain (early ’90s) — dark, driving crunch|distortion|77|3
+Scars|I Prevail|2010s|metal|RC 85,60,45,65;gt 56,74;rv 0,27,5|PRS CE 24|Bridge pickup|Peavey 6505+ 120-Watt Tube Guitar Amp Head|noise gate, reverb|80|1
+The Power in Belief|ICE NINE KILLS|2010s|metal|RC 80,60,45,70;gt 56,74;pd 16,50,86;rv 0,27,5|ESP LTD EC-1000|Bridge pickup|Peavey 6505+|noise gate, boost|56|1
+Danny Nedelko|IDLES|2010s|rock|VD 65,50,60,65;pd 84,44,74;rv 0,30,8||bridge (raw, aggressive)|Vox AC30 / Orange / Hiwatt — loud, raw; EarthQuaker Acapulco Gold + Death By Audio|distortion, fuzz|72|2
+Jai demande a la lune|Indochine|2000s|rock|TW 35,50,55,65;pd 62,48,78;rv 0,32,10||bridge (Telecaster, bright & chiming)|Bright clean-to-light-crunch (Fender-style) — jangly modern new-wave/pop-rock|distortion, reverb|65|2
+LAventurier|Indochine|1980s|rock|TW 30,50,55,70;pd 62,48,78;jf 14,40,50,28;pe 360,24,20;rv 0,32,10||bridge (Telecaster, bright & jangly)|Fender Twin Reverb / Princeton — bright clean-to-light-crunch, with slapback echo|delay, distortion, flanger|75|2
+Cuntcrusher|Infant Annihilator|2010s|metal|RC 90,55,45,75|Schecter Omen-7|Bridge pickup|Hughes & Kettner Matrix 100 Head||80|2
+Decapitation Fornication|Infant Annihilator|2010s|metal|RC 90,55,45,70;gt 56,74|Agile AL-627 Baritone Guitar or Schecter Omen-7|Bridge pickup||noise gate|80|2
+Fear of the Dark|Iron Maiden|1990s|metal|J8 65,45,65,70;rv 0,32,10||bridge (bright, articulate)|Marshall JVM410H + 1960A 4x12 (tight British high-gain)|distortion|78|3
+Hallowed Be Thy Name|Iron Maiden|1980s|metal|J8 65,45,65,70;rv 0,32,10||bridge (bright, articulate)|Marshall (JVM/Super Lead) + 1960 cab — tight British high-gain|distortion|78|3
+Run to the Hills|Iron Maiden|1980s|metal|J8 60,45,60,65;cp 78,5,45,25;rv 0,32,10||bridge (bright, articulate)|Marshall (JVM / DSL100) with 1960 cabs|distortion, compression|77|3
+The Number of the Beast|Iron Maiden|1980s|metal|J8 70,55,70,70;rv 0,30,8|Fender Stratocaster|Bridge pickup|Marshall JMP 2203/2204||80|4
+浄土独唱|Isiliel|2010s|metal|J8 80,55,50,70;rv 0,30,8||Bridge pickup|||56|2
+Hey Barbara|IV OF SPADES|2010s|rock|BM 25,60,65,70;rv 0,40,18|Fernandes FST-65T|Position 4 (neck + middle)|Fender Champion 100|reverb|80|1
+Portrait of Tracy|Jaco Pastorius|1970s|jazz|AC 0,65,50,60||bridge|Acoustic 360 (used live), but recording likely direct into board (no amp)||90|3
+Cosmic Girl|Jamiroquai|1990s|rock|TW 12,55,60,70;cp 78,5,45,25;ch 24,30,30;rv 0,40,18|Fender Stratocaster|Position 4 (neck + middle)|Fender Twin Reverb (likely Silverface or Blackface reissue, studio recording)|chorus, compression, reverb|56|2
+How Far Does A Goodbye Go (solo)|Jason Aldean|2010s|country|RC 55,55,60,70;pe 360,24,20;rv 0,37,15|PRS Singlecut|Bridge pickup|EVH 5150 III 50-watt head into 4x12 cabinet|distortion, eq, delay, reverb|80|2
+Grace|Jeff Buckley|1990s|rock|TW 30,60,70,70;rv 2,47,25|1983 Fender Telecaster|Middle position|Fender Vibroverb '63 Reissue|reverb|80|4
+I Love Rock 'n' Roll|Joan Jett|1980s|rock|TW 50,30,70,80;rv 0,30,8||bridge (hot Velvet Hammer humbucker)|circa 1978-79 Music Man 212-HD 130||80|2
+Rocky Mountain Way|Joe Walsh|1970s|rock|BM 50,50,65,60;rv 0,32,10||bridge (Les Paul, open tuning)|Tweed Fender Champ, cranked (slide tone) + a TALK BOX (driven by a Roland Cube)|talk box, slide|78|3
+Sola skinner|Jokke & Valentinerne|1980s|rock|PL 55,60,70,65;rv 0,32,10||Bridge pickup|1968 Marshall Super Bass||80|1
+Don't Stop Believin' (solo)|Journey|1980s|rock|J8 60,50,65,65;cp 78,5,45,25;pe 360,24,20;rv 0,34,12||bridge/neck|Marshall JCM800, run hot — singing tube overdrive|compression, distortion, delay|78|3
+Love Will Tear Us Apart|Joy Division|1980s|punk|VD 15,40,50,70;ch 24,30,30;rv 0,40,18||neck/bridge (bright, clean)|Vox UL730 (recording) — modern reference: Roland JC-120 Jazz Chorus|chorus, reverb|77|3
+Evil Never Dies|Judas Priest|2010s|metal|RC 75,60,50,70;rv 0,27,5|Gibson Les Paul Custom|Bridge pickup|Engl Invader 100 (studio, Firepower album sessions)|reverb|80|1
+Flutter|julie|2010s|rock|BM 65,60,55,65;pd 84,44,74;rv 0,40,18|Fender Jazzmaster|Bridge pickup|Vintage Fender Silverface Bassman 50 (Amp Head) into Vintage Fender 2x12 Cabinet|fuzz, distortion, reverb|80|3
+Beauty and a Beat (feat. Nicki Minaj)|Justin Bieber|2010s|rock|RC 45,55,55,70;cp 78,5,45,25;ch 24,30,30;rv 0,37,15||Bridge pickup||compression, chorus, reverb|64|3
+Way Down We Go|KALEO|2016|blues|TW 45,50,60,60;pd 84,44,74;ch 24,30,30;pe 360,24,20;rv 0,32,10||Semi-hollow / humbucker neck|Fender '65 Deluxe Reverb (or Orange AD30 head + 1x12)|Transparent / Klon-style, Fuzz, Subtle delay & reverb|85|2
+Carry On Wayward Son|Kansas|1970s|rock|PL 55,50,65,65;rv 0,32,10||bridge/neck (humbucker, mid-rich)|Cranked tube amp, mid-rich (exact amp not well documented)|distortion|70|3
+Get Down Tonight|KC and the Sunshine Band|1970s|rock|TW 12,50,60,75;cp 78,5,45,25;rv 0,34,12|Fender Stratocaster|Bridge pickup|Fender Twin Reverb|compression, reverb|80|2
+Distortion|Kessoku Band|2020s|rock|RC 60,50,60,65;pd 16,50,86;pe 360,24,20;rv 0,32,10||bridge (Les Paul, bright)|Bright high-gain crunch (Bogner-style) with a Boss BD-2 Blues Driver + a ProCo RAT for|overdrive, distortion, delay|73|2
+Guitar to Kodoku to Aoi Hoshi|Kessoku Band|2020s|rock|RC 60,50,60,65;rv 0,32,10||bridge (Les Paul, bright & articulate)|Bogner Ecstasy head + 4x12 (bright, articulate high-gain crunch)|distortion|76|2
+If I could be a constellation|kessoku band|2010s|rock|JC 50,60,65,70;pd 62,48,78;rv 0,40,18|Fender Jazzmaster|Bridge pickup|Roland JC-120 Jazz Chorus|wah, overdrive, reverb|56|3
+Never forget|kessoku band|2010s|rock|J8 65,55,65,70;pe 360,24,20;rv 0,37,15|Gibson Les Paul Standard|Bridge pickup|Marshall JCM 900|distortion, delay, reverb|56|2
+Seishun Complex|Kessoku Band|2020s|rock|RC 60,50,60,65;rv 0,34,12||bridge (bright humbucker)|Bright J-rock high-gain crunch (Bogner-style; guitar by Ritsuo Mitsui)|distortion, reverb|74|3
+115|Kevin Sherwood & Elena Siegman|2010s|metal|RC 80,55,45,70;gt 56,74;rv 0,30,8||Bridge pickup||noise gate, reverb|56|1
+Lullaby of a Deadman|Kevin Sherwood, Corey Redgrift & Elena Siegman|2000s|metal|J8 75,60,55,70;rv 0,30,8|Halo Custom Guitars Octavia|Bridge pickup|Demeter Amplification VTMP 2b preamp||75|3
+Holy Diver|Killswitch Engage|2000s|metal|RC 70,50,70,65;gt 56,74;pd 16,50,86;rv 0,27,5||bridge humbucker (Fishman Fluence Modern)|Mesa/Boogie Dual Rectifier (early/mid era recordings); later live: Laney Ironheart|distortion, overdrive, noise-gate|80|3
+My Curse|Killswitch Engage|2000s|metal|RC 90,60,45,70;gt 56,74;pd 16,50,86;rv 0,27,5|Gibson Les Paul|Bridge pickup|Mesa/Boogie Dual Rectifier|overdrive, noise gate, reverb|80|2
+Rose of Sharyn|Killswitch Engage|2000s|metal|RC 75,45,70,65;gt 56,74;pd 16,50,86;rv 0,27,5||bridge humbucker (Fishman Fluence Modern)|Mesa/Boogie Dual Rectifier (early/mid era recordings); later live: Laney Ironheart|distortion, overdrive, noise-gate|80|3
+The End of Heartache|Killswitch Engage|2000s|metal|RC 75,45,70,65;gt 56,74;pd 16,50,86;rv 0,30,8||bridge humbucker (Fishman Fluence Modern)|Mesa/Boogie Dual Rectifier (early/mid era recordings); later live: Laney Ironheart|distortion, overdrive, noise-gate|80|3
+Ichizu|King Gnu|2010s|rock|TW 55,55,55,70;rv 0,37,15|Fender Daiki Tsuneta Signature Swinger|Bridge pickup|Fender '65 Princeton Reverb Reissue Blonde|reverb|80|3
+SPECIALZ|King Gnu|2020s|rock|TW 45,50,60,60;pd 62,48,78;rv 0,32,10||Acoustasonic (hybrid magnetic/body), light|Amp with light-medium crunch — Fender Acoustasonic Telecaster, capo 2nd fret|distortion|70|2
+Killeagh|Kingfishr|2010s|rock|AC 0,55,60,60;rv 0,37,15|Acoustic guitar (exact model unknown)|Piezo (if amplified); otherwise, mic'd|None (acoustic, no amp evident in studio recording)|reverb|56|2
+Crawl|Kings of Leon|2000s|rock|AC 0,60,70,65;rv 0,32,10|Gibson ES-325|Bridge pickup|Selmer TruVoice Treble-N-Bass Fifty|fuzz, reverb|80|1
+Gruppa Krovi|Kino|1980s|rock|TW 35,50,55,65;pd 62,48,78;ch 24,30,30;pe 360,24,20;rv 0,34,12||neck/bridge (bright, jangly)|Bright, jangly amp, light crunch — heavy CHORUS + delay (80s Soviet post-punk)|chorus, delay, distortion|63|2
+Zvezda po imeni Solntse|Kino|1980s|rock|PL 40,50,55,65;ch 24,30,30;pe 360,24,20;rv 0,34,12||neck/bridge (bright, jangly)|Bright, jangly amp, light-medium crunch — chorus + delay (late-80s Kino)|chorus, delay, distortion|63|2
+Спокойная ночь|Kino|1980s|rock|JC 40,60,60,65;ch 24,30,30;rv 0,37,15|Yamaha SG200|Bridge pickup|Roland Jazz Chorus JC-120|chorus, reverb|56|2
+Спокойная ночь (solo)|Kino|1980s|rock|J8 65,60,70,70;pe 360,24,20;rv 0,37,15|Yamaha SG2000|Bridge pickup|Marshall JCM800 2203|delay, reverb|80|2
+Suffocate|Knocked Loose|2024|metal|RC 80,55,60,60;gt 56,74;pd 84,44,74;ch 24,30,30;pe 360,24,20||High-output / active 7-string humbuckers|EVH 5150 / Bogner Überschall (Neural DSP Quad Cortex modeling 5150 III live)|Way Huge Swollen Pickle, High-gain amp: EVH 5150, ISP Decimator II noise gate, Boss DD-3 delay / CE-5|85|2
+Blind|Korn|1990s|metal|MK 70,55,60,70||Both pickups balanced|Mesa/Boogie Basis M-2000 Head into Mesa/Boogie 4x10 cabinet||85|4
+Clown (solo)|Korn|1990s|metal|RC 85,60,45,65;ch 24,30,30;rv 0,27,5|Ibanez Universe UV7BK 7-string|Bridge pickup|Mesa/Boogie Dual Rectifier (early 1990s, studio recording)|chorus, reverb|80|3
+Coming Undone|Korn|2000s|metal|MK 90,60,45,65;rv 0,27,5|Ibanez K7 (Head or Munky signature 7-string)|Bridge pickup|Mesa/Boogie Triple Rectifier|modulation, reverb|80|2
+Falling Away from Me|Korn|1990s|metal|RC 85,60,45,65;gt 56,74;pd 16,50,86;rv 0,27,5|Ibanez K7 (Apex) 7-string|Bridge pickup|Peavey 5150 Mk I/II (studio), Diezel Herbert (possible layering)|overdrive, noise gate, reverb|80|4
+Got the Life|Korn|1990s|metal|MK 90,60,45,65;rv 0,27,5|Ibanez K7 7-string|Bridge pickup|Mesa/Boogie 150W Triple Rectifier head into Mesa/Boogie Rectifier 4x12 cabinet||80|3
+It's On!|Korn|1990s|metal|MK 90,60,45,65;rv 0,27,5|Ibanez Universe UV7 (7-string, early 1990s model)|Bridge pickup|Mesa/Boogie Triple Rectifier Head into Mesa/Boogie Rectifier 4x12 Cabinet|distortion, reverb|80|3
+Kryzysowa narzeczona|Lady Pank|1980s|rock|VD 55,60,70,70;cp 78,5,45,25;ch 24,30,30;rv 0,37,15|1978 Fender Stratocaster|Bridge pickup|Vox AC-30 Custom Classic|chorus, compression, reverb|80|2
+Laid to Rest|Lamb of God|2004|metal|MK 70,45,55,65;gt 56,74;pd 16,50,86||Humbuckers (Seymour Duncan JB bridge) for|Mesa/Boogie Triple Rectifier (Mark IV/V also)|Maxon OD808 clean boost, Mesa/Boogie Triple, Boss NS-2 noise gate|85|2
+Pretty When You Cry (solo)|Lana Del Rey|2010s|rock|TW 45,60,65,65;pd 62,48,78;rv 2,57,35|Vintage Fender Telecaster (Electric Lady Studios in-house guitar)|Bridge pickup||reverb, distortion|60|2
+La Valse Du Temps|LANDMVRKS|2010s|metal|RC 90,60,45,70;gt 56,74;pd 16,50,86;rv 0,27,5||Bridge pickup||noise gate, boost, reverb|56|1
+Take Me Away (from Freaky Friday) (solo)|Lash|2000s|rock|PL 70,60,65,70;pe 360,24,20;rv 0,40,18||Bridge pickup||distortion, delay, reverb|56|2
+Stress Relief|late night drive home|2020s|pop|TW 30,50,60,70;pe 360,24,20;rv 0,37,15|Fender Stratocaster||Fender Deluxe Reverb|Reverb, Delay|70|1
+Achilles Last Stand (solo)|Led Zeppelin|1970s|rock|PL 65,60,70,70;ep 18;rv 0,32,10|1971 Gibson Les Paul Custom|Bridge pickup|Marshall Super Lead 1959 (100W Plexi)|phaser, reverb|80|2
+Heartbreaker|Led Zeppelin|1970s|rock|BM 35,60,75,65;pd 84,44,74;rv 0,30,8|Fender Telecaster 'Dragon' (1959, maple neck, hand-painted finish)|Bridge pickup|Supro Coronado 1690T|fuzz, reverb|80|3
+Immigrant Song|Led Zeppelin|1970s|rock|PL 60,65,60,70;rv 0,30,8||bridge/both humbucker (Les Paul)|Marshall 1959 Super Lead (Number One Les Paul)|distortion|78|3
+Kashmir|Led Zeppelin|1970s|rock|PL 30,60,70,45;rv 0,32,10|Fender Electric XII (12-string electric guitar)|Neck pickup|Hiwatt Custom 100 DR103|reverb|80|3
+Tempo Perdido|Legiao Urbana|1980s|rock|PL 50,50,60,65;rv 0,32,10||bridge (gritty, articulate)|Marshall (with a ShredMaster for distortion) — gritty, emotive|distortion|72|2
+YUKON (Live Grammy)|Lewis Hanton|2010s|rock|PL 45,60,65,65;rv 0,37,15|1988 Yamaha RGX 612S|Neck pickup|Neural DSP Quad Cortex (amp modeler, specific amp model not specified)|reverb, looper|80|2
+Certe Notti|Ligabue|1990s|rock|PL 45,50,60,65;rv 0,32,10||bridge/neck (bright, warm)|Bright amp, driving medium crunch (Italian heartland rock)|distortion, reverb|60|2
+Abnormalize|Ling Tosite Sigure|2010s|rock|TW 55,40,55,70;pd 62,48,78;rv 0,32,10||bridge (Telecaster, bright & biting)|Fender Twin Reverb (bright, glassy) — with a Barbarossa Gargoyle distortion for the|distortion, overdrive|74|3
+Bleed It Out|LINKIN PARK|2000s|rock|RC 80,60,40,70;rv 0,27,5|PRS Custom 24|Bridge pickup|Mesa/Boogie Dual Rectifier (studio recording, Minutes to Midnight era)||80|3
+Forgotten|LINKIN PARK|2000s|metal|RC 80,60,50,65;gt 56,74;rv 0,27,5|PRS Standard 24|Bridge pickup|Mesa Boogie Dual Rectifier|noise gate, reverb|48|1
+Given Up|LINKIN PARK|2000s|metal|PL 75,55,65,70||bridge (standard StingRay humbucker)|Ampeg SVT-CL head through Ampeg 8x10 cabinets||90|2
+Numb|LINKIN PARK|2000s|rock|RC 80,60,45,65;gt 56,74;rv 0,27,5|PRS Custom 24|Bridge pickup (PRS HFS Treble humbucker)|Mesa/Boogie Dual Rectifier (studio recording amp for 'Numb')|noise gate, reverb|80|2
+One More Light|LINKIN PARK|2010s|rock|RC 40,60,65,65;cp 78,5,45,25;rv 0,37,15|Fender Custom Shop Cardboard Chaos Stratocaster|Position 4 (neck + middle)|Mesa/Boogie Dual Rectifier 100W 3-channel Solo Head (Multi-Watt)|compression, reverb|80|3
+One Step Closer|LINKIN PARK|2000s|metal|RC 85,60,45,65;pd 16,50,86|PRS CE24 (1999, mahogany body, maple neck, rosewood fretboard)|Bridge pickup (HFS Treble humbucker)|Mesa/Boogie Dual Rectifier (Rackmount, Revision G, c. 1999-2000)|overdrive|80|2
+Papercut|LINKIN PARK|2000s|metal|RC 80,60,45,70;gt 56,74;rv 0,27,5|Ibanez RG470|Bridge pickup|Mesa/Boogie Dual Rectifier|noise gate, reverb|80|3
+Plaster 2 (Figure.09 Demo)|LINKIN PARK|2000s|metal|RC 85,60,45,70;gt 56,74;rv 0,27,5|PRS Custom 24|Bridge pickup|Bogner Uberschall or Marshall JCM800 2203|noise gate, reverb (amp, low level)|80|2
+Somewhere I Belong|LINKIN PARK|2000s|metal|RC 80,60,50,65;rv 0,27,5|PRS Custom 24 Hybrid Theory Soldier|Bridge pickup|Mesa/Boogie Dual Rectifier||80|3
+The Emptiness Machine (Instrumental)|LINKIN PARK|2010s|rock|J8 80,55,55,70;rv 0,34,12|Fender Stratocaster Electric Guitar|Bridge pickup|Crate G20 Guitar Amplifier|reverb|80|2
+The Emptiness Machine (Instrumental) (solo)|LINKIN PARK|2010s|rock|PL 70,60,60,70;pe 360,24,20;rv 0,34,12|PRS Custom 24|Bridge pickup|Hiwatt DR103|delay, reverb|80|3
+With You|LINKIN PARK|2000s|metal|RC 60,45,50,85;gt 56,74|PRS Standard 24|Bridge pickup|Mesa/Boogie Dual Rectifier|noise gate|80|3
+Gurenge|LiSA|2010s|rock|RC 55,50,60,65;rv 0,30,8||bridge (bright, driving)|Bright, driving high-gain (anime J-rock) — exact rig not documented|distortion|60|2
+El Diablo|Litfiba|1990s|rock|J8 60,50,60,60;rv 0,32,10||bridge (humbucker, mid-forward)|Marshall JCM 800 (two heads) — just amp + a Cry Baby wah|distortion, wah|75|2
+Gifted Every Strength|Loathe|2010s|metal|RC 90,60,45,70;rv 0,27,5|Epiphone 'Inspired by Gibson Custom' '63 Les Paul SG Custom with|Bridge pickup|Fractal Audio Axe-FX III|distortion, modulation (occasional), digital reverb (minimal)|80|2
+Revenant|Loathe & NOWHERE2RUN|2010s|metal|RC 90,60,45,70;rv 0,27,5|Baritone guitar|Bridge pickup|Line 6 POD HD Pro|reverb|80|2
+Bound for the Floor|Local H|1990s|rock|PL 70,65,70,70;pd 84,44,74;rv 0,30,8|Gibson SG Standard|Bridge pickup (main riff), plus custom bass|Matchless Superchief 120 Head into Marshall cabinets (guitar); Ampeg bass amp|distortion, fuzz, octave, reverb|80|3
+To the Hellfire|Lorna Shore|2021|metal|RC 80,60,60,60;gt 56,74;pd 16,50,86||Active 7-string humbuckers|Peavey 5150 into a Mesa cab (Neural DSP Archetype: Gojira / Fortin Cali)|High-gain amp: Peavey 5150, Overdrive boost, MXR Smart Gate / Boss NS-2|85|2
+Matador|Los Fabulosos Cadillacs|1990s|rock|TW 45,50,60,65;pd 62,48,78;pe 360,24,20;rv 0,32,10||bridge/middle (Strat/ASAT, bright)|Bright amp, medium crunch — Fender Strat / G&L ASAT, with delay|distortion, delay|65|2
+Cárcel, Hospital & Cementerio|Los Tres|1990s|rock|TW 45,60,65,65;rv 0,40,18||Bridge pickup||reverb|56|1
+Last Surprise|Lyn|2010s|rock|PL 55,60,65,70;rv 0,37,15|Fender Stratocaster|Bridge pickup|Marshall-style amp||56|2
+Free Bird (solo)|Lynyrd Skynyrd|1970s|rock|PL 65,60,70,75;rv 0,34,12|1958 Gibson Explorer|Bridge pickup|Marshall 1959T Super Tremolo (Plexi)|reverb|80|3
+Simple Man|Lynyrd Skynyrd|1970s|rock|RC 45,50,60,60;pd 16,50,86;rv 0,34,12||bridge humbucker (Les Paul)|Peavey Mace (1971) with 4x12 / 2x12 — big clean power, biting top|overdrive|78|3
+Tuesday's Gone|Lynyrd Skynyrd|1970s|rock|PL 35,65,65,65;rv 0,40,18|Gibson Les Paul Standard|Neck pickup|Marshall 100-watt Super Lead (Plexi, early 1970s, likely used in studio)|reverb|68|2
+Moonlight on the River|Mac DeMarco|2010s|rock|TW 12,60,55,60;ch 24,30,30;pe 360,24,20;rv 2,52,30|Fender Stratocaster|Neck pickup (Stratocaster position 5)|Fender '65 Deluxe Reverb Reissue 1x12 Combo Amplifier|chorus, delay, reverb|80|4
+The Way You'd Love Her|Mac DeMarco|2010s|rock|TW 35,60,60,65;rv 2,50,28|Fender Squier Stratocaster|Neck pickup|Fender Twin Reverb (mid-to-late 1970s, master volume model)|reverb|68|2
+Earrings|Malcolm Todd|2010s|rock|TW 35,55,60,70;pd 62,48,78;rv 0,40,18|Fender Jaguar Classic Player|Bridge pickup||distortion, reverb|80|2
+Distance|Mammoth WVH|2020s|rock|RC 60,65,60,45;gt 56,74;rv 0,32,10||bridge (ES-335 humbucker, warm & thick)|EVH 5150III 50W (Blue/Crunch channel) into a 4x12 — Gibson ES-335|distortion, noise gate|72|2
+Database|MAN WITH A MISSION|2010s|rock|J8 55,50,60,65;pd 84,44,74;rv 0,30,8||bridge (Jaguar HH, punchy)|Marshall JCM800 (2203/2204) — driving crunch; Big Muff for leads|distortion, fuzz, modulation|70|3
+Oye Mi Amor|Mana|1990s|rock|TW 35,50,60,65;pd 62,48,78;rv 0,34,12||bridge/middle (bright, jangly)|Bright Latin pop-rock crunch (exact rig not well documented)|distortion|65|2
+Dios imparable|Marcos Witt|2010s|rock|TW 12,60,60,65;rv 0,40,18||Position 4 (neck + middle)||reverb|52|2
+The Well|Marcus King|2010s|blues|TW 45,55,80,65;pd 62,48,78;rv 0,40,18|Gibson ES-345|Neck pickup|1965 Fender Super Reverb (modded with Weber Blue Back speakers)|overdrive, reverb|80|3
+Deck Wine|Marietta|2010s|rock|RC 12,60,60,70;rv 2,44,22||Neck pickup or Position 4 (neck + middle)||reverb|56|1
+Sweet Dreams (Are Made of This) (solo)|Marilyn Manson|1990s|metal|J8 80,60,45,70;pe 360,24,20;rv 0,30,8|Fender Telecaster|Bridge pickup|Marshall JCM900|wah, delay, reverb|80|5
+Oh! Tengo Suerte|Masayoshi Takanaka|1980s|jazz|JC 12,60,60,70;ch 24,30,30;rv 2,47,25|Fender Stratocaster|Neck pickup|Roland JC-120 Jazz Chorus|chorus, reverb|80|4
+Blood and Thunder|Mastodon|2004|metal|MK 75,65,45,65;pd 16,50,86;rv 0,27,5||Humbuckers in D standard for a thick|Marshall JMP Mark II Lead / Diezel VH4 into Orange PPC412 cabs|High-gain amp: Marshall JMP, Mids dialed in, Light reverb; the|85|2
+Push|Matchbox Twenty|1990s|rock|TW 35,60,65,65;rv 0,40,18|Gibson Les Paul Custom|Neck pickup|Fender Twin Reverb (likely studio amp for clean tone)|reverb|80|1
+Freezing Moon|Mayhem|1990s|metal|PL 85,55,45,70;pd 16,50,86|Gibson Les Paul Standard|Bridge pickup|Marshall JMP 1987 Mk II Super Lead 50w Head (1976-77, with master volume mod) into|distortion, overdrive|80|2
+Cryoshock (feat. Mel Rose)|Mechina|2010s|metal|RC 90,60,45,70;gt 56,74;pd 16,50,86;rv 0,27,5||Bridge pickup||noise gate, overdrive, reverb|56|1
+Hangar 18|Megadeth|1990s|metal|J8 75,55,45,75;rv 0,27,5|Jackson King V (likely custom, with Seymour Duncan JB pickup)|Bridge pickup|Marshall JCM 800 (studio recording, 1990)||80|3
+Hangar 18 (solo)|Megadeth|1990s|metal|J8 75,60,40,75|Jackson Kelly KE1|Bridge pickup|Marshall JCM800 2203 head (studio recording, 1990)||60|2
+In My Darkest Hour|Megadeth|1980s|metal|J8 75,50,55,65;pd 16,50,86|Jackson King V Doubleneck|Bridge pickup|Marshall JCM800 2203 head with Marshall 4x12 cabinet (studio recording, 1987-1988)|overdrive|80|3
+Peace Sells|Megadeth|1980s|metal|J8 70,55,35,75|Jackson King V|Bridge pickup|Marshall JCM800 2203 head into Marshall 4x12 cabinet||80|4
+Peace Sells (solo)|Megadeth|1980s|metal|J8 75,60,35,75|Jackson Randy Rhoads Custom|Bridge pickup|Marshall JCM800 2203 (likely unmodded, possibly boosted)||44|5
+Symphony of Destruction|Megadeth|1990s|metal|PL 75,65,40,70;gt 56,74|Jackson King V|Bridge pickup|Marshall JMP-1 Tube MIDI Preamp into Marshall 9200 MonoBlock Power Amp|noise gate|80|4
+Honey Bucket|Melvins|1990s|metal|RC 85,70,60,70|Gibson Les Paul Custom|Bridge pickup|Sunn Model T (original, early 1970s version, as used by Buzz Osborne on Houdini album)||80|3
+Bleed|Meshuggah|2000s|metal|RC 80,50,55,50;gt 56,74;rv 0,24,4||bridge (Lundgren Model 8, 8-string)|High-gain amp (Meshuggah used Line 6/Fractal-era modelling and high-gain heads), tight|distortion, noise gate|78|3
+Rules of Nature|Metal Gear Rising|2010s|metal|RC 75,50,55,65;gt 56,74;rv 0,30,8||bridge (high-output, downtuned)|Tight modern metalcore high-gain (exact rig not documented)|distortion, noise gate|62|2
+(Anesthesia)—Pulling Teeth|Metallica|1980s|metal|MK 80,40,80,70||both|Mesa/Boogie D‑180 heads (split clean and effects), paired with Mesa cabinets||90|3
+...And Justice for All|Metallica|1980s|metal|MK 12,55,30,70;rv 0,27,5|ESP MX220 'EET FUK' Explorer|Neck pickup (EMG 60), possibly bridge for|Mesa/Boogie Mark IIC+ Head|reverb|80|3
+...And Justice for All (solo)|Metallica|1980s|metal|MK 85,60,35,75;pd 16,50,86;pe 360,24,20|ESP M-II (custom, early 80s, likely black finish, with EMG pickups)|Bridge pickup|Mesa/Boogie Mark IIC+ head into Marshall 4x12 cabinet (studio recording, 1988)|wah, overdrive, delay|60|5
+Battery|Metallica|1980s|metal|MK 85,60,35,75|ESP MX220 'Eet Fuk' (custom Explorer-style, 1984-1986)|Bridge pickup|Mesa/Boogie Mark IIC+ (studio recording, 1985-1986)||80|1
+Creeping Death|Metallica|1980s|metal|MK 80,55,30,70;rv 0,24,4|ESP MX220 (custom Explorer-style, white finish, 1984)|Bridge pickup|Mesa/Boogie Mark IIC+ head into Marshall 4x12 cabinet (studio, 1984)||80|4
+Fade to Black (solo)|Metallica|1980s|metal|J8 80,65,50,75;rv 0,30,8|Gibson Flying V (black, 1979 model, stock pickups)|Neck pickup|Marshall JCM800 (likely 2203 or 2204 head, 1980s, with 4x12 cab)|wah, reverb|80|3
+For Whom the Bell Tolls|Metallica|1980s|metal|MK 80,50,70,70||both|Mesa/Boogie D‑180 dual‑head setup (one clean, one distorted) with Mesa cabinets||90|3
+Nothing Else Matters (solo)|Metallica|1990s|metal|MK 65,55,55,75;rv 0,34,12|ESP KH-2 (Kirk Hammett Signature, 1991 era)|Neck pickup|Mesa/Boogie Mark IIC+ (studio recording, 1991)|reverb|80|3
+One|Metallica|1980s|metal|MK 85,55,35,70;gt 56,74;rv 0,27,5|ESP MX-220 (black finish, custom, 1987-1988 era)|Bridge pickup|Mesa/Boogie Mark IIC+ (main rhythm amp for '...And Justice for All' era)|noise gate, reverb|80|2
+Orion|Metallica|1980s|metal|MK 12,50,40,60||both|Mesa/Boogie D‑180 tube amplifier (bi‑amp setup: one head clean, one with effects) into||80|2
+Ride the Lightning|Metallica|1980s|metal|J8 75,55,35,75;pd 16,50,86|Gibson Flying V|Bridge pickup|Marshall JCM800 2203 (borrowed European model, studio recording, 1984)|overdrive|80|5
+Seek & Destroy|Metallica|1980s|metal|J8 85,70,25,80|1981 Gibson Flying V|Bridge pickup|Marshall JMP 2203 (modified, 100W head)|distortion|80|4
+That Was Just Your Life|Metallica|2000s|metal|MK 85,60,40,75|ESP MX-220 (Hetfield's custom model, black finish)|Bridge pickup|Mesa/Boogie Mark IIC+ (studio), Mesa/Boogie Mark IV (possible layering), Diezel VH4||80|3
+The Four Horsemen|Metallica|1980s|metal|J8 80,70,25,85|1980 Gibson Flying V (white, used by James Hetfield)|Bridge pickup|Marshall JMP 2203 (modded, 100W head, used in studio for Kill 'Em All)||80|3
+Until It Sleeps|Metallica|1990s|metal|TW 12,55,60,55||Unknown|||85|2
+Wherever I May Roam|Metallica|1990s|metal|MK 12,60,40,70;rv 0,30,8|ESP MX220 'Eet Fuk'|Neck pickup (EMG 60), for warmer and|Mesa/Boogie Mark IIC+ (studio recording amp for Black Album clean tones)|reverb|68|3
+Beat It (solo)|Michael Jackson|1980s|rock|PL 80,60,55,75;pe 360,24,20;rv 0,30,8|Charvel 'Frankie' Strat-style|Bridge pickup|Marshall 1959 Super Lead 100W (Jose Arredondo modded, with Variac)|delay, reverb|80|3
+Billie Jean (solo)|Michael Jackson|1980s|rock|JC 12,55,60,70;ch 24,30,30;rv 0,34,12|Yamaha SG2000|Bridge pickup|Roland JC-120 Jazz Chorus|chorus, reverb|48|1
+BFG Division|Mick Gordon|2010s|metal|RC 80,60,50,55;gt 56,74;rv 0,27,5||bridge (active, very low-tuned)|High-gain, hard-gated — heavily re-amped/processed (not a simple amp setting)|distortion, noise gate|70|3
+Gimme Tha Power|Molotov|1990s|metal|J8 65,50,60,65;pd 84,44,74;rv 0,30,8||bridge (Les Paul humbucker)|Marshall JCM800 (Tito used it until 2003) — heavy rap-metal crunch, with a Gibson Les Paul|distortion, fuzz, wah|72|2
+*Sobs Quietly*|Mom Jeans.|2010s|rock|TW 45,60,65,65;rv 0,40,18|Fender Telecaster|Bridge pickup|Fender Hot Rod Deluxe|reverb|80|1
+Cambaz|Mor ve Otesi|2000s|rock|PL 50,50,60,65;rv 0,32,10||bridge (bright, driving)|Bright, driving alt-rock amp, medium crunch (exact rig not documented)|distortion|58|2
+Cambaz (solo)|mor ve ötesi|2000s|rock|J8 60,60,70,70;pd 16,50,86;ep 18;pe 360,24,20;rv 0,37,15|PRS S2 Singlecut|Bridge pickup|Marshall JCM2000 TSL 100 Triple Super Lead 3-Channel 100-Watt Guitar Amp Head|overdrive, delay, reverb, phaser|80|2
+Hayloft|Mother Mother|2020s|rock|PL 55,50,60,65;pd 16,50,86;rv 0,30,8||bridge (gritty, bright)|Mid-gain overdrive (amp channel or pedal) — raw and gritty|overdrive|72|2
+Verbatim|Mother Mother|2010s|rock|TW 30,50,60,65;rv 0,34,12||bridge/middle (bright jangle)|Fender-style clean combo with light breakup|reverb|62|2
+Another Life|Motionless in White|2010s|metal|RC 70,50,60,65;gt 56,74;pd 16,50,86;rv 0,30,8||bridge humbucker (active, high-output)|Peavey 6534+ head into Mesa Rectifier 4x12; live/studio Kemper profiles|distortion, overdrive, noise-gate|76|3
+Eternally Yours|Motionless in White|2010s|metal|RC 75,50,55,65;gt 56,74;pd 16,50,86;rv 0,30,8||bridge humbucker (active, high-output)|Peavey 6534+ head into Mesa Rectifier 4x12; live/studio Kemper profiles|distortion, overdrive, noise-gate|76|3
+Sign Of Life|Motionless in White|2010s|metal|RC 90,60,45,70|ESP Ryan Sitkowski Custom Shop Eclipse Baritone|Bridge pickup|Peavey 6505+ 120-Watt Tube Guitar Amp Head||80|3
+Voices|Motionless in White|2010s|metal|RC 75,50,55,65;gt 56,74;pd 16,50,86;rv 0,27,5||bridge humbucker (active, high-output)|Peavey 6534+ head into Mesa Rectifier 4x12; live/studio Kemper profiles|distortion, overdrive, noise-gate|76|3
+Knights of Cydonia|Muse|2000s|rock|VD 70,45,65,70;pd 84,44,74;pe 360,24,20;rv 0,32,10||bridge humbucker (Manson)|Vox AC30 blended with Diezel VH4 (+ Marshall DSL100); later Kemper / Axe-FX|fuzz, distortion, delay|78|3
+Plug In Baby|Muse|2000s|rock|VD 75,45,65,70;pd 84,44,74;pe 360,24,20;rv 0,30,8||bridge humbucker (Manson)|Vox AC30 blended with Diezel VH4 (+ Marshall DSL100); later Kemper / Axe-FX|fuzz, distortion, delay|78|3
+Only Shallow|My Bloody Valentine|1990s|rock|TW 60,50,50,60;pd 62,48,78;tr 0,48,50,32;rv 0,42,20||bridge/neck (Jazzmaster, washed)|Amp distortion (Fender Showman / Burman) with amp TREMOLO running|reverb, tremolo, distortion|74|3
+Dead! (solo)|My Chemical Romance|2000s|rock|J8 75,55,55,70;rv 0,32,10|Gibson Les Paul Standard (Ray Toro, studio recording, 2006)|Bridge pickup|Marshall JCM800 2210 (studio recording, 2006)|eq, distortion, reverb|80|4
+Demolition Lovers|My Chemical Romance|2000s|punk|J8 75,45,50,75;rv 0,32,10|Gibson Les Paul Standard (Ray Toro, studio recording)|Bridge pickup|Marshall JCM2000 TSL 100 Triple Super Lead 3-Channel 100-Watt Guitar Amp Head||80|4
+Famous Last Words|My Chemical Romance|2000s|rock|J8 75,55,65,70;rv 0,30,8|Gibson Les Paul Standard (Ray Toro, studio recording)|Bridge pickup|Marshall JCM800 2203 head into Marshall 4x12 cabinet||80|3
+Save Yourself, I'll Hold Them Back|My Chemical Romance|2010s|rock|PL 75,60,65,70;pd 16,50,86;rv 0,32,10|Gibson Les Paul|Bridge pickup|Marshall 4x12 Cabinet with high-gain head|overdrive, distortion, eq, reverb|80|3
+Thank You for the Venom|My Chemical Romance|2000s|punk|J8 80,55,60,70;rv 0,27,5|Gibson Les Paul Standard|Bridge pickup|Marshall JCM2000 DSL100 (likely, based on era and band interviews)||80|2
+Thank You for the Venom (2025 Mix) (solo)|My Chemical Romance|2000s|punk|J8 75,60,65,75;rv 0,30,8|Gibson Les Paul Standard|Bridge pickup|Marshall JCM2000 DSL100 head with Marshall 4x12 cabinet|reverb|80|2
+Fukagyaku Replace|MY FIRST STORY|2010s|metal|RC 65,50,55,65;ch 24,30,30;pe 360,24,20;rv 0,30,8||bridge (tight, aggressive)|Tight high-gain (J-rock/post-hardcore) — exact rig not documented|distortion, chorus, delay|62|2
+Beggin'|Måneskin|2017|rock|PL 55,45,70,65;pd 84,44,74;rv 0,32,10||Single-coil Stratocaster (bridge/middle)|Marshall 1987X (Plexi) into Marshall cabs (also Fender Twin / Bassman)|Marshall 1987X Plexi-style, Fulltone OCD overdrive for, Klon Centaur overdrive for, Mad Professor Fire Red Fuzz, Cry Baby wah|85|2
+GASOLINE|Måneskin|2020s|rock|J8 70,55,65,65||Unknown|||85|1
+ZITTI E BUONI (solo)|Måneskin|2010s|rock|PL 70,60,70,70;pd 84,44,74;pe 360,24,20;rv 0,32,10|Fender Jazzmaster|Bridge pickup|Marshall Lead 100 Mosfet (3210) with Marshall 1960A 4x12 Cabinet|fuzz, wah, delay|80|5
+Dr. Feelgood|Mötley Crüe|1980s|rock|PL 65,55,60,65;rv 0,30,8||bridge (hot humbucker)|1973 100W Marshall Super Lead (modded by José Arredondo) + Mesa/Boogie for low end|distortion|77|3
+Home Sweet Home (Demo) (solo)|Mötley Crüe|1980s|rock|PL 70,60,60,70;pe 360,24,20;rv 0,40,18|Gibson Les Paul Custom|Bridge pickup|Marshall amplifier|delay, reverb|80|3
+Kickstart My Heart|Mötley Crüe|1980s|rock|J8 70,50,60,65;pd 16,50,86;rv 0,30,8||bridge (Seymour Duncan JB humbucker)|Soldano SLO-100 + Marshall 4x12 (with a Boss SD-1 in front)|distortion, overdrive|78|3
+七月、影法師、藍色、ロッカー|n-buna|2010s|rock|RC 50,55,65,70;gt 56,74;cp 78,5,45,25;pd 16,50,86;rv 0,40,18|Fender Telecaster|Bridge pickup|Fractal Audio Axe-Fx III|compression, overdrive, distortion, boost, noise gate|56|2
+Hot Potato|N.Flying|2010s|rock|TW 50,50,60,65;pd 62,48,78;rv 0,30,8||bridge (Tele Deluxe, crisp)|Bright, crisp amp, medium crunch — Fender Telecaster Deluxe / PRS|distortion|62|2
+Rooftop|N.Flying|2010s|rock|TW 45,50,60,65;pd 62,48,78;rv 0,32,10||bridge (Tele Deluxe, crisp)|Bright, crisp amp, medium crunch — Fender Telecaster Deluxe / PRS|distortion, reverb|63|2
+Krylya|Nautilus Pompilius|1990s|rock|PL 40,50,55,65;rv 0,37,15||neck/bridge (bright, atmospheric)|Bright, atmospheric amp, medium crunch (exact rig not documented)|distortion, reverb|58|2
+Epitaph|Necrophagist|2000s|metal|RC 90,45,60,70|Ibanez RG1527M Prestige|Bridge pickup|ENGL E645 Powerball II Head||80|3
+Meraviglioso|Negramaro|2000s|rock|TW 35,50,55,65;pd 62,48,78;rv 0,40,18||neck (warm, atmospheric)|Clean-to-light-crunch, lush and reverberant (emotive alt-rock)|reverb, distortion|60|2
+About a Girl|Nirvana|1990s|rock|TW 40,60,70,70;rv 0,30,8|Epiphone ET-270|Neck pickup|1960s Fender Twin Reverb (borrowed from Jack Endino for Bleach studio recording)||80|3
+Blandest (Demo)|Nirvana|1980s|rock|TW 70,60,60,70;pd 84,44,74;rv 0,27,5|Univox Hi-Flier Phase 3|Bridge pickup|Fender Twin Reverb (1968, head only, into 2x12 cab with Celestion speakers)|fuzz, reverb|80|2
+Breed|Nirvana|1990s|rock|PL 70,60,60,60||Both pickups balanced|Ampeg SVT (likely SVT-II or SVT Classic, era-correct for Nevermind sessions)||80|3
+Come As You Are (solo)|Nirvana|1990s|rock|MK 12,60,65,60;ch 24,30,30;rv 0,27,5|Fender Mustang|Neck pickup|Mesa/Boogie Studio Preamp into Crown Power Amp (studio recording, Nevermind era, 1991)|chorus|80|5
+Drain You|Nirvana|1990s|rock|MK 80,65,60,65;rv 0,24,4|Fender Mustang|Bridge pickup|Mesa/Boogie Studio Preamp + Crown Power Base 2 power amp into Marshall 1960A 4x12 Cabinet|distortion, reverb (amp, minimal)|56|3
+In Bloom|Nirvana|1990s|rock|BM 70,60,60,70;pd 62,48,78;ch 24,30,30;rv 0,27,5|Fender Mustang (early 60s, sonic blue, single-coil bridge pickup)|Bridge pickup|Fender Bassman (blackface, vintage tube amp, used in Nevermind studio sessions)|distortion, chorus, reverb|80|4
+Lithium|Nirvana|1990s|rock|BM 70,60,65,65;pd 84,44,74;rv 0,27,5|Fender Japanese Stratocaster|Bridge pickup (Seymour Duncan Hot Rails)|Fender Bassman (studio recording, Nevermind sessions)|fuzz, reverb|80|2
+Lounge Act (Boombox Rehearsals)|Nirvana|1990s|rock|VD 60,60,65,65;rv 0,27,5|Fender Jaguar|Bridge pickup (DiMarzio Super Distortion)|Vox AC30||80|2
+Rape Me|Nirvana|1990s|rock|MK 70,60,70,65;rv 0,27,5|Fender Stratocaster Left Handed|Bridge pickup (Seymour Duncan Hot Rail)|Mesa Boogie Studio Preamp into Crown Power Base 2 Poweramp|distortion, reverb|80|2
+Le Vent Nous Portera|Noir Desir|2000s|rock|VD 25,50,55,65;rv 0,37,15||neck (bright, clean, airy)|Vox AC30 / Mesa V-Twin — clean, stripped-down, floating|reverb|70|2
+Champagne Supernova|Oasis|1990s|pop|J8 40,50,60,65;pd 16,50,86;pe 360,24,20;rv 0,37,15||bridge/neck|Marshall JCM900 / Bluesbreaker (later Hiwatt) with an Ibanez TS9|overdrive, delay, reverb|77|3
+Some Might Say|Oasis|1990s|rock|PL 65,60,70,70;rv 0,34,12|Epiphone Les Paul Standard (early 1990s, likely Korean-made)|Bridge pickup|Marshall stack||80|3
+Stand By Me|Oasis|1990s|rock|J8 60,60,70,65;pe 360,24,20;rv 0,34,12|Epiphone Les Paul Standard|Bridge pickup|Marshall JCM900 100W head into Marshall 4x12 cabinet (studio recording, 1997)|delay, reverb|80|3
+Supersonic|Oasis|1990s|rock|PL 80,50,60,60;pe 360,24,20;rv 0,27,5|Epiphone Les Paul Standard (early '90s, Cherry Sunburst)|Bridge pickup|Watkins/WEM Dominator MK III combo|delay|80|1
+Hopelessly Devoted to You|Olivia Newton-John|1970s|rock|TW 12,60,60,65;rv 2,47,25|Pedal Steel Guitar|Neck pickup|Fender Twin Reverb|reverb|56|1
+Brutal|Olivia Rodrigo|2020s|rock|PL 60,50,55,70;rv 0,30,8||bridge (biting single-coil growl)|Amp in overdrive/distortion mode (Dan Nigro played the guitars)|distortion|74|3
+good 4 u|Olivia Rodrigo|2021|punk|TW 60,50,45,70;pd 62,48,78;ch 24,30,30;rv 0,27,5||Single-coil bridge (Fender Mustang/Strat)|Fender Hot Rod Deluxe IV|Pro Co Rat distortion, Clean boost / light, Fender Hot Rod Deluxe amp|85|2
+The Beginning|ONE OK ROCK|2010s|rock|J8 65,50,60,65;rv 0,32,10||bridge (Les Paul, tight & sharp)|Friedman BE-100 (tight, sparkling, mid-rich) — also Orange Micro Terror|distortion|77|3
+Meu Erro|Os Paralamas do Sucesso|1980s|rock|TW 35,50,60,65;pd 62,48,78;rv 0,32,10||bridge/middle (bright, jangly)|Bright, jangly amp, light crunch (exact rig not documented)|distortion|62|2
+Flying High Again|Ozzy Osbourne|1980s|metal|PL 70,35,60,65;ch 24,30,30;rv 0,30,8||bridge humbucker|Marshall 1959 Super Lead (Non-Master 100W Plexi)|distortion, eq, chorus|80|3
+Mr. Crowley|Ozzy Osbourne|1980s|metal|PL 65,40,55,70;rv 0,24,4|1974 Gibson Les Paul Custom|Bridge pickup|1975-76 Marshall JMP 1959 Super Lead MKII 100-watt head into Marshall 1960A/B 4x12|distortion, eq|60|3
+No More Tears|Ozzy Osbourne|1990s|metal|J8 85,75,45,80;pd 16,50,86;ch 24,30,30;rv 0,24,4|1981 Gibson Les Paul Custom|Bridge pickup|Marshall JCM800 2203 100-watt head (6550 tubes) into Marshall 1960B 4x12 cabinet with|overdrive, chorus|80|3
+No More Tears (solo)|Ozzy Osbourne|1990s|metal|J8 85,80,50,80;pd 16,50,86;ch 24,30,30;rv 0,32,10|1981 Gibson Les Paul Custom|Bridge pickup|Marshall JCM800 2203 100-watt head (6550 tubes) into Marshall 1960B 4x12 with Celestion|overdrive, chorus, reverb (amp)|80|3
+The Ultimate Sin|Ozzy Osbourne|1980s|metal|J8 70,55,55,70;pd 16,50,86;rv 0,24,4|Charvel Jake E. Lee Signature Model|Bridge pickup|Marshall JCM800 2203 head into Marshall 4x12 cabinet|overdrive|80|2
+5 Minutes Alone|Pantera|1990s|metal|RC 90,60,45,75;gt 56,74;jf 14,40,50,28|Dean ML|Bridge pickup (Bill Lawrence L-500XL)|Randall RG-100ES solid-state head|eq, noise gate, flanger|80|3
+Cemetary Gates|Pantera|1990s|metal|RC 12,55,45,70;rv 0,30,8|Dean ML|Neck pickup|Randall RG100ES solid-state head|reverb, eq|60|3
+Cemetery Gates|Pantera|1990s|metal|RC 90,70,30,85;rv 0,30,8|Dean ML|Bridge pickup|Randall RG100ES (solid-state head) into Randall 412JB cabinet|eq, reverb|80|3
+Cowboys from Hell|Pantera|1990s|metal|RC 85,60,40,75;gt 56,74;jf 14,40,50,28|Dean ML|Bridge pickup|Randall RG-100ES solid-state head|flanger, eq, noise gate|80|2
+Cowboys from Hell (solo)|Pantera|1990s|metal|RC 85,60,40,75|Washburn 333 Dimebag Darrell Signature (aka 'Dime Slime')|Bridge pickup|Randall RG100ES (solid-state head, 1980s/early 1990s rackmount version)|eq|80|3
+Floods|Pantera|1990s|metal|RC 85,60,40,75;gt 56,74|Washburn Dime 333|Bridge pickup|Randall RG-100ES solid-state head|eq, noise gate|80|2
+Floods (solo)|Pantera|1990s|metal|RC 75,60,45,70;gt 56,74;ep 18;rv 0,37,15|Washburn Dime 333|Bridge pickup|Randall RG-100ES solid-state head|chorus, phaser, flanger, whammy/detune, reverb|80|4
+Floods outro|Pantera|1990s|metal|RC 75,60,40,70;pe 360,24,20;rv 0,27,5|Dean ML|Neck pickup|Randall RG100ES|eq, delay, reverb|80|4
+Hard Lines, Sunken Cheeks|Pantera|1990s|metal|RC 85,60,40,75;gt 56,74|Dean ML|Bridge pickup|Randall RG100ES solid-state head|eq, noise gate|80|2
+Planet Caravan|Pantera|1990s|metal|RC 12,65,60,60;jf 14,40,50,28;rv 2,44,22|Washburn Dime 333 Dimebag Darrell Signature|Neck pickup|Randall Century 200 (C200) Solid State Head|chorus, flanger, reverb|80|5
+Revolution Is My Name|Pantera|2000s|metal|RC 90,60,40,80;jf 14,40,50,28;rv 0,24,4|Dean ML|Bridge pickup|Randall Warhead X2 (solid state head, studio recording era)|eq, flanger|80|3
+the great southern trendkill|Pantera|1990s|metal|RC 90,60,40,75;gt 56,74;cp 78,5,45,25;jf 14,40,50,28|Washburn Dimebag Darrell Signature ML|Bridge pickup|Randall RG-100ES (solid-state head)|compression, flanger, modulation (multi-effects), noise gate, parametric EQ|80|5
+This Love|Pantera|1990s|metal|RC 12,55,40,70;rv 0,27,5|Dean ML (likely 1981 model, as used by Dimebag Darrell in studio)|Neck pickup|Randall RG-100ES solid-state head|reverb|80|3
+Ain’t It Fun|Paramore|2010s|punk|J8 30,55,60,60;pe 360,24,20;rv 0,30,8||bridge humbucker|Marshall JCM2000 (heavier parts: Mesa/Boogie Dual Rectifier)|overdrive, distortion, delay|78|3
+Decode (solo)|Paramore|2000s|rock|RC 75,60,60,70;pe 360,24,20;rv 0,32,10|Fender Stratocaster Elite|Bridge pickup|Mesa/Boogie Dual Rectifier 100W 3-channel Solo Head|delay, reverb|80|2
+Misery Business (solo)|Paramore|2000s|rock|J8 60,55,70,65;pe 360,24,20;rv 0,32,10|Gibson Les Paul Custom (likely 2000s, used by Josh Farro in studio)|Bridge pickup|Marshall JCM 2000 DSL 100W head with Mesa/Boogie 4x12 cab|delay, reverb|80|2
+Still Into You|Paramore|2010s|punk|J8 50,50,60,65;pd 16,50,86;pe 360,24,20;rv 0,32,10||bridge humbucker|Marshall JCM2000 (heavier parts: Mesa/Boogie Dual Rectifier)|overdrive, distortion, delay|78|3
+That's What You Get|Paramore|2010s|punk|J8 60,50,60,65;pd 16,50,86;pe 360,24,20;rv 0,30,8||bridge humbucker|Marshall JCM2000 (heavier parts: Mesa/Boogie Dual Rectifier)|overdrive, distortion, delay|78|3
+Vice Grip|Parkway Drive|2015|metal|RC 75,55,30,65;gt 56,74;pd 16,50,86;rv 0,27,5||Active humbuckers|Peavey 5150 / 6505 (Kemper profiles in recent years)|Ibanez TS9 Tube Screamer, High-gain amp: Peavey, Noise gate for tight, gated|85|2
+Alive|Pearl Jam|1990s|rock|J8 60,50,65,65;pd 16,50,86;rv 0,32,10||bridge/neck (Les Paul, singing lead)|Marshall JCM800 2203 (with an Ibanez TS-9 boosting the dirty amp)|distortion, overdrive, vibe|78|3
+Daughter|Pearl Jam|1990s|rock|J8 40,60,70,60;rv 0,34,12|Fender American Vintage '57 Stratocaster|Position 4 (neck + middle)|Marshall JCM800 (studio recording, early 1990s era)||60|3
+Do the Evolution|Pearl Jam|1990s|rock|J8 70,60,70,70;rv 0,30,8|Gibson Les Paul Standard|Bridge pickup|Marshall JCM800 (model inferred from era, genre, and typical Pearl Jam studio use)|distortion, reverb|68|2
+Yellow Ledbetter (solo)|Pearl Jam|1990s|rock|PL 50,65,65,70;pd 16,50,86;rv 0,42,20|Fender American Vintage '57 Stratocaster (1982-1999)|Neck pickup|Marshall 1960A 4x12 Cabinet with Satellite Atom 36-Watt Head|modulation, overdrive/distortion, spring reverb, volume pedal|68|4
+Blood Eagle|Periphery|2010s|metal|RC 90,60,45,70;gt 56,74;rv 0,24,4|Jackson Misha Mansoor Signature 7-string|Bridge pickup|Fractal Audio Axe-Fx III|noise gate, reverb (minimal)|80|3
+Last Surprise|Persona 5|2010s|rock|TW 25,45,60,65;rv 0,34,12||neck/middle (bright, funky clean)|Bright, funky clean (acid-jazz) — exact rig not documented|reverb|60|2
+Living Hope|Phil Wickham|2010s|rock|TW 25,45,50,65;pe 360,24,20;rv 2,50,28||neck/bridge (bright, clean-to-lead)|Clean amp, low gain (PRS Custom 24 / Tele) — Boss DD-500 delay + big reverb|delay, reverb|74|3
+Another Brick In the Wall, Pt. 2 (solo)|Pink Floyd|1970s|rock|PL 55,65,70,70;cp 78,5,45,25;pd 84,44,74;jf 14,40,50,28;pe 360,24,20;rv 0,37,15|Fender Stratocaster|Neck pickup (Position 5)|Hiwatt DR103 Custom 100 Head into WEM Super Starfinder 4x12 cabinet|fuzz, flanger, delay, compression, reverb|80|4
+Atom Heart Mother (solo)|Pink Floyd|1970s|rock|PL 45,65,70,70;pd 84,44,74;pe 360,24,20;rv 0,37,15|Fender Stratocaster|Neck pickup (for smooth slide tone)|Hiwatt DR103 Custom 100 Head with WEM 4x12 cabinet|fuzz, delay, volume pedal, reverb|80|5
+Dogs (solo)|Pink Floyd|1970s|rock|PL 55,65,70,65;pd 84,44,74;jf 14,40,50,28;pe 360,24,20;rv 0,34,12|1959 Fender Custom Telecaster|Neck pickup (Stratocaster single coil)|Hiwatt DR103 Custom 100 Head into WEM Super Starfinder 4x12 cabinet|fuzz, wah, delay, flanger, reverb|80|6
+Echoes|Pink Floyd|1970s|rock|PL 45,65,70,65;pd 84,44,74;pe 360,24,20;rv 0,37,15|Fender Stratocaster|Neck pickup (sometimes neck + middle)|Hiwatt DR103 Custom 100 Head into WEM Super Starfinder 200 4x12 cabinet|fuzz, delay, reverb|80|4
+Hey You|Pink Floyd|1970s|rock|PL 45,60,70,65;pe 360,24,20;rv 0,37,15|Fender Stratocaster|Bridge pickup|Hiwatt DR103 Custom 100 Head into WEM Super Starfinder 4x12 cabinet|delay, reverb|80|4
+High Hopes (solo)|Pink Floyd|1990s|rock|PL 50,65,70,65;pd 16,50,86;tr 0,48,50,32;pe 360,24,20;rv 2,44,22|Fender Custom Shop Stratocaster|Neck pickup (EMG SA, for smooth slide tone)|Hiwatt Custom 100 (DR103) head into WEM Super Starfinder 200 4x12 cab|overdrive, phaser, flanger, tremolo, delay|80|2
+Shine On You Crazy Diamond, Pts. 1-5 (solo)|Pink Floyd|1970s|rock|PL 35,70,70,65;cp 78,5,45,25;pd 84,44,74;jf 14,40,50,28;pe 360,24,20;rv 0,34,12|1971 Fender Stratocaster|Neck pickup (Position 5)|Hiwatt DR103 Custom 100 Head into WEM Super Starfinder 200 4x12 cabinet|compression, boost, fuzz, delay, flanger|80|4
+Time (solo)|Pink Floyd|1970s|rock|PL 55,65,70,70;pd 84,44,74;gv 60,30;pe 360,24,20;rv 0,37,15|1969 Fender Stratocaster (alder body) with late-'70s Charvel birdseye|Bridge pickup (DiMarzio FS-1 single-coil)|Hiwatt DR103 100-watt head into WEM Super Starfinder 4x12 cabinet, parallel with Yamaha|fuzz, delay, rotary speaker modulation, reverb|80|2
+Where Is My Mind?|Pixies|1980s|rock|J8 50,60,40,70;pd 16,50,86;rv 0,37,15||bridge/neck (Les Paul)|Marshall JCM800 50W (dirty) / Fender Vibrolux Reverb on 7 (clean intro)|reverb, overdrive|78|3
+Talk Dirty to Me|Poison|1980s|rock|J8 75,60,60,75;rv 0,32,10|Kramer Baretta|Bridge pickup (humbucker)|Marshall JCM800 2203 head (likely 100w, 1980s, with 4x12 cabinet)||80|3
+G.O.A.T.|Polyphia|2010s|rock|RC 30,70,60,70;cp 78,5,45,25;rv 0,32,10||Fishman Fluence (Tim Henson, voiced clean)|Fractal Axe-FX (Cornford / Matchless-style models) — slightly-compressed clean|compression, reverb|79|3
+Playing God|Polyphia|2022|rock|RC 30,40,60,65;cp 78,5,45,25;rv 0,42,20||Multi-voice humbuckers|Axe-Fx III clean FX chain (Line 6 Helix)|Clean amp model, TC Electronic Hall of Fame, Boss EQ-200 to fine-tune, Cry Baby wah for subtle|85|2
+Blackest Eyes|Porcupine Tree|2000s|metal|J8 75,60,60,70;rv 0,30,8|Paul Reed Smith Custom 24 (likely 2001-2002 model, Drop D tuning)|Bridge pickup|Bad Cat Hot Cat 100||68|1
+Why You Wanna Treat Me So Bad?|Prince|1970s|rock|PL 55,60,70,70;rv 0,34,12|Orr Guitar (custom solid body, late 1970s)|Bridge pickup|||80|3
+Purple Rain (solo)|Prince & The Revolution|1980s|rock|MK 60,55,65,65;jf 14,40,50,28;pe 360,24,20;rv 0,42,20|Hohner HG-490 Madcat (Telecaster-style)|Bridge pickup|Mesa/Boogie Mark IIC+ Head|delay, flanger, reverb|80|3
+Flick of the Wrist|Queen|1970s|rock|VD 65,60,70,75;pd 16,50,86;rv 0,27,5|Homemade 'Red Special' electric guitar|Bridge pickup|Vox AC30 (1960s, likely Top Boost model, cranked for overdrive)|boost|80|1
+Go With the Flow|Queens of the Stone Age|2000s|rock|PL 65,65,65,65;pd 84,44,74;rv 0,27,5||humbucker (Maton JH)|Ampeg VT-40 (Baxandall EQ mid-push) — the QOTSA amp|overdrive, fuzz|78|3
+Little Sister|Queens of the Stone Age|2000s|rock|PL 55,65,70,60;pd 84,44,74;rv 0,30,8||humbucker (Maton JH)|Ampeg VT-40 (Baxandall EQ mid-push) — the QOTSA amp|overdrive, fuzz|78|3
+No One Knows|Queens of the Stone Age|2000s|rock|PL 60,65,65,60;pd 84,44,74;rv 0,30,8||humbucker (Maton JH)|Ampeg VT-40 (Baxandall EQ mid-push) — the QOTSA amp|overdrive, fuzz|78|3
+Circus Envy|R.E.M.|1990s|rock|JC 50,60,65,70;rv 0,34,12|Fender Jazzmaster|Bridge pickup|Roland JC-120|reverb|68|2
+Let Me In|R.E.M.|1990s|rock|TW 50,55,65,60;rv 0,37,15|Fender Jaguar (Kurt Cobain's, used by Peter Buck on this track)|Neck pickup|Fender Twin Reverb (likely Silverface, studio recording)|reverb|56|1
+Losing My Religion|R.E.M.|1990s|rock|TW 15,40,55,75;rv 0,34,12||neck/middle (bright, jangly clean)|Clean amp (bright, jangly) — the original riff is a MANDOLIN|reverb|74|3
+Nude|Radiohead|2000s|rock|TW 20,60,70,60;jf 14,40,50,28;rv 2,47,25|Gretsch G6137TCB Panther Center-Block LTD|Neck pickup||reverb, flanger, EBow (sustainer)|80|2
+Planet Telex|Radiohead|1990s|rock|TW 55,60,65,70;pd 62,48,78;tr 0,48,50,32;pe 360,24,20;rv 0,37,15|Fender Telecaster|Bridge pickup|Fender Eighty Five (solid-state combo, studio recording, 1994-1995 era)|distortion, tremolo, delay, reverb|80|5
+Zenzenzense|RADWIMPS|2010s|rock|PL 45,50,60,65;ep 18;rv 0,30,8||bridge (bright, tight)|Bright pop-rock amp, medium crunch (exact rig not well documented)|distortion, phaser|72|3
+Bulls On Parade (Live In Mexico City, MX, 10/28/99)|Rage Against the Machine|1990s|rock|J8 80,60,70,70;pe 360,24,20|Custom 'Arm The Homeless' Electric Guitar|Bridge pickup|Marshall JCM800 2205 50-Watt Head into Peavey 4x12 cabinet|wah, delay|80|3
+Mulher de Fases|Raimundos|1990s|rock|RC 65,50,60,65;rv 0,30,8||bridge (high-output, aggressive)|High-gain amp, tight punk crunch (exact rig not documented)|distortion|62|2
+Sonne (solo)|Rammstein|2000s|metal|RC 75,60,50,65;gt 56,74;rv 0,30,8|ESP Eclipse I CTM (custom, likely with EMG pickups)|Bridge pickup|Mesa/Boogie Dual Rectifier (likely Rev F or Rev G, studio era)|distortion, noise gate, reverb|56|3
+Preludio Obsesivo (solo)|Rata Blanca|2000s|metal|J8 75,60,70,70;pd 16,50,86;rv 0,37,15|Fender Stratocaster|Bridge pickup|Marshall JCM800|overdrive, reverb|80|3
+Back for More (solo)|Ratt|1980s|metal|J8 75,60,60,75;pe 360,24,20;rv 0,32,10|Charvel San Dimas|Bridge pickup|Marshall JCM 800 2203 head with Marshall 4x12 cabinet (studio recording, 1984)|delay, reverb|68|3
+Give it Away|Red Hot Chile Peppers|1990s|funk|MK 12,55,50,65||both|Gallien‑Krueger 800RB head with Mesa/Boogie bass cabinet||90|2
+Knock Me Down|Red Hot Chili Peppers|1980s|rock|PL 45,60,70,70;rv 0,34,12|Fender Stratocaster|Bridge pickup|Marshall Major (200W) head into Marshall 4x12 cabinet|reverb|80|2
+Fly By Night|Rush|1970s|rock|PL 55,65,60,70;pe 360,24,20;rv 0,27,5|Gibson ES-335|Bridge pickup|Marshall 50-watt head with single 4x12 cabinet and Fender Twin Reverb|delay|80|3
+Tom Sawyer (Live)|Rush|2010s|rock|PL 60,60,70,70;ch 24,30,30;rv 0,34,12|Gibson Howard Roberts Fusion|Bridge pickup|Hughes & Kettner Coreblade 100W Head|chorus, reverb|80|2
+Black Magic Woman (solo)|Santana|1970|blues|MK 65,45,80,55;pd 16,50,86;rv 0,42,20||Neck humbucker (PRS) for a warm, thick|Mesa/Boogie Mark I / IIB (Mark IV later)|Mesa/Boogie Mark series, Ibanez TS9 Tube Screamer, Plate / hall reverb for|85|2
+Still Loving You|Scorpions|1980s|rock|J8 65,60,65,70;ch 24,30,30;pe 360,24,20;rv 0,40,18|Gibson Flying V|Bridge pickup|Marshall JCM800 2203 (vintage 1980s, as used on 'Love at First Sting' album sessions)|chorus, delay, reverb|80|3
+Waffle|Sevendust|1990s|metal|MK 85,60,50,65|PRS SE Clint Lowery Electric Guitar Black|Bridge pickup|Mesa/Boogie Mark IV Amp Head||80|2
+FREEZE ME UP|SiM|2020s|metal|RC 75,60,55,60;gt 56,74;rv 0,27,5||bridge (high-output, downtuned)|High-gain, tight (heavy modern metal) — SiM’s downtuned style|distortion, noise gate|60|2
+The Rumbling|SiM|2020s|metal|RC 80,60,50,60;gt 56,74;rv 0,27,5||bridge (active/high-output, very low-tuned)|High-gain, tight (heavy modern metal) — very low tuning|distortion, noise gate|72|2
+Garota Nacional|Skank|1990s|rock|TW 35,50,60,65;pd 62,48,78;rv 0,32,10||bridge/middle (bright, jangly)|Bright, jangly amp, light crunch (exact rig not documented)|distortion|60|2
+Dead Skin Mask|Slayer|1990s|metal|J8 85,60,40,75|B.C. Rich Kerry King Signature V Generation 2|Bridge pickup|Marshall JCM800 2203 (Kerry King signature modded version likely used in studio)||80|3
+Chokehold|Sleep Token|2023|metal|RC 60,45,65,65;gt 56,74;pd 16,50,86;pe 360,24,20;rv 0,37,15||Active/high-output humbuckers|Revv Generator / Peavey 5150 (Neural DSP Archetype: Gojira via Quad Cortex)|Tube Screamer-style boost, High-gain amp model: Revv, Noise gate (ISP Decimator), Reverb + delay + modulation|85|2
+Granite|Sleep Token|2023|metal|RC 60,45,65,65;gt 56,74;pd 16,50,86;pe 360,24,20;rv 0,37,15||Active/high-output humbuckers|Revv Generator / Peavey 5150 (Neural DSP Archetype: Gojira via Quad Cortex)|Tube Screamer-style boost, High-gain amp model: Revv, Noise gate for the tight, Reverb + delay + modulation|85|2
+The Summoning|Sleep Token|2023|metal|RC 60,45,65,65;gt 56,74;pd 16,50,86;jf 14,40,50,28;rv 0,37,15||Active or high-output humbuckers|Revv Generator / Peavey 5150 / Mesa Dual Rectifier|Tube Screamer-style boost, High-gain amp model: Revv, Noise gate (ISP Decimator), Reverb (Boss RV-6) for|85|2
+Before I Forget|Slipknot|2000s|metal|RC 80,65,45,60;gt 56,74;pd 16,50,86;rv 0,27,5||bridge humbucker (active — EMG / Blackouts)|Mick Thomson: Rivera KR-7 / Jim Root: Orange Rockerverb 100 into V30 4x12|distortion, overdrive, noise-gate|80|3
+Dead Memories|Slipknot|2000s|metal|PL 85,60,50,70;rv 0,27,5|Fender Jim Root Jazzmaster|Bridge pickup|Orange Rockerverb 100 MKII Head||80|3
+Duality|Slipknot|2000s|metal|RC 90,60,45,70|Ibanez MTM1 (Mick Thomson signature) or Fender Jim Root Telecaster|Bridge pickup|Peavey 5150/6505 (Mick Thomson) and/or Mesa/Boogie Triple Rectifier (Jim Root)||80|3
+Gently|Slipknot|2000s|metal|RC 90,60,45,70;gt 56,74;rv 0,27,5|Fender Jim Root Telecaster|Bridge pickup (EMG 81)|Mesa/Boogie Dual Rectifier|noise gate, reverb|80|2
+Psychosocial (Live)|Slipknot|2010s|metal|PL 85,75,55,65;gt 56,74|Fender Jim Root Jazzmaster|Bridge pickup|Orange Rockerverb 100 MkIII (rackmounted, live)|noise gate|56|3
+Sulfur|Slipknot|2000s|metal|RC 80,65,45,60;gt 56,74;pd 16,50,86;rv 0,30,8||bridge humbucker (active — EMG / Blackouts)|Mick Thomson: Rivera KR-7 / Jim Root: Orange Rockerverb 100 into V30 4x12|distortion, overdrive, noise-gate|80|3
+The Devil In I|Slipknot|2010s|metal|PL 90,60,45,70;gt 56,74;pd 16,50,86|Fender Jim Root Telecaster (2014 studio recording), Ibanez MTM1|Bridge pickup|Orange Rockerverb 100 MKII (Jim Root), Rivera KR7 (Mick Thomson), Marshall JCM800|overdrive, noise gate|60|2
+Wait and Bleed|Slipknot|2000s|metal|RC 75,60,50,60;gt 56,74;pd 16,50,86;rv 0,27,5||bridge humbucker (active — EMG / Blackouts)|Mick Thomson: Rivera KR-7 / Jim Root: Orange Rockerverb 100 into V30 4x12|distortion, overdrive, noise-gate|80|3
+Ring of Fire|Social Distortion|1990s|rock|J8 60,60,70,65;rv 0,34,12|Gibson Les Paul Standard|Bridge pickup|Marshall JCM800 2203 head into Marshall 4x12 cabinet (studio recording, 1996)||80|1
+De Música Ligera|Soda Stereo|1990s|rock|VD 50,50,60,65;pd 62,48,78;pe 360,24,20;rv 0,32,10||bridge (SG humbucker, bright)|Vox AC30 (main) / Roland JC120, with rack effects (GP-8, TC 2290)|distortion, delay|77|3
+En la Ciudad de la Furia|Soda Stereo|1980s|rock|JC 40,60,60,65;ch 24,30,30;pe 360,24,20;rv 0,40,18|Fender Electric XII 12-String|Neck + Middle||chorus, delay, reverb|80|3
+Sobredosis de T.V.|Soda Stereo|1980s|rock|JC 40,60,60,70;jf 14,40,50,28;rv 0,40,18|Fender Stratocaster|Bridge pickup|Roland Jazz Chorus-120 (JC-120)|chorus, flanger, reverb|80|2
+Incinerate (solo)|Sonic Youth|2000s|rock|TW 60,55,65,65;pd 62,48,78;rv 0,42,20|Fender Telecaster Deluxe|Bridge pickup|Fender Super Reverb (likely, based on era and forum consensus for Lee Ranaldo studio use)|distortion, overdrive, reverb|80|2
+Kool Thing|Sonic Youth|1990s|rock|RC 65,60,70,70;pd 84,44,74;rv 0,30,8|Fender Jazzmaster (custom, alternate F#F#F#F#BE tuning)|Bridge pickup (Jazzmaster single coil)|Peavey Roadmaster Amplifier (Thurston), Marshall Jubilee Bass Series head with Dietz 2x15|distortion, fuzz, reverb|80|3
+Outshined|Soundgarden|1990s|rock|MK 70,65,60,60;pd 16,50,86;rv 0,30,8||bridge humbucker|Mesa/Boogie Trem-o-Verb + Electra Dyne (earlier: Mesa Dual Rectifier / Peavey VTM-120)|distortion, boost|76|3
+Spoonman|Soundgarden|1990s|rock|MK 70,60,60,60;pd 16,50,86;rv 0,30,8||bridge humbucker|Mesa/Boogie Trem-o-Verb + Electra Dyne (earlier: Mesa Dual Rectifier / Peavey VTM-120)|distortion, boost|76|3
+KILL CAP|Speed|2010s|metal|PL 45,25,25,35|||||80|5
+Circle With Me|Spiritbox|2020s|metal|RC 75,50,55,65;gt 56,74;rv 0,30,8||bridge (Fishman Fluence Modern, 7-string)|Neural DSP Quad Cortex / Fractal Axe-FX III (Omega Granophyre capture) — 7-string|distortion, noise gate|78|2
+Holy Roller|Spiritbox|2020|metal|RC 70,45,65,65;gt 56,74;pd 16,50,86;rv 0,27,5||Active humbuckers|Modded Peavey 5150 / 6505+ (Neural DSP Archetype: Gojira / Fractal Axe-Fx III)|Horizon Devices Precision, Fortin Zuul noise gate, High-gain amp: modded, Upper-mid EQ boost|85|2
+Samurai Heart|SPYAIR|2010s|rock|RC 60,50,60,65;rv 0,30,8||bridge (bright, punchy)|Driving high-gain (guitar-driven melodic punk-rock) — exact rig not documented|distortion|62|2
+Outside|Staind|2000s|metal|RC 70,60,55,65;rv 0,32,10|PRS Mike Mushok Signature SE Baritone|Bridge pickup|Diezel VH4 100W Tube Guitar Head|reverb|80|2
+Reelin in the Years (solo)|Steely Dan|1970s|rock|PL 35,50,60,65;rv 0,30,8||neck|Ampeg SVT (a bass amp!) — 1963 Fender Stratocaster with a PAF humbucker in the neck|distortion|73|2
+Born to Be Wild|Steppenwolf|1960s|rock|TW 50,45,65,65;pd 84,44,74;rv 0,30,8||bridge (Esquire/Tele snarl)|Fender Concert / Band Master (later Rickenbacker / Marshall) — any cranked Fender combo|fuzz|75|3
+Magic Carpet Ride|Steppenwolf|1960s|rock|TW 45,50,60,60;pd 84,44,74;rv 0,32,10||bridge (Esquire/Tele snarl)|Fender Concert / Band Master (later Rickenbacker / Marshall) — any cranked Fender combo|fuzz|75|3
+Bad Habit|Steve Lacy|2022|pop|TW 15,50,55,65;cp 78,5,45,25;ep 18;rv 0,32,10||Single-coil Stratocaster (neck/middle) for|Fender Twin Reverb (or Fender Frontman for the bedroom/lo-fi sound)|Chorus / flanger, Light reverb + compression, Optional vintage phaser, Lo-fi recording character|85|2
+Lenny|Stevie Ray Vaughan & Double Trouble|1980s|blues|TW 12,65,65,65;rv 2,50,28|Fender Stratocaster 'Lenny'|Neck pickup|1964 Fender Vibroverb (15" speaker, modded by César Díaz, studio recording)|reverb|80|4
+Pride and Joy|Stevie Ray Vaughan & Double Trouble|1980s|blues|TW 40,70,70,60;rv 0,37,15|1963 Fender Stratocaster 'Number One'|Position 4 (neck + middle)|Fender Vibroverb (Blackface, 1964) and Dumble Dumbleland Special|reverb|80|4
+Texas Flood (solo)|Stevie Ray Vaughan & Double Trouble|1980s|blues|TW 55,50,65,60;pd 62,48,78;rv 0,37,15||neck (thick, warm Strat)|Fender Vibroverb / ’68 Custom Pro Reverb, boosted by an Ibanez TS-808/TS-9|overdrive, reverb|80|3
+The House Is Rockin'|Stevie Ray Vaughan & Double Trouble|1980s|blues|TW 35,70,65,65;pd 62,48,78;rv 0,34,12|Fender Stratocaster|Neck pickup|Fender Vibroverb (Blackface, 1964, 2x10), possibly blended with Fender Bassman or Dumble|overdrive, reverb|80|2
+Interstate Love Song|Stone Temple Pilots|1990s|rock|PL 50,55,65,65;rv 0,34,12||bridge humbucker (Les Paul) / P-90|Marshall 4x12 (V30) driven by a VHT/Demeter rig; record tone: ’57 Les Paul TV into a ’66|distortion, reverb|77|3
+Meatplow|Stone Temple Pilots|1990s|rock|J8 60,60,70,55;rv 0,30,8|Gibson Les Paul Standard|Bridge pickup|Marshall JCM800 head into Marshall 1960A 4x12 cabinet|distortion, reverb|80|2
+Plush|Stone Temple Pilots|1990s|rock|PL 55,55,65,60;rv 0,32,10||bridge humbucker (Les Paul) / P-90|Marshall 4x12 (V30) driven by a VHT/Demeter rig; record tone: ’57 Les Paul TV into a ’66|distortion, reverb|77|3
+Vasoline|Stone Temple Pilots|1990s|rock|PL 60,60,65,60;rv 0,30,8||bridge humbucker (Les Paul) / P-90|Marshall 4x12 (V30) driven by a VHT/Demeter rig; record tone: ’57 Les Paul TV into a ’66|distortion, reverb|77|3
+Six Minutes|Stoopi|2010s|rock|TW 35,30,30,35;rv 0,27,5|||||80|6
+Too Much Time On My Hands|Styx|1980s|rock|PL 60,60,70,70;rv 0,34,12|Gibson Les Paul Deluxe|Bridge pickup|Marshall amplifier||68|1
+Santeria|Sublime|1990s|rock|TW 12,60,60,65;rv 0,42,20|Fender Stratocaster|Position 4 (neck + middle)|Fender Twin Reverb (Blackface, 1965 reissue or original, used in studio for clean tones)|reverb|80|2
+Steppin' Razor|Sublime|1990s|rock|TW 30,60,60,70;rv 0,40,18|Fender Stratocaster|Position 4 (neck + middle)|Fender Twin Reverb (Blackface or Silverface, as commonly used by Sublime in studio)|reverb|56|1
+Won't Fall in Love Today|Suicidal Tendencies|1980s|punk|J8 70,60,55,70|Fender Stratocaster|Bridge pickup|Marshall JCM800 2203||56|6
+In Too Deep (solo)|Sum 41|2000s|punk|PL 70,60,60,70;rv 0,32,10|Gibson Les Paul Standard|Bridge pickup|Marshall JCM Slash (1990s Silver Jubilee reissue, studio profiled, used for lead channel)|reverb|80|3
+Sunami Style|Sunami|2010s|metal|MK 85,60,45,70;gt 56,74|Gibson SG Floyd Rose|Bridge pickup|Mesa/Boogie Dual or Triple Rectifier (exact model not specified), Carvin V3|noise gate|80|2
+Glacier|Sunborn|2010s|rock|PL 40,30,25,35;rv 0,24,4|||||80|5
+Aerials|System of a Down|2000s|metal|MK 75,60,55,65;rv 0,30,8|Ibanez Iceman IC300|Bridge pickup|Mesa/Boogie Triple Rectifier||80|3
+B.Y.O.B.|System of a Down|2000s|metal|J8 75,50,65,60;ep 18;pe 360,24,20;rv 0,27,5||bridge humbucker|Marshall JCM800 / Friedman-modded JMP100 (records: Mesa Dual/Triple Rectifier)|distortion, phaser, delay|80|3
+Hypnotize|System of a Down|2000s|metal|J8 70,50,65,60;ep 18;pe 360,24,20;rv 0,30,8||bridge humbucker|Marshall JCM800 / Friedman-modded JMP100 (records: Mesa Dual/Triple Rectifier)|distortion, phaser, delay|80|3
+Lonely Day|System of a Down|2000s|metal|J8 60,50,65,60;ep 18;pe 360,24,20;rv 0,32,10||bridge humbucker|Marshall JCM800 / Friedman-modded JMP100 (records: Mesa Dual/Triple Rectifier)|distortion, phaser, delay|80|3
+Toxicity|System of a Down|2000s|metal|RC 85,65,45,65|Ibanez Iceman IC300|Bridge pickup|Mesa/Boogie Dual Rectifier||80|3
+Psycho Killer|Talking Heads|1970s|punk|TW 20,45,55,70;rv 0,30,8||bridge (bright, tight, percussive)|Clean amp (bright, tight) — exact rig not well documented|reverb|65|2
+Dracula|Tame Impala|2010s|rock|VD 50,60,70,65;cp 78,5,45,25;pd 62,48,78;ep 18;rv 0,42,20|Fender Stratocaster|Bridge pickup|Vox AC30 (standard, not hand-wired, as seen in studio photos and cited for Lonerism era)|compression, overdrive, phaser, reverb|80|5
+Let It Happen|Tame Impala|2010s|rock|PL 70,55,55,60||Neck pickup only (Precision split-coil)|||59|4
+The Less I Know the Better|Tame Impala|2010s|rock|VD 25,50,55,65;cp 78,5,45,25;ep 18;pe 360,24,20;rv 0,37,15||neck/middle (warm, jangly)|Vox AC30 (handwired AC30H2)|compression, phaser, delay, reverb|78|3
+All Too Well|Taylor Swift|2010s|rock|TW 30,60,65,65;rv 0,42,20|Fender Telecaster|Bridge pickup|Fender Hot Rod (exact model not specified, likely Hot Rod Deluxe or DeVille)|reverb|56|1
+Blvd. Nights|Team Sleep|2000s|rock|TW 55,55,55,65;ch 24,30,30;rv 2,44,22||Neck pickup||chorus, reverb|56|2
+Bound for Glory|Tedeschi Trucks Band|2010s|blues|TW 60,45,50,65;rv 0,37,15|Gibson SG Standard|Neck pickup|Fender Super Reverb (blackface, vintage 1965-67, 4x10 combo, no master volume)|reverb|80|2
+Cendrillon|Telephone|1980s|rock|VD 50,50,65,65;pd 62,48,78;rv 0,30,8||bridge P90 (SG Junior, raw & biting)|Vox AC30 pushed to full volume — with a Gibson SG Junior (P90)|distortion|72|2
+Un autre monde|Telephone|1980s|rock|VD 55,50,65,65;pd 62,48,78;rv 0,30,8||bridge P90 (SG Junior, raw)|Vox AC30 cranked — Gibson SG Junior (P90), driving|distortion|68|2
+Hunger Strike|Temple of the Dog|1990s|rock|MK 12,65,65,65;rv 0,37,15|Fender Stratocaster '62 Reissue|Position 4 (neck + middle)|Mesa/Boogie Mark III (likely, based on forum consensus and era)|reverb|80|2
+Dirty Little Secret|The All-American Rejects|2000s|rock|PL 70,60,60,70;rv 0,32,10|Gibson Firebird V|Bridge pickup|Marshall (exact model unknown, likely JCM series or similar high-gain Marshall head)||80|1
+Jessica|The Allman Brothers Band|1970s|rock|PL 40,65,65,65;rv 0,40,18|Gibson Les Paul Standard|Bridge pickup|Marshall Plexi 1959SLP head into Marshall 4x12 cabinet with JBL D120F speakers|reverb|80|2
+Ramblin' Man|The Allman Brothers Band|1970s|rock|PL 45,50,65,60;rv 0,34,12||neck (PAF humbucker, warm, tone rolled back)|100W Marshall (clean-ish, cranked LOUD) with JBL speakers — no pedals||77|3
+Watch Your Mouth|The Backseat Lovers|2010s|rock|TW 50,60,65,70;rv 0,40,18||Bridge pickup|Fender Blues Junior III 15W 1x12 Tube Guitar Combo Amp|reverb|80|1
+Hey Jude|The Beatles|1960s|rock|TW 20,55,60,65;rv 0,34,12|1962 Gibson J-160E|Neck pickup|Direct Injection (DI) to EMI REDD.51 mixing console||80|1
+Let It Be (solo)|The Beatles|1970s|rock|TW 45,60,70,70;gv 60,30;rv 0,40,18|1968 Fender Rosewood Telecaster|Bridge pickup|Fender Silverface Twin Reverb + Leslie 147RV rotating speaker cabinet|reverb, rotary speaker (Leslie)|80|4
+She Loves You (Mono Version)|The Beatles|1960s|rock|VD 35,55,70,70|1962 Höfner 500/1 Violin Bass (Paul McCartney), 1962 Gretsch Duo Jet|Bridge pickup (Harrison), Middle position|Vox AC30 (all guitars, studio recording)||80|1
+While My Guitar Gently Weeps (solo)|The Beatles|1960s|rock|TW 50,55,65,45;jf 14,40,50,28;rv 0,32,10||neck (warm, round, vocal lead)|Fender Deluxe (small, cranked) — solo flanged with tape|chorus, flanger, reverb|77|2
+Gold on the Ceiling|The Black Keys|2010s|blues|PL 60,55,65,60;pd 84,44,74;rv 0,30,8||single-coil / humbucker (vintage)|Marshall JTM-45 + Fender Quad Reverb + Victoria Dual Deluxe (all on, edge of breakup)|fuzz|76|3
+Lonely Boy|The Black Keys|2010s|blues|PL 60,55,60,60;pd 84,44,74;rv 0,32,10||single-coil / humbucker (vintage)|Marshall JTM-45 + Fender Quad Reverb + Victoria Dual Deluxe (all on, edge of breakup)|fuzz, octave|76|3
+Tighten Up|The Black Keys|2010s|blues|PL 50,60,60,55;pd 84,44,74;rv 0,32,10||single-coil / humbucker (vintage)|Marshall JTM-45 + Fender Quad Reverb + Victoria Dual Deluxe (all on, edge of breakup)|fuzz|76|3
+Step on Me|The Cardigans|1990s|rock|VD 40,60,70,70;rv 0,37,15||Bridge pickup|Line 6 Amp Farm (Vox AC30 model)||80|1
+Should I Stay or Should I Go|The Clash|1980s|punk|PL 45,35,55,80;rv 0,30,8||bridge (bright bite)|Cranked combo set bright and mid-gain||76|3
+She Sells Sanctuary|The Cult|1980s|rock|JC 12,60,65,70;jf 14,40,50,28;pe 360,24,20;rv 0,40,18|Gretsch White Falcon|Bridge pickup|Roland JC-120|delay, flanger, chorus, reverb|80|4
+Friday I’m in Love|The Cure|1980s|punk|JC 20,50,50,65;ch 24,30,30;pe 360,24,20;rv 0,34,12||Jazzmaster single-coils (neck/both)|Roland JC-120 Jazz Chorus (clean, built-in stereo chorus)|chorus, delay|76|3
+Roadhouse Blues|The Doors|1970s|blues|TW 45,50,60,65;pd 84,44,74;rv 0,34,12||bridge (P-90 SG, gritty)|Fender Twin Reverb, cranked LOUD (volume-knob clean↔dirty)|fuzz, overdrive|77|3
+Taion|the GazettE|2000s|metal|J8 75,55,50,70;rv 0,30,8|ESP Eclipse|Bridge pickup|Marshall JCM2000 DSL100|distortion, reverb|80|1
+How You Like Me Now?|The Heavy|2009|rock|TW 50,50,60,65;pd 84,44,74;rv 0,32,10||Single-coil Fender|Vintage-style combo (Fender-style breakup) pushed by a fuzz pedal|Heavy fuzz pedal, Light reverb / room for, Optional boost for solo lift|60|2
+Out Like a Light (solo)|The Honeysticks, Ricky Montgomery & Caleb Hurst|2010s|rock|TW 50,60,65,65;ch 24,30,30;rv 2,50,28|Fender Stratocaster|Bridge pickup|Fender tube combo amp|chorus, reverb|80|1
+All Along the Watchtower|The Jimi Hendrix Experience|1960s|rock|TW 55,65,70,65;rv 0,34,12|1968 Fender Stratocaster|Bridge pickup|Fender Dual Showman (Silverface, 100-watt, with JBL D130 speakers)|reverb|80|3
+Purple Haze|The Jimi Hendrix Experience|1960s|rock|PL 60,60,70,70;pd 84,44,74|1965 Fender Stratocaster|Bridge pickup|Marshall Super Lead 100 (model 1959, Plexi)|fuzz|80|4
+Voodoo Child (Slight Return)|The Jimi Hendrix Experience|1960s|rock|PL 60,60,60,60;pd 84,44,74;rv 0,32,10||neck/middle (warm, round)|Cranked Marshall stack (natural tube overdrive)|wah, fuzz|79|3
+Waterloo Sunset|The Kinks|1960s|rock|TW 12,65,65,70;rv 0,34,12|Guild Starfire III|Bridge pickup|Fender Twin Reverb (blackface era)|reverb|80|3
+You Really Got Me|The Kinks|1960s|rock|VD 70,45,60,65;pd 84,44,74;rv 0,27,5||bridge (raw, buzzy)|Elpico AC55 with a SLASHED speaker cone (proto-fuzz), slaved into a Vox AC30|fuzz, distortion|75|3
+My Sharona|The Knack|1970s|rock|MK 50,50,60,65;pd 16,50,86;rv 0,30,8||bridge (bright Strat bite)|Mesa/Boogie Mark I (slightly overdriven — clarity with sustain)|overdrive|75|2
+Nothing Matters|The Last Dinner Party|2020s|rock|PL 40,50,60,65;rv 0,34,12||bridge/neck (warm, resonant)|Bright amp, clean-to-crunch — Epiphone Sheraton / Gibson Explorer, Fulltone OCD|distortion, reverb|72|2
+Jane!|The Long Faces|2010s|rock|PL 45,60,65,65;ch 24,30,30;pe 360,24,20;rv 0,40,18||Bridge pickup||modulated filter, chorus, delay, reverb|68|3
+Big Poppa (solo)|The Notorious B.I.G.|1990s|rock|TW 12,60,60,65;rv 0,40,18|Yamaha DX7|Neck pickup|Sampled amp tone from Isley Brothers' original|reverb|56|1
+Steady, As She Goes|The Raconteurs|2000s|rock|TW 60,60,70,70;pd 84,44,74;rv 0,34,12|Gretsch G6131 Triple Jet|Bridge pickup|Fender Twin Reverb (likely Silverface, studio recording era)|fuzz, boost, reverb|80|4
+Wondering Why|The Red Clay Strays|2010s|country|PL 45,60,65,65;rv 0,37,15|Fender Telecaster|Bridge pickup|Victory Amps MKX Lunchbox Head|reverb|80|3
+Beast of Burden|The Rolling Stones|1970s|rock|PL 40,60,70,65;ep 18;rv 0,37,15|1975 Fender Telecaster Custom|Neck pickup (Wide Range Humbucker)|Ampeg VT-22|phaser, reverb|80|4
+Gimme Shelter|The Rolling Stones|1960s|rock|TW 30,50,60,65;tr 0,48,50,32;rv 0,32,10||bridge (P-90 / single-coil)|Amp set "not quite clean" (edge of breakup), with subtle tremolo|tremolo, reverb|76|3
+Paint It Black|The Rolling Stones|1960s|rock|TW 25,45,60,70;rv 0,34,12||bridge (bright, sitar-like bite)|Clean/edge-of-breakup amp (bright) — to mimic the droning sitar line on guitar|reverb|74|3
+Sorry|The Rose|2010s|rock|PL 40,50,55,65;rv 0,34,12||bridge/neck (bright, emotive)|Bright, emotive rock amp, medium crunch (exact rig not documented)|distortion, reverb|58|2
+Drown (Edit)|The Smashing Pumpkins|1990s|rock|J8 70,60,70,65;pd 84,44,74;rv 0,32,10|Fender Stratocaster (Billy Corgan's 'Bat Strat')|Bridge pickup|Marshall JCM800 100-watt head (1984, 'Soul' head, with KT88 tubes) into Marshall 4x12|fuzz, reverb|80|5
+Mayonaise|The Smashing Pumpkins|1990s|rock|J8 75,60,70,70;pd 84,44,74;rv 0,32,10|Fender Stratocaster|Bridge pickup|Marshall JCM800 (studio recording, Siamese Dream era)|fuzz, reverb|80|3
+Today|The Smashing Pumpkins|1990s|rock|MK 80,60,70,70;pd 84,44,74;rv 0,32,10|1988 Fender American Standard Stratocaster (nicknamed 'Bat Strat')|Bridge pickup|Mesa/Boogie Mark IIC+ (studio recording, Siamese Dream era)|fuzz, reverb|80|2
+Heaven Knows I’m Miserable Now|The Smiths|1980s|rock|JC 12,50,65,75;ch 24,30,30;rv 0,40,18|1959 Gibson ES-355 TDSV|Neck pickup|Roland JC-120 Jazz Chorus|chorus, reverb|80|3
+Pretty Girls Make Graves (solo)|The Smiths|1980s|rock|TW 35,50,65,70;rv 2,44,22|1983 Rickenbacker 330|Bridge pickup|Fender Twin Reverb (Blackface, 1965 reissue or original)|reverb|80|3
+There Is a Light That Never Goes Out|The Smiths|1980s|pop|TW 20,45,65,70;cp 78,5,45,25;ch 24,30,30;pe 360,24,20;rv 0,37,15||Telecaster bridge/both single-coil (bright)|Fender Twin Reverb + Roland JC-120 (run together) — Twin for low-mids/reverb, JC-120 for|chorus, delay, reverb, compression|78|3
+This Is the One|The Stone Roses|1980s|rock|PL 45,60,70,70;ch 24,30,30;rv 0,37,15|1960 Fender Stratocaster|Position 4 (neck + middle)|Marshall amplifier|chorus, reverb|80|3
+Is This It|The Strokes|2000s|rock|TW 45,50,65,70;pd 62,48,78;rv 0,27,5|Epiphone Casino (Albert Hammond Jr.)|Bridge pickup|Fender Hot Rod DeVille 2x12|overdrive, reverb|80|5
+Reptilia|The Strokes|2000s|rock|TW 45,40,65,70;pd 62,48,78;rv 0,30,8||bridge (bright, cutting, P94/single-coil)|Fender Hot Rod DeVille (run clean) + a Visual Sound Jekyll & Hyde overdrive|overdrive|78|3
+Wild Thing|The Troggs|1960s|rock|VD 45,40,50,70;pd 62,48,78;rv 0,32,10||bridge (bright, raw)|1960s Vox amp (light overdrive)|overdrive|74|2
+She's a Beauty|The Tubes|1980s|rock|PL 50,60,70,70;ch 24,30,30;rv 0,34,12|Fender Stratocaster|Bridge pickup|Marshall JMP|chorus, reverb|68|1
+Ball and Biscuit|The White Stripes|2000s|blues|BM 65,65,70,65;pd 84,44,74|1964 JB Hutto Res-O-Glass Airline|Bridge pickup|Silvertone 1485 tube head with 6x10 Silvertone speaker cab|fuzz, boost|80|5
+Fell in Love with a Girl|The White Stripes|2000s|rock|BM 70,50,60,65;pd 84,44,74;rv 0,30,8||single-coil (Airline/Kay, bright & raw)|Sears Silvertone 1485 (Ch2, Vol 6, Bass 5, Treble 7)|fuzz|78|3
+The Hardest Button to Button|The White Stripes|2000s|rock|BM 65,55,60,65;pd 84,44,74;rv 0,30,8||single-coil (Airline/Kay, bright & raw)|Sears Silvertone 1485 (Ch2, Vol 6, Bass 5, Treble 7)|fuzz|78|3
+Semi-Charmed Life|Third Eye Blind|1990s|rock|J8 50,65,70,70;cp 78,5,45,25;rv 0,34,12|Gretsch Country Gentleman|Bridge pickup|Marshall JCM800 2203 and Vox AC30 (studio blend)|compression, reverb|80|1
+Animal I Have Become|Three Days Grace|2000s|rock|RC 75,40,35,85;gt 56,74;rv 0,24,4|Ibanez SZ320|Bridge pickup|Diezel VH4 (likely, based on era and artist's known studio/live use)|noise gate|80|2
+Get Out Alive|Three Days Grace|2000s|rock|RC 75,60,55,70;rv 0,30,8|Gibson Firebird V|Bridge pickup|Diezel VH4||80|2
+ความรักทำให้คนตาบอด (ซนซน 40 ปี GMM GRAMMY) (solo)|Three Man Down|2010s|rock|PL 60,60,65,65;pe 360,24,20;rv 2,47,25||Bridge pickup||delay, reverb|80|2
+Sonifera Ilha|Titas|1980s|rock|TW 40,50,60,70;pd 62,48,78;rv 0,32,10||bridge (Telecaster, bright & punchy)|Bright amp, medium crunch — Fender Telecaster|distortion|65|2
+27|Title Fight|2010s|punk|J8 50,70,60,60;rv 0,27,5|Gibson Les Paul Firebrand|Bridge pickup|Marshall JCM800 2204|reverb|80|4
+Head in the Ceiling Fan|Title Fight|2010s|punk|J8 55,60,70,65;ep 18;rv 0,42,20|Gibson Les Paul Custom|Neck pickup|Marshall JCM800 2204|phaser, reverb|80|3
+Head in the Ceiling Fan (solo)|Title Fight|2010s|rock|J8 60,60,70,60;ep 18;rv 2,50,28|Gibson Les Paul Custom|Neck pickup|Marshall JCM800 2204|phaser, reverb|80|3
+Where Am I?|Title Fight|2010s|punk|J8 70,80,55,75;rv 0,30,8|Gibson Les Paul Custom|Bridge pickup|Marshall JCM800 2204||80|2
+Tyler|Toadies|1990s|rock|J8 65,60,70,65;pd 84,44,74;rv 0,32,10|Gibson Custom Shop 1964 SG Standard|Bridge pickup|Marshall JCM800 2205|fuzz, distortion, boost, reverb|80|3
+American Girl|Tom Petty|1970s|rock|VD 25,45,55,75;rv 0,34,12||both (Rickenbacker 12-string chime)|Vox AC30 (jangly chime)|reverb|77|3
+Mary Janes Last Dance|Tom Petty|1990s|rock|TW 40,50,60,65;pd 62,48,78;rv 0,32,10||bridge (Les Paul, warm)|Fender Vibrolux Reverb, set for edge-of-breakup — Gibson Les Paul, no pedals|distortion, reverb|72|2
+Forty Six & 2|TOOL|2000s|metal|RC 65,40,85,70;pd 16,50,86;pe 360,24,20;rv 0,27,5||bridge humbucker (Seymour Duncan JB)|Diezel VH4 (channel 3) into Mesa Boogie 4x12; studio also modified 1976 Marshall Super|distortion, delay, boost|80|4
+Lateralus|TOOL|2000s|metal|RC 60,40,80,70;pd 16,50,86;pe 360,24,20;rv 0,30,8||bridge humbucker (Seymour Duncan JB)|Diezel VH4 (channel 3) into Mesa Boogie 4x12; studio also modified 1976 Marshall Super|distortion, delay, boost|80|4
+The Grudge|TOOL|2000s|metal|RC 75,60,60,65;jf 14,40,50,28;pe 360,24,20;rv 0,27,5|Gibson Les Paul Custom (Silverburst, late 1970s)|Bridge pickup|Diezel VH4 (Channel 3, studio recording)|delay, wah, flanger, distortion|80|2
+Africa|Toto|1980s|rock|TW 20,50,55,65;cp 78,5,45,25;ch 24,30,30;pe 360,24,20;rv 0,40,18||neck/middle (warm clean)|Fender Twin-style clean combo (Lukather also favors Bogner Ecstasy / Mesa Mark series)|compression, delay, reverb, chorus|76|3
+A Dying Machine|Tremonti|2010s|metal|RC 85,60,50,65;rv 0,30,8|PRS Mark Tremonti Signature|Bridge pickup|PRS MT 100 (Mark Tremonti Signature Head, used in studio for 'A Dying Machine')||80|3
+Bury Me With My Screams|Trivium|2010s|metal|RC 90,60,45,70;gt 56,74;rv 0,27,5|Epiphone Matt Heafy Les Paul Custom Origins 7-String|Bridge pickup|Peavey 6505+ Head|noise gate, reverb|80|2
+Like Light to the Flies|Trivium|2000s|metal|RC 90,75,45,70;gt 56,74;pd 16,50,86;rv 0,24,4|Gibson Les Paul Custom (Matt Heafy) or Ibanez RG1527 (Corey Beaulieu)|Bridge pickup|Peavey 5150 or Peavey 6505+ head into Marshall JCM900BV 4x12 cab|overdrive, noise gate, reverb|80|3
+Antisocial|Trust|1980s|metal|PL 65,50,60,65;rv 0,30,8||bridge (humbucker, driving)|Marshall-style crunch (Iron Maiden-era influence) — driving French hard rock/metal|distortion|72|2
+Blackout|Turnstile|2020s|rock|PL 60,50,65,60;pe 360,24,20;rv 0,30,8||bridge (Les Paul humbucker)|Orange Rockerverb / Mesa Dual Rectifier + 5150 blend — Gibson Les Paul, two Fulltone OCDs|distortion, delay|76|2
+Mystery|Turnstile|2021|metal|RC 70,50,55,65;ch 24,30,30;rv 0,32,10||Humbuckers (EMG / Jackson) for tight|Peavey 5150 / EVH 5150 III blended with a Mesa Dual Rectifier|Boss CH-1 Super Chorus, High-gain amp: Peavey, Light reverb for space|85|2
+But Me|Ty Myers|2010s|country|TW 12,60,65,65;cp 78,5,45,25;rv 0,40,18|Fender Custom Shop Masterbuilt Stratocaster|Position 4 (neck + middle)|Two-Rock Silver Sterling Signature|compression, eq, reverb|80|4
+Black No. 1|Type O Negative|1990s|metal|PL 12,55,60,50||100% neck (Precision split-coil only)|Ampeg SVT (likely SVT Classic, 1970s-80s era, studio use)||84|3
+I Don't Wanna Be Me (solo)|Type O Negative|2000s|metal|PL 75,55,55,70;pd 16,50,86;ch 24,30,30;rv 0,30,8|Gibson SG|Bridge pickup|A/DA MP-1 Preamp into MosValve power amp (studio, early 2000s era), likely into Marshall|overdrive, chorus, reverb|80|4
+Sugar Song and Bitter Step|UNISON SQUARE GARDEN|2010s|rock|RC 55,50,60,65;rv 0,30,8||bridge (Strat-type, bright & articulate)|Bogner Shiva (distortion) / Ampeg V4 (cleans) — Strat-type with DiMarzio|distortion|70|2
+Telephones|Vacations|2020s|pop|JC 12,50,45,70;ch 24,30,30;pe 360,24,20;rv 0,42,20||Single-coils / neck-position for a bright|Roland JC-120 Jazz Chorus (or Fender Twin Reverb)|Chorus, Reverb (lush, spacious), light Delay|60|2
+Eruption (solo)|Van Halen|1970s|rock|PL 85,55,65,70;pe 360,24,20;rv 0,24,4|Frankenstrat|Bridge pickup|Marshall Super Lead 1959 100-watt 'Plexi'|delay|80|4
+Hot for Teacher|Van Halen|1980s|rock|PL 60,70,70,85;rv 0,34,12||bridge (high-output humbucker)|Marshall Super Lead Plexi, cranked (variac power-starved "brown sound")|distortion, reverb|76|3
+Panama|Van Halen|1980s|rock|PL 60,75,75,85;rv 0,37,15||bridge (high-output humbucker)|Marshall Super Lead Plexi, cranked (power-starved with a variac for the "brown sound")|distortion, reverb|79|3
+Women In Love...|Van Halen|1980s|rock|PL 12,60,70,70;pe 360,24,20;rv 0,32,10|Custom-built 'Frankenstrat'|Bridge pickup|1968 Marshall Super Lead 100-watt 'Plexi' (run through Variac at ~90V) into Marshall|delay, reverb|80|4
+You Really Got Me|Van Halen|1970s|rock|PL 80,60,70,70;rv 0,24,4|Ibanez Destroyer (Korina, 1975, stock humbuckers)|Bridge pickup|Marshall Super Lead 1959 100W (Plexi, late 1960s/early 1970s, EL34s, Variac set to ~90V)||80|3
+Vita Spericolata|Vasco Rossi|1980s|rock|PL 45,50,60,65;rv 0,32,10||bridge/neck (bright, warm)|Bright amp, medium crunch (melodic Italian rock)|distortion, reverb|62|2
+Kaiju no Hanauta|Vaundy|2020s|rock|TW 25,45,55,65;rv 0,34,12||neck/middle (bright, jangly)|Bright clean-to-light-crunch (exact rig not documented)|reverb|62|2
+Purnota|Warfaze|2010s|rock|PL 12,55,55,70;rv 0,40,18|Jackson RR3 (Crimson Swirl finish, used during early Warfaze era)|Neck pickup||reverb|56|2
+Buddy Holly|Weezer|1990s|rock|MK 65,60,50,65;rv 0,30,8||bridge (P-90 / single-coil bite)|Mesa/Boogie Mk1 atop a Marshall cab (recorded low-volume, high gain + high mic level)|distortion|78|3
+Island In the Sun|Weezer|2000s|rock|MK 60,65,70,65;rv 0,32,10|Gibson Explorer (Champagne Gold)|Bridge pickup|Mesa/Boogie Mark I|reverb|80|3
+Say It Ain't So|Weezer|1990s|rock|TW 12,60,70,65;rv 0,34,12|Fender Jaguar|Neck pickup (Fender Jaguar, single-coil)|Fender Twin Reverb (studio recording, rhythm section)|reverb|68|3
+Say It Ain't So (solo)|Weezer|2010s|rock|RC 70,65,70,65;pd 84,44,74;rv 0,34,12|Gibson Les Paul Standard|Bridge pickup|Mesa/Boogie Dual Rectifier 100W 3-channel Solo Head|fuzz, reverb|80|3
+Chaise Longue|Wet Leg|2020s|rock|VD 40,45,60,70;pd 84,44,74;rv 0,32,10||bridge (bright, dry & scratchy)|Vox AC10 / Supro — Danelectro / Jazzmaster, EHX Soul Food + Keeley Loomer fuzz|fuzz, overdrive, reverb|75|2
+Teenage Dirtbag|Wheatus|2000s|pop|TW 12,60,55,50||Unknown|||85|2
+Is This Love (solo)|Whitesnake|1980s|rock|MK 75,60,65,70;ch 24,30,30;pe 360,24,20;rv 0,37,15|Gibson Les Paul Custom|Bridge pickup|Mesa/Boogie Coliseum head (Mark III preamp) into Marshall 4x12 cabinet|chorus, delay, reverb|80|4
+Still of the Night|Whitesnake||rock|J8 70,60,50,70;rv 0,32,10|Gibson Les Paul Standard|Bridge pickup|Marshall JCM800||78|4
+Sorrowful|WHIZZ|2010s|rock|TW 35,30,25,35;rv 0,27,5|||||68|3
+Do Ya Wanna Taste It|Wig Wam|2010s|rock|J8 75,60,65,70;rv 0,32,10|Gibson Les Paul Standard|Bridge pickup|Marshall JCM800||48|3
+Engine No. 9|Xiron Sharpens Ironx|2010s|rock|PL 45,25,25,35;rv 0,24,4|||||80|10
+Inside Out|XYZ|1980s|rock|J8 70,60,60,70;rv 0,32,10|Kramer Baretta|Bridge pickup|Marshall JCM800 2203 head (likely through 4x12 cabinet, 1980s model)|reverb|80|2
+Projection|Yoshimasa Terui|2010s|rock|PL 60,60,65,65;pd 16,50,86;rv 0,37,15||Bridge pickup||overdrive, reverb|56|3
+להיות אדם|Zohar Argov|1980s|rock|TW 30,60,60,70;rv 0,42,20||Neck pickup||reverb|56|1
+Gimme All Your Lovin'|ZZ Top|1980s|blues|PL 60,60,70,55;pd 84,44,74;pe 360,24,20;rv 0,30,8||bridge humbucker (high-output)|Marshall 1968 Super Lead (Plexi), power-amp driven|distortion, fuzz, delay|79|3
+La Grange|ZZ Top|1980s|blues|PL 60,60,70,55;pd 84,44,74;pe 360,24,20;rv 0,30,8||bridge humbucker (high-output)|Marshall 1968 Super Lead (Plexi), power-amp driven|distortion, fuzz, delay|79|3
+Sharp Dressed Man|ZZ Top|1980s|blues|PL 60,60,70,55;pd 84,44,74;pe 360,24,20;rv 0,30,8||bridge humbucker (high-output)|Marshall 1968 Super Lead (Plexi), power-amp driven|distortion, fuzz, delay|79|3`).map(r=>({name:r[0],artist:r[1],year:r[2],g:r[3],tone:r[4],og:r[5],op:r[6],guitar:[r[5],r[6]].filter(Boolean).join(", "),conf:+r[9],srcs:+r[10],song:true,open:true,
+  why:(r[7]?"On the record: "+r[7]+". ":"")+(r[8]?"Effects: "+r[8]+". ":"")+"The sound here is converted to the closest gear in the BandBox."}));
 const STYLES={fender:["Fender and spring","waves"],blues:["Blues","flame"],rock:["Rock","guitar"],metal:["Metal","zap"],pop:["Pop","sparkles"],funk:["Funk","disc"],country:["Country","star"],punk:["Punk","radio"],reggae:["Reggae","sun"],jazz:["Jazz","moon"],acoustic:["Acoustic","music"],bass:["Bass","audio-lines"],ambient:["Ambient","waves"]};
 /* why each piece sits where it does. The order is fixed in the amp. */
 const ORDER=["Gate comes first. It listens to the guitar and closes when you stop, before anything can make the noise louder.",
@@ -2323,7 +3004,7 @@ async function loadRig(r,ns,want){
 }
 $("undo").onclick=async()=>{const o=was;if(!o||applying)return;if(await applyTone(o.s)){now=o.now;was=null;for(const k in nowSlot)delete nowSlot[k];Object.assign(nowSlot,o.ns);base=o.b;Object.assign(slotBase,o.sb);render();toast("Back to the sound you had")}};
 /* a preset in the amp with the name of a song or setup gets its explanation back */
-const byName=n=>{n=n.trim().toLowerCase();return n&&(heard.find(r=>r.name.toLowerCase()===n)||[...RIGS,...SONGS].find(r=>{const a=r.name.toLowerCase();return a===n||n.length>=10&&a.startsWith(n)}))||null};
+const byName=n=>{n=n.trim().toLowerCase();return n&&(heard.find(r=>r.name.toLowerCase()===n)||[...RIGS,...SONGS,...OPEN].find(r=>{const a=r.name.toLowerCase();return a===n||n.length>=10&&a.startsWith(n)}))||null};
 function nowReset(){if(applying)return;now=info?byName(info.name):null;was=null;for(const k in nowSlot)delete nowSlot[k]}
 function showNow(){const b=$("now");b.hidden=!applying&&!now&&!was;$("nowt").textContent=applying?"Setting up "+(now?now.name:"the sound"):now?now.name+(now.artist?", "+now.artist:""):"Sound changed";$("undo").hidden=!was||applying;$("nowb").disabled=!now}
 $("nowb").onclick=()=>now&&openRig(now);
@@ -2332,8 +3013,8 @@ $("nowb").onclick=()=>now&&openRig(now);
 const valText=(m,v)=>m.params.filter(d=>v[d.id]!==undefined).map(d=>d.name+" "+(d.name==="Shape"?SHAPES[v[d.id]]:uiVal(d,+v[d.id])+(d.max===1000&&d.mul===1?" ms":"")));
 function openRig(r){
   $("rgt").textContent=r.name;$("rga").textContent=r.song?r.artist+(r.year?", "+r.year:""):r.preset?r.artist:(STYLES[r.g]||[""])[0];
-  $("rgw").textContent=r.why;$("rgg").textContent=r.guitar||"Any guitar";{$("rgh").hidden=!r.heard;$("rgmatch").disabled=!(ready&&now===r);H.open=r;const o=$("rgd").nextElementSibling;if(o.classList.contains("hrows"))o.remove();const gr=r.heard?r:r.song&&r.g!=="bass"?gearRows({artist:r.artist},r.est?null:r,null):null;if(gr&&gr.rows.length)$("rgd").after(hearRows(gr))}
-  $("rge").textContent=r.heard?"Made by listening. Turn the knobs until your ears agree."+(now===r?"":" To match your guitar, use the sound first."):r.preset?"Amp preset with the effects that belong to it.":r.est?"This is an estimate, not research on this song.":r.song?"The gear is from what is publicly known. The knob values are our own starting points for this amp, not measured from the record.":"Our own starting point for this type of sound.";
+  $("rgw").textContent=r.why;$("rgg").textContent=r.guitar||"Any guitar";{$("rgh").hidden=!r.heard;$("rgmatch").hidden=r.via==="page";$("rgmatch").disabled=!(ready&&now===r);H.open=r;const o=$("rgd").nextElementSibling;if(o.classList.contains("hrows"))o.remove();const gr=r.heard?r:r.song&&r.g!=="bass"?gearRows({artist:r.artist},r.est?null:r,null):null;if(gr&&gr.rows.length)$("rgd").after(hearRows(gr))}
+  $("rge").textContent=r.open?"From the Guitar Tone Dataset by GuitarToneAdapt (CC BY 4.0), converted to this amp. "+r.srcs+(r.srcs===1?" source":" sources")+", rated "+r.conf+"% well documented.":r.via==="page"?"The numbers are from the page you used. Turn the knobs until your ears agree.":r.heard?"Made by listening. Turn the knobs until your ears agree."+(now===r?"":" To match your guitar, use the sound first."):r.preset?"Amp preset with the effects that belong to it.":r.est?"This is an estimate, not research on this song.":r.song?"The gear is from what is publicly known. The knob values are our own starting points for this amp, not measured from the record.":"Our own starting point for this type of sound.";
   const t=r.chain?quietFit(structuredClone(r.chain)):fitTone(r),c=$("rgc"),d=$("rgd");c.textContent="";
   {const i=instNow(),raw=r.chain||parseTone(r.tone),df=[];if(i){if(t[3]&&raw[3])["Drive","Bass","Mid","Treble"].forEach((q,x)=>{const d=t[3].v[x]-raw[3].v[x];if(d)df.push(q+" "+(d>0?"+":"\u2212")+Math.abs(d))});if(t[0]&&t[0].on&&t[0]!==raw[0]&&(!raw[0]||raw[0].v[0]!==t[0].v[0]))df.push("quiet gate "+t[0].v[0])}$("rgfit").textContent=df.length?"Adjusted for your "+i.n+": "+df.join(", "):""}
   c.append(instNow()?(()=>{const e=el("div","end");e.append(symb(instNow()),el("small","",instNow().n));return e})():node("guitar","Your guitar"));let n=0;
@@ -2349,7 +3030,7 @@ const node=(i,t)=>{const e=el("div","end");e.append(setIcon(el("span"),i),el("sm
 
 /* ---------- library page ---------- */
 const plain=s=>s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/ø/g,"o").replace(/æ/g,"ae").replace(/['’.]/g,"").replace(/&/g," and ").replace(/[^a-z0-9]+/g," ").trim();
-const idx=[...SONGS,...RIGS].map(r=>[r,plain(r.name+" "+(r.artist||"")+" "+(STYLES[r.g]||[""])[0])]);
+const idx=[...SONGS,...RIGS,...OPEN].map(r=>[r,plain(r.name+" "+(r.artist||"")+" "+(STYLES[r.g]||[""])[0])]);
 function near(a,b){ // same word with one or two slips
   const max=a.length>7?2:a.length>3?1:0;if(!max||Math.abs(a.length-b.length)>max)return false;
   let p=[...Array(b.length+1).keys()];for(let i=1;i<=a.length;i++){const q=[i];for(let j=1;j<=b.length;j++)q[j]=Math.min(p[j]+1,q[j-1]+1,p[j-1]+(a[i-1]!==b[j-1]));p=q}
@@ -2373,14 +3054,14 @@ function showLib(){
   $("segS").setAttribute("aria-pressed",seg==="S"&&!q.trim());$("segR").setAttribute("aria-pressed",seg==="R"&&!q.trim());
   const c=$("chips");c.textContent="";c.hidden=!!q.trim();const has=new Set(pool.map(r=>r.g));
   for(const [k,[n,i]] of [["",["All","grid-2x2"]],...Object.entries(STYLES)]){if(k&&!has.has(k))continue;const b=setIcon(el("button","",n),i);b.setAttribute("aria-pressed",style===k);b.onclick=()=>{style=k;showLib()};c.append(b)}
-  l.textContent="";src.forEach(r=>l.append(card(r)));$("qnone").textContent=!q.trim()?"":src.length?"":"Not in our library.";$("qnone").hidden=!$("qnone").textContent;$("qon").hidden=$("qinfo").hidden=!q.trim();l.scrollTop=0;
+  l.textContent="";src.forEach(r=>l.append(card(r)));$("qnone").textContent=!q.trim()?"":src.length?"":"Not in our library.";$("qnone").hidden=!$("qnone").textContent;$("qon").hidden=$("qpage").hidden=$("qinfo").hidden=!q.trim();l.scrollTop=0;
 }
 $("segS").onclick=()=>{seg="S";style="";$("q").value="";showLib()};$("segR").onclick=()=>{seg="R";style="";$("q").value="";showLib()};
 $("q").oninput=showLib;$("q").onkeydown=e=>{if(e.key==="Enter"){$("q").blur();if(!search($("q").value).length)online()}};
 /* Songs outside the library: Apple's open music search gives artist, year and style. The sound is then an estimate. */
 const GUESS=[[/metal/i,"Classic metal"],[/hard rock/i,"80s Sunset Strip"],[/punk/i,"London Calling"],[/surf/i,"Surf splash"],[/blues/i,"Texas blues"],[/country|rockabilly/i,"Country with spring"],[/jazz/i,"Jazz club"],[/reggae|ska|dub/i,"Reggae skank"],[/funk|soul|r&b|disco|hip/i,"Funk machine"],[/folk|singer|acoustic|celtic|world|christ|holiday|children/i,"Celtic pub acoustic"],[/alternative|indie|brit/i,"Britpop wall"],[/ambient|new age/i,"Ambient clouds"],[/pop|dance|electronic/i,"Police-style clean"]];
 function estimate(x){
-  const y=+String(x.releaseDate||"").slice(0,4)||0,g=x.primaryGenreName||"",a=plain(x.artistName||""),same=a&&SONGS.find(s=>s.g!=="bass"&&plain(s.artist)===a),known=SONGS.find(s=>plain(s.name)===plain(x.trackName||"")&&plain(s.artist)===a);
+  const y=+String(x.releaseDate||"").slice(0,4)||0,g=x.primaryGenreName||"",a=plain(x.artistName||""),same=a&&(SONGS.find(s=>s.g!=="bass"&&plain(s.artist)===a)||OPEN.filter(s=>plain(s.artist)===a).sort((p,q)=>q.conf-p.conf)[0]),tn=plain(songShort(x.trackName||"")),known=SONGS.find(s=>plain(songShort(s.name))===tn&&plain(s.artist)===a)||OPEN.filter(s=>plain(songShort(s.name))===tn&&plain(s.artist)===a).sort((p,q)=>/solo/.test(p.name)-/solo/.test(q.name))[0];
   if(known)return known;
   const n=(GUESS.find(q=>q[0].test(g))||[0,y&&y<1970?"Deluxe style, edge of breakup":y>=1980&&y<1990?"80s Sunset Strip":y>=1990&&y<2000?"Grunge switch":"70s arena"])[1],r=same||[...RIGS,...SONGS].find(r=>r.name===n);
   return{name:x.trackName,artist:x.artistName,year:y||"",g:r.g,tone:r.tone,guitar:r.guitar,song:true,est:true,by:same?"artist":"style",why:same?"We have no notes on this song. This is the setup for "+same.name+" by the same artist. "+same.why:"We have no notes on this song or artist. The music search calls it "+(g||"rock")+(y?" from "+y:"")+", so this is our "+r.name+" setup. "+r.why};
@@ -2404,7 +3085,8 @@ for(const [d,x] of [["rg","rgx"],["ps","psx"]]){$(x).onclick=()=>$(d).close();$(
 /* ---------- the guitar behind a song: make, model, pickup and tuning ----------
    A recording does not tell make, model or pickup, so these are notes from what is publicly known. A song wins over an artist. Only facts we trust are here.
    Tuning: E standard, Eb half step down, D full step down, dD drop D, dDb drop C#, dC drop C, oG open G, oA open A. "+" adds a remark */
-const GEAR={};for(const l of `Wicked Game|Fender Stratocaster||E
+const GEAR={};for(const l of `Electric|Fender Jazzmaster, 1966|Single coils|
+Wicked Game|Fender Stratocaster||E
 Sultans of Swing|Fender Stratocaster, 1961|Bridge and middle single coils|E
 Money for Nothing|Gibson Les Paul Junior|Bridge P-90|E
 Brothers in Arms|Gibson Les Paul Standard|Neck humbucker|E
@@ -2574,21 +3256,23 @@ Weezer|Stratocaster style|Humbuckers|Eb
 Korn|Ibanez, 7 strings|Humbuckers
 The White Stripes|Airline, 1964|
 Rage Against the Machine|"Arm the Homeless" and Fender Telecaster|
-Chris Isaak|Fender Stratocaster|Single coils`.split("\n").map(l=>l.split("|")).reduce((o,[a,g,p,t])=>(o[plain(a)]={g,p,t:t||""},o),{});
+Chris Isaak|Fender Stratocaster|Single coils
+Madrugada|Fender Jazzmaster, 1966|Single coils`.split("\n").map(l=>l.split("|")).reduce((o,[a,g,p,t])=>(o[plain(a)]={g,p,t:t||""},o),{});
 const TUNS={E:[0,"Standard"],Eb:[17,"Half step down"],D:[2,"Full step down"],dD:[1,"Drop D"],dDb:[10,"Drop C#"],dC:[13,"Drop C"],oG:[8,"Open G"],oA:[9,"Open A"]};
 const tunOf=s=>{if(!s)return null;const[c,x]=s.split("+"),k=TUNS[c];return k?{code:k[0],name:k[1]+(x?", "+x:"")}:{code:null,name:s}};
 const TWORDS=[[/,?\s*half step down/i,"Eb"],[/,?\s*(whole|one|full) step down/i,"D"],[/,?\s*drop d\b/i,"dD"],[/,?\s*drop c\b/i,"dC"],[/,?\s*open g\b/i,"oG"],[/,?\s*open a\b/i,"oA"]];
 /* rows for the guitar, each with what it rests on. x: {name, artist}, lib: our sound for the song, m: what was heard */
 function gearRows(x,lib,m){
-  const s=lib&&GEAR[lib.name],a=x&&GEARA[plain(x.artistName||x.artist||"")],ac=m&&m.kind==="a",rows=[];let g=s&&s.g,p=s&&s.p,t=s&&s.t,gs="known",ps="known",ts="known";
+  const s=lib&&(lib.open?{g:lib.og,p:lib.op,t:""}:GEAR[lib.name]),a=x&&GEARA[plain(x.artistName||x.artist||"")],ac=m&&m.kind==="a",rows=[];let g=s&&s.g,p=s&&s.p,t=s&&s.t,gs="known",ps="known",ts="known";
   const words=lib?TWORDS.find(w=>w[0].test(lib.guitar||"")):null;if(!t&&words)t=words[1];
   const libac=lib&&kindOf(lib)==="A",mix=lib&&m&&libac!==ac;if(mix){g=p="";}
-  if(!g&&!p&&lib&&!mix&&lib.guitar){p=words?lib.guitar.replace(words[0],""):lib.guitar}
+  if(!g&&!p&&lib&&!lib.open&&!mix&&lib.guitar){p=words?lib.guitar.replace(words[0],""):lib.guitar}
   if(!g&&a&&!ac&&(!lib||!libac)){g=a.g;gs="artist";if(!p){p=a.p;ps="artist"}if(!t&&!lib){t=a.t;ts="artist"}}
   let real_=!!(g||p);
   if(!g&&!p&&m){const d=m.d;[g,p]=ac?["Martin D-28","None, it is acoustic"]:d<38?["Fender Stratocaster","Single coils"]:d<60?["Fender Telecaster","Bridge single coil"]:["Gibson Les Paul","Bridge humbucker"];gs=ps="tip"}
   let tun=tunOf(t);
   if(!tun&&m){tun=m.tun||null;ts="rough";if(!tun){tun={code:0,name:"Standard, the most common"};ts="tip"}}
+  if(lib&&lib.open){if(gs==="known")gs="open";if(ps==="known")ps="open"}
   if(g)rows.push(["Guitar",g,gs]);if(p&&!/^None/.test(p))rows.push([g?"Pickup":"Guitar, pickup",p,ps]);if(tun)rows.push(["Tuning",tun.name,ts]);
   return{rows,tun:tun&&tun.code!==null?tun:null,text:real_?[g,p].filter(Boolean).join(", ").replace(", None, it is acoustic",", acoustic"):""}}
 /* the drawing we have that comes nearest */
@@ -2715,11 +3399,12 @@ function hearTone(p,h,x){
   else if(kd){part.push(kd);rows.push(["Echo",kd.split(" ")[1].split(",")[0]+" ms","known"])}
   const kr=known&&bt.find(s=>R.test(s)),rm=lim(8+Math.max(0,(h.tail||0)-.8)*13,8,!ac&&p.d>60?14:32);
   if(kr){part.push(kr);rows.push(["Reverb","Mix "+kr.split(",").pop(),"known"])}else{part.push("rv "+(rm>20?6:0)+","+lim(18+rm)+","+rm);rows.push(["Reverb","Mix "+rm,"rough"])}
+  if(known&&known.open)for(const q of rows)if(q[2]==="known")q[2]="open";
   const g=ac?"acoustic":known?known.g:p.d>74?"metal":p.d>40?"rock":est?est.g:"fender";
   const src=x&&x.name?songShort(x.name):"",band=x?x.artistName||x.artist||"":"";
-  const why="The app heard a "+(ac?"":wordOf(p.d)==="edge"?"nearly clean, slightly rough ":wordOf(p.d)==="lead"?"strongly driven ":wordOf(p.d)==="heavy"?"heavily distorted ":wordOf(p.d)+" ")+(ac?"acoustic guitar":"guitar")+(echo?" with an echo of "+e.ms+" ms":"")+". "+(known&&!ac&&code!==(base&&base[1])?"That is not the sound in our notes on this song, so the amp is the closest match in the BandBox. Other parts of the song may differ. ":known?"The gear is from our notes on this song. ":by==="artist"&&rows.some(q=>q[0]==="Amp"&&q[2]==="artist")?"The amp is the one we use for this artist. ":"The amp is the closest match in the BandBox. ")+(known&&(ac||code===(base&&base[1]))?known.why:"");
+  const why="The app heard a "+(ac?"":wordOf(p.d)==="edge"?"nearly clean, slightly rough ":wordOf(p.d)==="lead"?"strongly driven ":wordOf(p.d)==="heavy"?"heavily distorted ":wordOf(p.d)+" ")+(ac?"acoustic guitar":"guitar")+(echo?" with an echo of "+e.ms+" ms":"")+". "+(known&&!ac&&code!==(base&&base[1])?"That is not the sound in our notes on this song, so the amp is the closest match in the BandBox. Other parts of the song may differ. ":known?known.open?"The gear is from open data on this song. ":"The gear is from our notes on this song. ":by==="artist"&&rows.some(q=>q[0]==="Amp"&&q[2]==="artist")?"The amp is the one we use for this artist. ":"The amp is the closest match in the BandBox. ")+(known&&(ac||code===(base&&base[1]))?known.why:"");
   return{name:hearTitle(p,x,echo),artist:src?src+(band?", "+band:""):"No song chosen",track:src,band,year:est&&est.year||"",g:STYLES[g]?g:"rock",tone:part.join(";"),guitar:gear.text||(known&&(kindOf(known)==="A")===ac?known.guitar:""),why,song:true,heard:true,rows,tun:gear.tun,m:{d:p.d,eq:p.eq,ac:p.ac,kind:H.kind},via:H.src}}
-const FROM={tip:["Suggestion","lightbulb"],you:["Your choice","check"],both:["Heard, notes","ear"],heard:["Heard","ear"],known:["Our notes","library-big"],artist:["Same artist","music"],style:["From the style","music"],match:["Best match","check"],rough:["Rough guess","ear"]};
+const FROM={open:["Open data","library-big"],page:["From the page","clipboard-paste"],tip:["Suggestion","lightbulb"],you:["Your choice","check"],both:["Heard, notes","ear"],heard:["Heard","ear"],known:["Our notes","library-big"],artist:["Same artist","music"],style:["From the style","music"],match:["Best match","check"],rough:["Rough guess","ear"]};
 
 /* kept on this device, and it goes along in "Continue on another device" */
 let heard=[];const goodHeard=r=>{try{if(!r||!r.name||typeof r.tone!=="string"||!parseTone(r.tone)[3])return null;const s=(v,n)=>String(v||"").slice(0,n),q=r.m||{},n3=a=>Array.isArray(a)&&a.length===3&&a.every(Number.isFinite)?a:[0,0,0];
@@ -2879,6 +3564,26 @@ for(const[q,i]of[["hearb","ear"],["hx","x"],["rgmatch","mic"],["rgdel","trash-2"
 $("rgmatch").onclick=()=>{const r=H.open;$("rg").close();hearOpen(r)};
 $("rgdel").onclick=()=>{const r=H.open;if(confirm("Delete "+r.name+" from Songs? A preset in the amp is not touched.")){heard=heard.filter(x=>x!==r);keepHeard();$("rg").close();showLib()}};
 
+/* ---------- settings from a web page: you copy the text, the app reads the knobs and turns them into gear in this amp ---------- */
+const AMPRE=[["AC",/acoustic(?! control)/],["JC",/jc-?120|jazz chorus/],["VD",/\bvox\b|ac-?30|ac-?15/],["RC",/rectif|5150|6505|evh|diezel|bogner|randall|engl|peavey|high.gain/],["MK",/mark ?(i|1|2|3|4|5)|mesa|boogie|dumble/],["J8",/jcm ?-?(8|9|2)|dsl|tsl|friedman|soldano|slo-?100|jubilee|laney/],["BM",/bassman|tweed|champ|supro|valco/],["PL",/marshall|plexi|jtm|jmp|hiwatt|orange|sound city/],["TW",/fender|twin|deluxe|princeton|vibrolux|super reverb|showman/]];
+const ampOf=(t,gain)=>{t=t.toLowerCase();const h=AMPRE.map(([c,r])=>[t.search(r),c]).filter(q=>q[0]>=0);if(!h.length)return gain<4?"TW":gain<7?"PL":gain<8.500?"J8":"RC";const a=Math.min(...h.map(q=>q[0]));return h.find(q=>q[0]<=a+18)[1]};
+const PGK=[["gain","Gain",/\b(?:gain|drive)\b[^\d\n]{0,14}\n?\s*(\d+(?:[.,]\d+)?)/i,5],["bass","Bass",/\bbass\b[^\d\n]{0,14}\n?\s*(\d+(?:[.,]\d+)?)/i,5],["mid","Mid",/\bmid(?:dle|s|range)?\b[^\d\n]{0,14}\n?\s*(\d+(?:[.,]\d+)?)/i,5],["treble","Treble",/\btreble\b[^\d\n]{0,14}\n?\s*(\d+(?:[.,]\d+)?)/i,5],["reverb","Reverb",/\breverb\b[^\d\n]{0,14}\n?\s*(\d+(?:[.,]\d+)?)/i,2]];
+function pageRead(t){const o={},all=[];for(const[k,,r]of PGK){const m=t.match(r);if(m){o[k]=+m[1].replace(",",".");all.push(o[k])}}const f=all.some(v=>v>10)?10:1;for(const k in o)o[k]=Math.max(0,Math.min(10,o[k]/f));
+  const l=t.split("\n").map(x=>x.trim()).filter(x=>x&&x.length<90),a=l.find(x=>AMPRE.some(([,r])=>r.test(x.toLowerCase())&&!/guitar|jazzmaster|strat|tele/i.test(x)));if(a)o.amp=a.replace(/^amp(lifier)?\s*[:\-]?\s*/i,"").slice(0,60);return o}
+function openPage(){
+  const b=$("pgbody"),q=$("q").value.trim(),f={},row=(k,t,v,num)=>{const l=el("label",num?"pgn":"hname",t),i=el("input");i.value=v;if(num){i.type="number";i.min=0;i.max=10;i.step=.5;i.inputMode="decimal"}i.dataset.k=k;f[k]=i;l.append(i);return l};b.textContent="";
+  const ta=el("textarea");ta.rows=3;ta.placeholder="Paste the text of the page here";ta.setAttribute("aria-label","Text of the page");ta.oninput=()=>{const o=pageRead(ta.value);for(const k in o)if(f[k])f[k].value=o[k];n.textContent=Object.keys(o).length?"Read from the text: "+Object.keys(o).join(", ")+". Check the values.":"No knob values found. Type them below."};
+  const n=el("p","hnote","Copy the text from a page with amp settings, or type the numbers. The scale is 0 to 10."),g=el("div","pgg");for(const[k,t,,d]of PGK)g.append(row(k,t,d,true));
+  const w=setIcon(el("a","pgl",q?"Find settings for "+q.slice(0,36):"Find settings on the web"),"search");w.target="_blank";w.rel="noopener noreferrer";w.href="https://duckduckgo.com/?q="+encodeURIComponent((q||"song")+" guitar tone amp settings");
+  b.append(w,n,ta,row("song","Song and band",q),row("amp","Amp on the page",""),g,hb("Make the sound","check","go",()=>{
+    const v=k=>Math.max(0,Math.min(10,+f[k].value||0)),gain=v("gain"),c=ampOf(f.amp.value,gain),rv=v("reverb"),[s,...a]=(f.song.value.trim()||"From a page").split(/\s+-\s+|,\s*/),
+     tone=c+" "+[c==="AC"?0:lim(gain*10,12,90),...["bass","mid","treble"].map(k=>lim(v(k)*10,15,85))].join(",")+(rv?";rv "+(rv>4?2:0)+","+lim(22+rv*5,20,72)+","+lim(rv*5,4,48):""),
+     x=f.song.value.trim()?{trackName:s,artistName:a.join(", ")}:null,gear=x?gearRows(x,null,null):{rows:[],tun:null,text:""},
+     r=goodHeard({name:s.slice(0,24),artist:s+(a.length?", "+a.join(", "):""),track:s,band:a.join(", "),g:c==="AC"?"acoustic":gain>=7.500?"metal":gain>=4?"rock":"fender",tone,guitar:gear.text,why:"You took these settings from a web page. "+(f.amp.value.trim()?"The page names this amp: "+f.amp.value.trim()+". ":"")+"The BandBox amp is the closest match, and the knobs are moved to its scale.",rows:[...gear.rows,["Amp",real(MODEL[CODE[c]]),"match"],["Drive",c==="AC"?"-":lim(gain*10,12,90),"page"],["Bass, Mid, Treble",["bass","mid","treble"].map(k=>lim(v(k)*10,15,85)).join(", "),"page"],...(rv?[["Reverb","Mix "+lim(rv*5,4,48),"page"]]:[])],m:{d:0,eq:[0,0,0],ac:[0,0,0],kind:"e"},via:"page",tun:gear.tun});
+    $("pg").close();addHeard(r);openRig(r)}));
+  $("pg").showModal()}
+
+$("qpage").onclick=openPage;$("pgx").onclick=()=>$("pg").close();$("pg").addEventListener("click",e=>{if(e.target===$("pg"))$("pg").close()});setIcon($("qpage"),"clipboard-paste");setIcon($("pgx"),"x");$("q").placeholder="Search "+(SONGS.length+OPEN.length)+" songs";
 /* ---------- presets for one amp or one effect, ours and your own ---------- */
 let mine={};try{mine=JSON.parse(localStorage.getItem("bbr-gear"))||{}}catch(e){}
 const keepMine=()=>{try{localStorage.setItem("bbr-gear",JSON.stringify(mine))}catch(e){toast("This browser could not store it",true)}};
