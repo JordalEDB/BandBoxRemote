@@ -1,6 +1,6 @@
 # BandBox Remote
 
-Version: v0.9.7
+Version: v0.9.8
 
 Unofficial Bluetooth remote for the JBL BandBox Solo, by Jordal EDB. Not affiliated with JBL or Harman.
 
@@ -14,3 +14,5 @@ Connection and effects have been used on a real BandBox Solo. The Stem AI mixer,
 Part of the song search is the [Guitar Tone Dataset](https://guitartoneadapt.com/guitar-tone-dataset/) by GuitarToneAdapt, licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Changes: entries without sources are marked Estimate, texts are shortened, and the settings are converted to the models in the BandBox.
 
 Song names come from the [Deezer API](https://developers.deezer.com/), with MusicBrainz and Apple as reserves. Find the song sends 12 seconds of a recording to [AudD](https://audd.io/), only when you ask for it. These services have their own terms, and a paid version of this app needs an agreement or a licence.
+
+Music mode uses commands listed by Bandbox Stagehand, and the layout of the equalizer comes from [OpenJBL](https://github.com/NiceDayZc/openjbl) (MIT License, Copyright (c) 2026 OpenJBL contributors). Not yet tried on a real BandBox Solo.
